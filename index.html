@@ -204,7 +204,7 @@
       flex-wrap: wrap;
     }
 
-    /* ================= BOUTONS & BADGES ================= */
+    /* ================= BOUTONS, BADGES & AVATARS ================= */
     .btn {
       border: 1px solid transparent;
       border-radius: 10px;
@@ -279,6 +279,46 @@
     .pill-suspended { background: var(--red-bg); color: var(--red); }
     .pill-cat { background: #EEF2FF; color: var(--navy); border: 1px solid #C7D2FE; }
 
+    .avatar-sm {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--navy);
+      background: var(--bg-soft);
+      flex-shrink: 0;
+    }
+
+    .avatar-lg {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--navy);
+      background: var(--bg-soft);
+      flex-shrink: 0;
+    }
+
+    .section-photo {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .method-photo {
+      width: 72px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      flex-shrink: 0;
+    }
+
     /* ================= CONTENEUR PRINCIPAL ================= */
     main {
       flex: 1;
@@ -336,6 +376,7 @@
     input[type="password"],
     input[type="email"],
     input[type="url"],
+    input[type="range"],
     select,
     textarea {
       width: 100%;
@@ -346,6 +387,12 @@
       padding: 10px 12px;
       font-size: 0.92rem;
       outline: none;
+    }
+
+    input[type="range"] {
+      padding: 4px 0;
+      border: none;
+      background: transparent;
     }
 
     input:focus, select:focus, textarea:focus {
@@ -452,6 +499,17 @@
       color: #000000;
     }
 
+    .payment-method-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+
     /* ================= PIED DE PAGE ================= */
     footer {
       background: var(--bg-soft);
@@ -467,7 +525,7 @@
 
     .footer-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 18px;
       margin-bottom: 16px;
     }
@@ -479,7 +537,7 @@
       margin-bottom: 8px;
     }
 
-    /* ================= MODALES ================= */
+    /* ================= MODALES & AJUSTEMENT PHOTO ================= */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -492,6 +550,7 @@
     }
     .modal-bg.open { display: flex; }
 
+    #adjustPhotoModal { z-index: 180; }
     #deleteConfirmModal { z-index: 200; }
 
     .modal-box {
@@ -501,9 +560,33 @@
       border-radius: var(--radius);
       padding: 18px;
       width: 100%;
-      max-width: 480px;
+      max-width: 500px;
       max-height: 88vh;
       overflow-y: auto;
+    }
+
+    .adjust-stage {
+      width: 260px;
+      height: 195px;
+      margin: 10px auto 12px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--navy);
+      background: var(--bg-soft);
+      touch-action: none;
+    }
+
+    .adjust-stage.circle {
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+    }
+
+    .adjust-stage canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
     }
 
     .toast {
@@ -569,6 +652,7 @@
       <div class="header-actions">
         <button type="button" class="btn btn-outline btn-sm hidden" id="btnInstallPwa">Installer l'app</button>
         <button type="button" class="btn btn-outline btn-sm hidden" id="btnPrefectPortal">Espace Préfet</button>
+        <button type="button" class="btn btn-outline btn-sm hidden" id="btnProfileModalBtn" onclick="openProfileModal()">Mon Profil</button>
         <button type="button" class="btn btn-primary btn-sm hidden" id="btnAdminPortal">Super Admin</button>
         <button type="button" class="btn btn-danger btn-sm hidden" id="btnLogoutRole">Déconnexion</button>
       </div>
@@ -579,6 +663,7 @@
     <!-- ================= VUE 1 : ACCUEIL PUBLIC (LISTE DES ÉCOLES) ================= -->
     <section id="viewHome">
       <div class="card">
+        <img id="homeSectionPhoto" class="section-photo hidden" alt="Photo Accueil Binga Info École" />
         <div class="section-title">
           <span>Écoles de Binga</span>
           <span class="pill pill-active" id="activeSchoolsCount">0 école active</span>
@@ -656,7 +741,10 @@
       <div class="card">
         <div class="section-title">
           <span>Tableau de bord — Super Admin</span>
-          <button type="button" class="btn btn-outline btn-sm" onclick="goHome()">Voir l'accueil public</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="openProfileModal()">Modifier mon profil</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="goHome()">Voir l'accueil public</button>
+          </div>
         </div>
         <p class="muted">
           1 mois d'essai gratuit à la création, puis <strong>5 $ / mois</strong>. Paiements : M-Pesa <strong>0815897990</strong> & Airtel Money <strong>0983 995 019</strong>.
@@ -694,21 +782,28 @@
         </form>
       </div>
 
-      <!-- PERSONNALISATION LOGO DE L'APPLICATION -->
+      <!-- PERSONNALISATION LOGO & PHOTOS (ACCUEIL, FAQ, AIDE, SUPPORT, À PROPOS, PAIEMENTS) -->
       <div class="card">
-        <div class="section-title"><span>Logo de l'application</span></div>
-        <p class="muted" style="margin-bottom:10px;">
-          L'icône d'installation de l'application reste <strong>BIE</strong> sur fond bleu marine. Ici vous pouvez définir le logo affiché dans l'application (URL ou image).
+        <div class="section-title"><span>Logo & Photos des sections (avec fonction d'ajustement)</span></div>
+        <p class="muted" style="margin-bottom:12px;">
+          L'icône d'installation de l'application reste <strong>BIE</strong> sur fond bleu marine. Modifiez ici le logo et les photos de chaque section avec ajustement (zoom, rotation, cadrage).
         </p>
-        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-          <input type="url" id="customLogoUrlInput" placeholder="https://exemple.com/mon-logo.png" style="flex:1; min-width:220px;" />
-          <button type="button" class="btn btn-primary btn-sm" onclick="saveCustomLogoUrl()">Enregistrer le logo</button>
-          <label class="btn btn-outline btn-sm" style="cursor:pointer; margin:0;">
-            Choisir image
-            <input type="file" id="customLogoFileInput" accept="image/*" class="hidden" onchange="handleCustomLogoFile(event)" />
-          </label>
-          <button type="button" class="btn btn-danger btn-sm" onclick="resetCustomLogo()">Réinitialiser</button>
+
+        <div class="list-row">
+          <div>
+            <div style="font-weight:800;">Logo de l'application</div>
+            <div class="muted" style="font-size:0.8rem;">Affiché dans l'en-tête et l'écran d'ouverture</div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <label class="btn btn-outline btn-sm" style="cursor:pointer; margin:0;">
+              Choisir & ajuster
+              <input type="file" accept="image/*" class="hidden" onchange="onPhotoSelectForAdjust(event, 'logo', true)" />
+            </label>
+            <button type="button" class="btn btn-danger btn-sm" onclick="clearMediaSlot('logo', 'Logo')">Retirer</button>
+          </div>
         </div>
+
+        <div id="adminMediaSlotsContainer"></div>
       </div>
 
       <!-- LISTE & GESTION DES ÉCOLES, ABONNEMENTS, CODES & SUPPRESSIONS -->
@@ -725,26 +820,29 @@
     </section>
   </main>
 
-  <!-- ================= PIED DE PAGE (FAQ, À PROPOS, SUPPORT WHATSAPP) ================= -->
+  <!-- ================= PIED DE PAGE (FAQ, AIDE, SUPPORT, À PROPOS) ================= -->
   <footer>
     <div class="footer-inner">
       <div class="footer-grid">
         <div>
           <div class="footer-title">FAQ</div>
-          <p class="muted" style="margin-bottom:6px;"><strong>Comment suivre une école ?</strong> Cliquez simplement sur le nom de l'école sur l'accueil pour lire ses publications en direct.</p>
-          <p class="muted" style="margin-bottom:6px;"><strong>Comment installer l'application ?</strong> Utilisez « Installer l'app » ou l'option « Ajouter à l'écran d'accueil » de votre navigateur.</p>
-          <p class="muted"><strong>Comment abonner une école ?</strong> Chaque école bénéficie d'<strong>1 mois d'essai gratuit</strong>, puis <strong>5 $ / mois</strong> via M-Pesa (0815897990) ou Airtel Money (0983 995 019).</p>
+          <img id="faqSectionPhoto" class="section-photo hidden" alt="Photo FAQ" />
+          <p class="muted" style="margin-bottom:6px;"><strong>Comment suivre une école ?</strong> Cliquez sur l'école souhaitée sur l'accueil pour lire ses annonces en direct.</p>
+          <p class="muted" style="margin-bottom:6px;"><strong>Comment installer l'application ?</strong> Utilisez « Installer l'app » ou « Ajouter à l'écran d'accueil ».</p>
+          <p class="muted"><strong>Abonnement :</strong> <strong>1 mois d'essai gratuit</strong>, puis <strong>5 $ / mois</strong> via M-Pesa (0815897990) ou Airtel Money (0983 995 019).</p>
         </div>
 
         <div>
-          <div class="footer-title">À propos de nous</div>
+          <div class="footer-title">Aide</div>
+          <img id="helpSectionPhoto" class="section-photo hidden" alt="Photo Aide" />
           <p class="muted">
-            <strong>Binga Info École</strong> centralise les communiqués, réunions, examens et informations des établissements scolaires de Binga sur un écran clair, rapide et accessible à tous.
+            Les parents et élèves consultent librement les annonces et filtrent par catégorie. Les Préfets gèrent les publications de leur école avec leur code d'accès.
           </p>
         </div>
 
         <div>
           <div class="footer-title">Support & Paiements</div>
+          <img id="supportSectionPhoto" class="section-photo hidden" alt="Photo Support" />
           <p class="muted" style="margin-bottom:10px;">
             M-Pesa : <strong>0815897990</strong><br />
             Airtel Money : <strong>0983 995 019</strong>
@@ -753,12 +851,87 @@
             Support WhatsApp
           </a>
         </div>
+
+        <div>
+          <div class="footer-title">À propos de nous</div>
+          <img id="aboutSectionPhoto" class="section-photo hidden" alt="Photo À propos" />
+          <p class="muted">
+            <strong>Binga Info École</strong> diffuse les informations scolaires de Binga en temps réel sur un affichage clair sur fond blanc et texte noir.
+          </p>
+        </div>
       </div>
       <div class="muted" style="border-top:1px solid var(--border); padding-top:12px; font-size:0.8rem;">
         Binga Info École — Fond blanc, lecture haute clarté.
       </div>
     </div>
   </footer>
+
+  <!-- ================= MODAL MON PROFIL (CHAQUE COMPTE : PRÉFET & SUPER ADMIN) ================= -->
+  <div class="modal-bg" id="profileModal">
+    <div class="modal-box">
+      <div class="section-title">
+        <span>Modifier mon profil</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('profileModal')">Fermer</button>
+      </div>
+      <form id="profileEditForm">
+        <div style="display:flex; gap:12px; align-items:center; margin-bottom:14px; flex-wrap:wrap;">
+          <img id="profileModalAvatar" class="avatar-lg" src="" alt="Photo profil" />
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <label class="btn btn-outline btn-sm" style="cursor:pointer; margin:0;">
+              Choisir photo & ajuster
+              <input type="file" id="profilePhotoFileInput" accept="image/*" class="hidden" onchange="onPhotoSelectForAdjust(event, 'profileDraft', true)" />
+            </label>
+            <button type="button" class="btn btn-danger btn-sm" onclick="clearProfileDraftPhoto()">Retirer photo</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="profileDisplayNameInput">Nom affiché</label>
+          <input type="text" id="profileDisplayNameInput" required />
+        </div>
+
+        <div class="form-group">
+          <label for="profilePhoneInput">Téléphone / Contact</label>
+          <input type="text" id="profilePhoneInput" placeholder="Ex: +243 ..." />
+        </div>
+
+        <div class="form-group">
+          <label for="profileBioInput">Bio / Informations complémentaires</label>
+          <textarea id="profileBioInput" placeholder="Ex: Responsable / Préfet ou Super Admin..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;">Enregistrer mon profil</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL FONCTION D'AJUSTEMENT PHOTO (ZOOM, ROTATION, CADRAGE) ================= -->
+  <div class="modal-bg" id="adjustPhotoModal">
+    <div class="modal-box">
+      <div class="section-title">
+        <span id="adjustModalTitle">Ajuster l'image</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('adjustPhotoModal')">Fermer</button>
+      </div>
+      <p class="muted" style="margin-bottom:8px;">Glissez l'image pour cadrer, utilisez le zoom ou la rotation.</p>
+
+      <div class="adjust-stage" id="adjustStageBox">
+        <canvas id="adjustCanvas" width="260" height="195"></canvas>
+      </div>
+
+      <div class="form-group">
+        <label for="adjustZoomRange">Zoom : <span id="adjustZoomVal">100%</span></label>
+        <input type="range" id="adjustZoomRange" min="1" max="3" step="0.05" value="1" />
+      </div>
+
+      <div style="display:flex; gap:8px; margin-bottom:14px;">
+        <button type="button" class="btn btn-outline btn-sm" style="flex:1;" onclick="rotateAdjust(-90)">Tourner -90°</button>
+        <button type="button" class="btn btn-outline btn-sm" style="flex:1;" onclick="rotateAdjust(90)">Tourner +90°</button>
+        <button type="button" class="btn btn-outline btn-sm" style="flex:1;" onclick="resetAdjustTransform()">Réinitialiser</button>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="btnApplyAdjustedPhoto" style="width:100%;">Valider l'ajustement</button>
+    </div>
+  </div>
 
   <!-- ================= MODAL CONNEXION PRÉFET (5 CLICS) ================= -->
   <div class="modal-bg" id="prefectLoginModal">
@@ -826,15 +999,41 @@
     const PAYMENT_AIRTEL = "0983 995 019";
     const MONTHLY_PRICE_USD = 5;
     const WHATSAPP_LINK = "https://wa.me/message/2DFDG7JRKVQQL1";
-    const LOCAL_CACHE_KEY = "binga_info_ecole_cache_v1";
+    const LOCAL_CACHE_KEY = "binga_info_ecole_cache_v2";
+    const DEFAULT_AVATAR_SVG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect width='80' height='80' rx='40' fill='%230F2C59'/><circle cx='40' cy='31' r='14' fill='%23FFFFFF'/><ellipse cx='40' cy='64' rx='24' ry='14' fill='%23FFFFFF'/></svg>";
 
     const DAY_MS = 24 * 60 * 60 * 1000;
     const TRIAL_MS = 30 * DAY_MS;
     const SUB_MS = 30 * DAY_MS;
 
+    const ADMIN_PHOTO_SLOTS = [
+      { key: "homePhoto", label: "Photo d'accueil", circle: false },
+      { key: "faqPhoto", label: "Photo FAQ", circle: false },
+      { key: "helpPhoto", label: "Photo Aide", circle: false },
+      { key: "supportPhoto", label: "Photo Support", circle: false },
+      { key: "aboutPhoto", label: "Photo À propos", circle: false },
+      { key: "mpesaPhoto", label: "Photo méthode paiement M-Pesa", circle: false },
+      { key: "airtelPhoto", label: "Photo méthode paiement Airtel Money", circle: false }
+    ];
+
     function createEmptyAppData() {
       return {
         logoUrl: "",
+        media: {
+          homePhoto: "",
+          faqPhoto: "",
+          helpPhoto: "",
+          supportPhoto: "",
+          aboutPhoto: "",
+          mpesaPhoto: "",
+          airtelPhoto: ""
+        },
+        adminProfile: {
+          displayName: "Super Admin",
+          phone: "",
+          bio: "",
+          photo: ""
+        },
         schools: [],
         posts: [],
         activityLog: [],
@@ -843,15 +1042,20 @@
     }
 
     let appData = loadCachedAppData();
-    let session = {
-      role: "public",
-      schoolId: null
-    };
+    let session = { role: "public", schoolId: null };
     let selectedSchoolId = null;
     let selectedCategoryFilter = "ALL";
+    let profilePhotoDraft = "";
     let isApplyingRemote = false;
     let pendingDeleteFn = null;
     let deferredInstallPrompt = null;
+
+    // État de la fonction d'ajustement photo
+    let adjustTargetKey = "";
+    let adjustIsCircle = false;
+    let adjustImg = new Image();
+    let adjScale = 1, adjOffsetX = 0, adjOffsetY = 0, adjRot = 0;
+    let adjDragging = false, adjDragStartX = 0, adjDragStartY = 0;
 
     function hideSplash() {
       const el = document.getElementById("bieSplash");
@@ -905,16 +1109,25 @@
       }
     });
 
+    function toArr(v) {
+      if (Array.isArray(v)) return v;
+      if (v && typeof v === "object") return Object.values(v);
+      return [];
+    }
+
     function loadCachedAppData() {
       try {
         const raw = localStorage.getItem(LOCAL_CACHE_KEY);
         if (!raw) return createEmptyAppData();
         const parsed = JSON.parse(raw);
+        const empty = createEmptyAppData();
         return {
           logoUrl: typeof parsed.logoUrl === "string" ? parsed.logoUrl : "",
-          schools: Array.isArray(parsed.schools) ? parsed.schools : (parsed.schools ? Object.values(parsed.schools) : []),
-          posts: Array.isArray(parsed.posts) ? parsed.posts : (parsed.posts ? Object.values(parsed.posts) : []),
-          activityLog: Array.isArray(parsed.activityLog) ? parsed.activityLog : (parsed.activityLog ? Object.values(parsed.activityLog) : []),
+          media: { ...empty.media, ...(parsed.media && typeof parsed.media === "object" ? parsed.media : {}) },
+          adminProfile: { ...empty.adminProfile, ...(parsed.adminProfile && typeof parsed.adminProfile === "object" ? parsed.adminProfile : {}) },
+          schools: toArr(parsed.schools),
+          posts: toArr(parsed.posts),
+          activityLog: toArr(parsed.activityLog),
           updatedAt: Number(parsed.updatedAt || 0)
         };
       } catch {
@@ -930,7 +1143,7 @@
         localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(appData));
       } catch {}
 
-      applyLogoToUI();
+      applyLogoAndPhotosToUI();
       renderAllViews();
 
       if (pushRemote && !isApplyingRemote && typeof window.biePushState === "function") {
@@ -944,7 +1157,7 @@
     }
 
     function addLogEntry(text) {
-      appData.activityLog = Array.isArray(appData.activityLog) ? appData.activityLog : [];
+      appData.activityLog = toArr(appData.activityLog);
       appData.activityLog.unshift({
         id: "log_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
         text,
@@ -971,7 +1184,19 @@
       window._bieToastTimer = setTimeout(() => box.classList.remove("show"), 2800);
     }
 
-    function applyLogoToUI() {
+    function setOptionalPhotoEl(elId, src) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      if (src) {
+        el.src = src;
+        el.classList.remove("hidden");
+      } else {
+        el.removeAttribute("src");
+        el.classList.add("hidden");
+      }
+    }
+
+    function applyLogoAndPhotosToUI() {
       const headerBox = document.getElementById("headerLogoBox");
       const splashBox = document.getElementById("splashLogoBox");
       const url = (appData.logoUrl || "").trim();
@@ -982,47 +1207,245 @@
         headerBox.textContent = "BIE";
         splashBox.textContent = "BIE";
       }
+
+      const m = appData.media || {};
+      setOptionalPhotoEl("homeSectionPhoto", m.homePhoto);
+      setOptionalPhotoEl("faqSectionPhoto", m.faqPhoto);
+      setOptionalPhotoEl("helpSectionPhoto", m.helpPhoto);
+      setOptionalPhotoEl("supportSectionPhoto", m.supportPhoto);
+      setOptionalPhotoEl("aboutSectionPhoto", m.aboutPhoto);
     }
 
-    function saveCustomLogoUrl() {
-      if (session.role !== "admin") return;
-      const val = document.getElementById("customLogoUrlInput").value.trim();
-      appData.logoUrl = val;
-      addLogEntry("Logo de l'application mis à jour par le Super Admin.");
-      saveAppData(true);
-      showToast("Logo enregistré.");
-    }
-
-    function handleCustomLogoFile(event) {
-      if (session.role !== "admin") return;
+    // ================= FONCTION D'AJUSTEMENT PHOTO =================
+    function onPhotoSelectForAdjust(event, targetKey, isCircle) {
       const file = event.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
-        appData.logoUrl = reader.result;
-        addLogEntry("Nouveau fichier logo chargé par le Super Admin.");
-        saveAppData(true);
-        showToast("Logo chargé.");
+        openAdjustModal(reader.result, targetKey, Boolean(isCircle));
       };
       reader.readAsDataURL(file);
       event.target.value = "";
     }
 
-    function resetCustomLogo() {
+    function openAdjustModal(src, targetKey, isCircle) {
+      adjustTargetKey = targetKey;
+      adjustIsCircle = isCircle;
+
+      const stage = document.getElementById("adjustStageBox");
+      const canvas = document.getElementById("adjustCanvas");
+      stage.classList.toggle("circle", isCircle);
+
+      if (isCircle) {
+        canvas.width = 210;
+        canvas.height = 210;
+      } else {
+        canvas.width = 260;
+        canvas.height = 195;
+      }
+
+      document.getElementById("adjustModalTitle").textContent = "Ajuster l'image";
+
+      adjustImg = new Image();
+      adjustImg.onload = () => {
+        resetAdjustTransform();
+        openModal("adjustPhotoModal");
+      };
+      adjustImg.onerror = () => {
+        showToast("Impossible de charger cette image.");
+      };
+      adjustImg.src = src;
+    }
+
+    function resetAdjustTransform() {
+      adjScale = 1;
+      adjOffsetX = 0;
+      adjOffsetY = 0;
+      adjRot = 0;
+      document.getElementById("adjustZoomRange").value = 1;
+      document.getElementById("adjustZoomVal").textContent = "100%";
+      drawAdjustCanvas();
+    }
+
+    function rotateAdjust(deg) {
+      adjRot = (adjRot + deg) % 360;
+      drawAdjustCanvas();
+    }
+
+    function drawAdjustCanvas() {
+      const canvas = document.getElementById("adjustCanvas");
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "#F8FAFC";
+      ctx.fillRect(0, 0, w, h);
+
+      if (!adjustImg.width || !adjustImg.height) return;
+
+      const isSide = Math.abs(adjRot % 180) === 90;
+      const imgW = isSide ? adjustImg.height : adjustImg.width;
+      const imgH = isSide ? adjustImg.width : adjustImg.height;
+      const baseScale = Math.max(w / imgW, h / imgH);
+
+      ctx.save();
+      ctx.translate(w / 2 + adjOffsetX, h / 2 + adjOffsetY);
+      ctx.rotate((adjRot * Math.PI) / 180);
+      ctx.scale(baseScale * adjScale, baseScale * adjScale);
+      ctx.drawImage(adjustImg, -adjustImg.width / 2, -adjustImg.height / 2);
+      ctx.restore();
+    }
+
+    document.getElementById("adjustZoomRange").addEventListener("input", (e) => {
+      adjScale = parseFloat(e.target.value) || 1;
+      document.getElementById("adjustZoomVal").textContent = `${Math.round(adjScale * 100)}%`;
+      drawAdjustCanvas();
+    });
+
+    const adjustCanvasEl = document.getElementById("adjustCanvas");
+    adjustCanvasEl.addEventListener("pointerdown", (e) => {
+      adjDragging = true;
+      adjDragStartX = e.clientX - adjOffsetX;
+      adjDragStartY = e.clientY - adjOffsetY;
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!adjDragging) return;
+      adjOffsetX = e.clientX - adjDragStartX;
+      adjOffsetY = e.clientY - adjDragStartY;
+      drawAdjustCanvas();
+    });
+    window.addEventListener("pointerup", () => {
+      adjDragging = false;
+    });
+
+    document.getElementById("btnApplyAdjustedPhoto").addEventListener("click", () => {
+      const srcCanvas = document.getElementById("adjustCanvas");
+      const outW = adjustIsCircle ? 240 : 640;
+      const outH = adjustIsCircle ? 240 : 360;
+      const out = document.createElement("canvas");
+      out.width = outW;
+      out.height = outH;
+      const ctx = out.getContext("2d");
+
+      const isSide = Math.abs(adjRot % 180) === 90;
+      const imgW = isSide ? adjustImg.height : adjustImg.width;
+      const imgH = isSide ? adjustImg.width : adjustImg.height;
+      const baseScale = Math.max(outW / imgW, outH / imgH);
+      const ratioX = outW / srcCanvas.width;
+      const ratioY = outH / srcCanvas.height;
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, outW, outH);
+      ctx.save();
+      ctx.translate(outW / 2 + adjOffsetX * ratioX, outH / 2 + adjOffsetY * ratioY);
+      ctx.rotate((adjRot * Math.PI) / 180);
+      ctx.scale(baseScale * adjScale, baseScale * adjScale);
+      ctx.drawImage(adjustImg, -adjustImg.width / 2, -adjustImg.height / 2);
+      ctx.restore();
+
+      const resultDataUrl = out.toDataURL("image/jpeg", 0.78);
+      closeModal("adjustPhotoModal");
+
+      if (adjustTargetKey === "profileDraft") {
+        profilePhotoDraft = resultDataUrl;
+        document.getElementById("profileModalAvatar").src = profilePhotoDraft || DEFAULT_AVATAR_SVG;
+        showToast("Photo de profil ajustée.");
+      } else if (adjustTargetKey === "logo" && session.role === "admin") {
+        appData.logoUrl = resultDataUrl;
+        addLogEntry("Logo ajusté et enregistré par le Super Admin.");
+        saveAppData(true);
+        showToast("Logo ajusté et enregistré.");
+      } else if (session.role === "admin" && adjustTargetKey) {
+        appData.media = { ...(appData.media || {}), [adjustTargetKey]: resultDataUrl };
+        addLogEntry(`Photo mise à jour (${adjustTargetKey}) par le Super Admin.`);
+        saveAppData(true);
+        showToast("Photo enregistrée.");
+      }
+    });
+
+    function clearMediaSlot(key, label) {
       if (session.role !== "admin") return;
       openDeleteConfirm(
-        "Réinitialiser le logo ?",
-        "Le logo personnalisé sera retiré et remplacé par l'affichage par défaut.",
+        `Retirer ${label} ?`,
+        "L'image actuelle de cette section sera supprimée.",
         () => {
-          appData.logoUrl = "";
-          document.getElementById("customLogoUrlInput").value = "";
-          addLogEntry("Logo réinitialisé par le Super Admin.");
+          if (key === "logo") {
+            appData.logoUrl = "";
+          } else {
+            appData.media[key] = "";
+          }
+          addLogEntry(`${label} retiré par le Super Admin.`);
           saveAppData(true);
-          showToast("Logo réinitialisé.");
+          showToast(`${label} retiré.`);
         }
       );
     }
 
+    // ================= MODIFICATION PROFIL (CHAQUE COMPTE) =================
+    function openProfileModal() {
+      if (session.role === "admin") {
+        const p = appData.adminProfile || {};
+        profilePhotoDraft = p.photo || "";
+        document.getElementById("profileModalAvatar").src = profilePhotoDraft || DEFAULT_AVATAR_SVG;
+        document.getElementById("profileDisplayNameInput").value = p.displayName || "Super Admin";
+        document.getElementById("profilePhoneInput").value = p.phone || "";
+        document.getElementById("profileBioInput").value = p.bio || "";
+        openModal("profileModal");
+        return;
+      }
+
+      if (session.role === "prefect" && session.schoolId) {
+        const school = (appData.schools || []).find((s) => s.id === session.schoolId);
+        if (!school) return;
+        profilePhotoDraft = school.prefectPhoto || "";
+        document.getElementById("profileModalAvatar").src = profilePhotoDraft || DEFAULT_AVATAR_SVG;
+        document.getElementById("profileDisplayNameInput").value = school.prefectName || "";
+        document.getElementById("profilePhoneInput").value = school.phone || "";
+        document.getElementById("profileBioInput").value = school.prefectBio || "";
+        openModal("profileModal");
+      }
+    }
+
+    function clearProfileDraftPhoto() {
+      profilePhotoDraft = "";
+      document.getElementById("profileModalAvatar").src = DEFAULT_AVATAR_SVG;
+    }
+
+    document.getElementById("profileEditForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const displayName = document.getElementById("profileDisplayNameInput").value.trim();
+      const phone = document.getElementById("profilePhoneInput").value.trim();
+      const bio = document.getElementById("profileBioInput").value.trim();
+
+      if (session.role === "admin") {
+        appData.adminProfile = {
+          displayName: displayName || "Super Admin",
+          phone,
+          bio,
+          photo: profilePhotoDraft
+        };
+        addLogEntry("Profil Super Admin mis à jour.");
+        closeModal("profileModal");
+        saveAppData(true);
+        showToast("Profil Super Admin enregistré.");
+        return;
+      }
+
+      if (session.role === "prefect" && session.schoolId) {
+        const school = (appData.schools || []).find((s) => s.id === session.schoolId);
+        if (!school) return;
+        school.prefectName = displayName || school.prefectName || "Préfet";
+        school.phone = phone;
+        school.prefectBio = bio;
+        school.prefectPhoto = profilePhotoDraft;
+        addLogEntry(`Profil Préfet mis à jour pour "${school.name}".`);
+        closeModal("profileModal");
+        saveAppData(true);
+        showToast("Profil enregistré.");
+      }
+    });
+
+    // ================= 5 CLICS PRÉFET / 10 CLICS SUPER ADMIN SUR LE LOGO =================
     let logoTapCount = 0;
     let logoTapTimer = null;
 
@@ -1132,6 +1555,7 @@
       const isPrefect = session.role === "prefect";
       const isAdmin = session.role === "admin";
       document.getElementById("btnPrefectPortal").classList.toggle("hidden", !isPrefect);
+      document.getElementById("btnProfileModalBtn").classList.toggle("hidden", !isPrefect && !isAdmin);
       document.getElementById("btnAdminPortal").classList.toggle("hidden", !isAdmin);
       document.getElementById("btnLogoutRole").classList.toggle("hidden", !isPrefect && !isAdmin);
     }
@@ -1231,7 +1655,10 @@
                 <div style="font-size:1.05rem; font-weight:900;">${escapeHtml(s.name)}</div>
                 <span class="pill ${sub.pillClass}">${escapeHtml(sub.label)}</span>
               </div>
-              <div class="muted">Responsable : ${escapeHtml(s.prefectName || "Préfet")}</div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <img class="avatar-sm" src="${s.prefectPhoto ? escapeHtml(s.prefectPhoto) : DEFAULT_AVATAR_SVG}" alt="Profil Préfet" />
+                <div class="muted">Responsable : ${escapeHtml(s.prefectName || "Préfet")}</div>
+              </div>
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid var(--border); font-size:0.82rem; font-weight:700;">
               <span>${postCount} publication(s)</span>
@@ -1285,26 +1712,46 @@
         session.role === "admin" || (session.role === "prefect" && session.schoolId === school.id);
 
       document.getElementById("schoolHeaderCard").innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
-          <div>
-            <h1 style="font-size:1.35rem; font-weight:900; margin-bottom:4px;">${escapeHtml(school.name)}</h1>
-            <div class="muted">Préfet : <strong>${escapeHtml(school.prefectName || "Préfet")}</strong>${school.phone ? ` • Contact : ${escapeHtml(school.phone)}` : ""}</div>
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <img class="avatar-lg" src="${school.prefectPhoto ? escapeHtml(school.prefectPhoto) : DEFAULT_AVATAR_SVG}" alt="Profil Préfet" />
+            <div>
+              <h1 style="font-size:1.35rem; font-weight:900; margin-bottom:4px;">${escapeHtml(school.name)}</h1>
+              <div class="muted">Préfet : <strong>${escapeHtml(school.prefectName || "Préfet")}</strong>${school.phone ? ` • Contact : ${escapeHtml(school.phone)}` : ""}</div>
+              ${school.prefectBio ? `<div class="muted" style="margin-top:4px;">${escapeHtml(school.prefectBio)}</div>` : ""}
+            </div>
           </div>
-          <span class="pill ${sub.pillClass}">${escapeHtml(sub.label)}</span>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <span class="pill ${sub.pillClass}">${escapeHtml(sub.label)}</span>
+            ${session.role === "prefect" && session.schoolId === school.id
+              ? `<button type="button" class="btn btn-outline btn-sm" onclick="openProfileModal()">Modifier mon profil</button>`
+              : ""}
+          </div>
         </div>
       `;
 
       const subCard = document.getElementById("schoolSubscriptionCard");
       if (canManageThisSchool || sub.state === "suspended" || sub.state === "expired") {
+        const mpesaImg = appData.media?.mpesaPhoto
+          ? `<img class="method-photo" src="${escapeHtml(appData.media.mpesaPhoto)}" alt="M-Pesa" />`
+          : "";
+        const airtelImg = appData.media?.airtelPhoto
+          ? `<img class="method-photo" src="${escapeHtml(appData.media.airtelPhoto)}" alt="Airtel Money" />`
+          : "";
+
         subCard.classList.remove("hidden");
         subCard.innerHTML = `
           <div class="section-title"><span>Abonnement de l'école</span></div>
           <p style="font-weight:700; margin-bottom:8px;">${escapeHtml(sub.message)}</p>
           <div class="payment-box">
-            <div style="font-weight:800; margin-bottom:6px;">Tarif : ${MONTHLY_PRICE_USD} $ / mois (après 1 mois d'essai gratuit)</div>
-            <div style="font-size:0.9rem; margin-bottom:10px;">
-              M-Pesa : <strong>${PAYMENT_MPESA}</strong><br />
-              Airtel Money : <strong>${PAYMENT_AIRTEL}</strong>
+            <div style="font-weight:800; margin-bottom:8px;">Tarif : ${MONTHLY_PRICE_USD} $ / mois (après 1 mois d'essai gratuit)</div>
+            <div class="payment-method-line">
+              ${mpesaImg}
+              <div>M-Pesa : <strong>${PAYMENT_MPESA}</strong></div>
+            </div>
+            <div class="payment-method-line">
+              ${airtelImg}
+              <div>Airtel Money : <strong>${PAYMENT_AIRTEL}</strong></div>
             </div>
             <a class="btn btn-wa btn-sm" href="${buildPaymentProofWaUrl(school)}" target="_blank" rel="noopener">
               Envoyer la preuve de paiement sur WhatsApp
@@ -1345,7 +1792,7 @@
       const content = document.getElementById("postContentInput").value.trim();
       if (!title || !content) return;
 
-      appData.posts = Array.isArray(appData.posts) ? appData.posts : [];
+      appData.posts = toArr(appData.posts);
 
       if (editId) {
         const idx = appData.posts.findIndex((p) => p.id === editId);
@@ -1364,7 +1811,7 @@
         appData.posts.unshift({
           id: "post_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
           schoolId: school.id,
-          author: session.role === "admin" ? "Super Admin" : (school.prefectName || "Préfet"),
+          author: session.role === "admin" ? (appData.adminProfile?.displayName || "Super Admin") : (school.prefectName || "Préfet"),
           category,
           title,
           content,
@@ -1451,7 +1898,7 @@
 
       const post = (appData.posts || []).find((p) => p.id === postId);
       if (!post) return;
-      post.comments = Array.isArray(post.comments) ? post.comments : [];
+      post.comments = toArr(post.comments);
       post.comments.push({
         id: "cmt_" + Date.now(),
         author,
@@ -1494,7 +1941,7 @@
       }
 
       listEl.innerHTML = posts.map((p) => {
-        const comments = Array.isArray(p.comments) ? p.comments : [];
+        const comments = toArr(p.comments);
         const commentsHtml = comments.map((c) => `
           <div class="comment-item">
             <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:3px;">
@@ -1568,6 +2015,8 @@
         id: "school_" + now + "_" + Math.random().toString(36).slice(2, 5),
         name,
         prefectName,
+        prefectBio: "",
+        prefectPhoto: "",
         accessCode,
         phone,
         createdAt: now,
@@ -1577,7 +2026,7 @@
         archived: false
       };
 
-      appData.schools = Array.isArray(appData.schools) ? appData.schools : [];
+      appData.schools = toArr(appData.schools);
       appData.schools.unshift(newSchool);
       addLogEntry(`École créée : "${name}" (Préfet : ${prefectName}, essai 30 jours offert).`);
       document.getElementById("createSchoolForm").reset();
@@ -1635,12 +2084,39 @@
       );
     }
 
+    function renderAdminMediaSlots() {
+      const box = document.getElementById("adminMediaSlotsContainer");
+      if (!box) return;
+      const m = appData.media || {};
+
+      box.innerHTML = ADMIN_PHOTO_SLOTS.map((slot) => {
+        const currentSrc = m[slot.key] || "";
+        return `
+          <div class="list-row">
+            <div style="display:flex; align-items:center; gap:10px;">
+              ${currentSrc ? `<img class="method-photo" src="${escapeHtml(currentSrc)}" alt="${escapeHtml(slot.label)}" />` : ""}
+              <div>
+                <div style="font-weight:800;">${escapeHtml(slot.label)}</div>
+                <div class="muted" style="font-size:0.78rem;">${currentSrc ? "Photo active" : "Aucune photo définie"}</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <label class="btn btn-outline btn-sm" style="cursor:pointer; margin:0;">
+                Choisir & ajuster
+                <input type="file" accept="image/*" class="hidden" onchange="onPhotoSelectForAdjust(event, '${slot.key}', ${slot.circle})" />
+              </label>
+              ${currentSrc ? `<button type="button" class="btn btn-outline btn-sm" onclick="openAdjustModal('${escapeHtml(currentSrc)}', '${slot.key}', ${slot.circle})">Ajuster</button>` : ""}
+              ${currentSrc ? `<button type="button" class="btn btn-danger btn-sm" onclick="clearMediaSlot('${slot.key}', '${escapeHtml(slot.label)}')">Retirer</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
     function renderAdminView() {
       if (session.role !== "admin") return;
-      const logoInp = document.getElementById("customLogoUrlInput");
-      if (logoInp && appData.logoUrl && appData.logoUrl.startsWith("http")) {
-        logoInp.value = appData.logoUrl;
-      }
+
+      renderAdminMediaSlots();
 
       const listEl = document.getElementById("adminSchoolsManagerList");
       const schools = appData.schools || [];
@@ -1651,12 +2127,15 @@
           const sub = getSchoolSubscriptionStatus(s);
           return `
             <div class="list-row">
-              <div>
-                <div style="font-weight:900; font-size:0.98rem;">
-                  ${escapeHtml(s.name)} <span class="pill ${sub.pillClass}">${escapeHtml(sub.label)}</span>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <img class="avatar-sm" src="${s.prefectPhoto ? escapeHtml(s.prefectPhoto) : DEFAULT_AVATAR_SVG}" alt="Profil Préfet" />
+                <div>
+                  <div style="font-weight:900; font-size:0.98rem;">
+                    ${escapeHtml(s.name)} <span class="pill ${sub.pillClass}">${escapeHtml(sub.label)}</span>
+                  </div>
+                  <div class="muted">Préfet : <strong>${escapeHtml(s.prefectName || "Préfet")}</strong> • Code d'accès : <strong>${escapeHtml(s.accessCode)}</strong></div>
+                  <div class="muted" style="font-size:0.8rem;">${escapeHtml(sub.message)}</div>
                 </div>
-                <div class="muted">Préfet : <strong>${escapeHtml(s.prefectName || "Préfet")}</strong> • Code d'accès : <strong>${escapeHtml(s.accessCode)}</strong></div>
-                <div class="muted" style="font-size:0.8rem;">${escapeHtml(sub.message)}</div>
               </div>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
                 <button type="button" class="btn btn-outline btn-sm" onclick="openSchoolView('${s.id}')">Ouvrir</button>
@@ -1694,7 +2173,7 @@
       }
     }
 
-    applyLogoToUI();
+    applyLogoAndPhotosToUI();
     renderAllViews();
   </script>
 
@@ -1714,6 +2193,8 @@
       try {
         await set(dbRef, {
           logoUrl: typeof payload.logoUrl === "string" ? payload.logoUrl : "",
+          media: payload.media && typeof payload.media === "object" ? payload.media : {},
+          adminProfile: payload.adminProfile && typeof payload.adminProfile === "object" ? payload.adminProfile : {},
           schools: Array.isArray(payload.schools) ? payload.schools : [],
           posts: Array.isArray(payload.posts) ? payload.posts : [],
           activityLog: Array.isArray(payload.activityLog) ? payload.activityLog : [],
@@ -1740,8 +2221,11 @@
         initialSyncDone = true;
         isApplyingRemote = true;
 
+        const empty = createEmptyAppData();
         appData = {
           logoUrl: typeof remote.logoUrl === "string" ? remote.logoUrl : appData.logoUrl || "",
+          media: { ...empty.media, ...(appData.media || {}), ...(remote.media && typeof remote.media === "object" ? remote.media : {}) },
+          adminProfile: { ...empty.adminProfile, ...(appData.adminProfile || {}), ...(remote.adminProfile && typeof remote.adminProfile === "object" ? remote.adminProfile : {}) },
           schools: Array.isArray(remote.schools) ? remote.schools : (remote.schools ? Object.values(remote.schools) : []),
           posts: Array.isArray(remote.posts) ? remote.posts : (remote.posts ? Object.values(remote.posts) : []),
           activityLog: Array.isArray(remote.activityLog) ? remote.activityLog : (remote.activityLog ? Object.values(remote.activityLog) : []),
@@ -1752,7 +2236,7 @@
           localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(appData));
         } catch {}
 
-        applyLogoToUI();
+        applyLogoAndPhotosToUI();
         renderAllViews();
         document.getElementById("syncStatusText").textContent = "Synchronisé en direct";
         isApplyingRemote = false;
