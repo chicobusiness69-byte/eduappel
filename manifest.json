@@ -1,10 +1,24 @@
 {
-  "name": "EduAppel — Équipe CBK",
-  "short_name": "EduAppel",
-  "description": "Registre d'appel CBK — Développeur : CHEKINAT MOFONGA.",
-  "start_url": "./index.html",
+  "name": "Binga Info École",
+  "short_name": "BIE",
+  "description": "Informations scolaires en direct à Binga",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#060f1d",
-  "theme_color": "#071324",
-  "orientation": "portrait-primary"
+  "background_color": "#FFFFFF",
+  "theme_color": "#0F2C59",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%230F2C59'/%3E%3Ctext x='96' y='118' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,sans-serif' font-weight='900' font-size='76'%3EBIE%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%230F2C59'/%3E%3Ctext x='256' y='315' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,sans-serif' font-weight='900' font-size='200'%3EBIE%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
