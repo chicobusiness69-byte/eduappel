@@ -235,6 +235,41 @@
       flex-wrap: wrap;
     }
 
+    /* ================= BARRE DE MENU À ONGLETS (POUR ÉVITER LE DÉFILEMENT) ================= */
+    .section-menu-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: #0E1D36;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      margin-bottom: 14px;
+    }
+
+    .menu-tab-btn {
+      flex: 1 1 auto;
+      min-width: 110px;
+      background: #142642;
+      color: #E2E8F0;
+      border: 1px solid #335282;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .menu-tab-btn.active {
+      background: var(--gold);
+      color: #091324;
+      border-color: var(--gold);
+    }
+
     /* ================= BADGE VÉRIFIÉ STYLE META ================= */
     .meta-verified-badge {
       display: inline-flex;
@@ -543,7 +578,7 @@
     }
     .school-card:hover { border-color: var(--gold); border-top-color: var(--gold); }
 
-    /* ================= PUBLICATIONS & COMMENTAIRES (FOND BLANC #FFFFFF + TEXTE NOIR #000000) ================= */
+    /* ================= PUBLICATIONS & COMMENTAIRES (STYLE FACEBOOK COMPACT) ================= */
     .filter-row {
       display: flex;
       gap: 8px;
@@ -627,48 +662,171 @@
       background: #E2E8F0;
     }
 
-    .post-card input[type="text"] {
-      background: #FFFFFF;
-      color: #000000;
-      border: 1px solid #94A3B8;
-    }
-    .post-card input[type="text"]::placeholder {
-      color: #475569;
+    /* ================= FENÊTRE COMMENTAIRES STYLE FACEBOOK STUDIO ================= */
+    #fbCommentsModal {
+      z-index: 165;
+      padding: 0;
+      align-items: flex-end;
     }
 
-    .comment-item {
-      background: #FFFFFF;
-      color: #000000;
-      border: 1px solid #CBD5E1;
-      border-left: 3px solid #2563EB;
-      border-radius: 10px;
-      padding: 9px 12px;
+    .fb-comments-sheet {
+      background: #18191A;
+      color: #E4E6EB;
+      border-top: 2px solid var(--gold);
+      border-radius: 18px 18px 0 0;
+      width: 100%;
+      max-width: 680px;
+      height: 86vh;
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      margin: 0 auto;
+    }
+
+    .fb-comments-header {
+      padding: 12px 16px;
+      background: #242526;
+      border-bottom: 1px solid #3A3B3C;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .fb-comments-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px;
+    }
+
+    .fb-comment-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .fb-comment-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #3A3B3C;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .fb-comment-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .fb-comment-bubble {
+      background: #242526;
+      border-radius: 16px;
+      padding: 9px 13px;
+      display: inline-block;
+      max-width: 100%;
+      word-break: break-word;
+    }
+
+    .fb-comment-author {
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: #FFFFFF;
+      margin-bottom: 2px;
+    }
+
+    .fb-comment-text {
+      font-size: 0.92rem;
+      color: #E4E6EB;
+      white-space: pre-wrap;
+    }
+
+    .fb-comment-meta-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 4px 8px 0;
+      font-size: 0.78rem;
+      color: #B0B3B8;
+      flex-wrap: wrap;
+    }
+
+    .fb-link-btn {
+      background: none;
+      border: none;
+      color: #B0B3B8;
+      font-size: 0.79rem;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0;
+    }
+    .fb-link-btn:hover {
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
+
+    .fb-view-replies-btn {
+      background: none;
+      border: none;
+      color: #E4E6EB;
+      font-size: 0.81rem;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 5px 8px 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .fb-replies-box {
       margin-top: 8px;
-      font-size: 0.88rem;
+      padding-left: 12px;
+      border-left: 2px solid #3A3B3C;
     }
 
-    .reply-quote-box {
-      background: #F1F5F9;
-      color: #000000;
-      border-left: 3px solid #16A34A;
-      border-radius: 6px;
-      padding: 6px 9px;
-      margin-bottom: 6px;
-      font-size: 0.8rem;
+    .fb-reply-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
     }
 
-    .replying-to-banner {
-      background: #EFF6FF;
-      color: #000000;
-      border: 1px solid #93C5FD;
+    .fb-comments-footer {
+      padding: 10px 14px;
+      background: #242526;
+      border-top: 1px solid #3A3B3C;
+      flex-shrink: 0;
+    }
+
+    .fb-reply-indicator {
+      background: #3A3B3C;
+      color: #E4E6EB;
       border-radius: 8px;
       padding: 6px 10px;
-      margin-top: 8px;
-      font-size: 0.82rem;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+    }
+
+    .fb-comments-footer input[type="text"] {
+      background: #3A3B3C;
+      color: #FFFFFF;
+      border: 1px solid #4E4F50;
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 0.88rem;
     }
 
     .notif-item {
@@ -916,14 +1074,14 @@
     }
 
     @media print {
-      header, footer, #bieSplash, #offlineBanner, #bottomPublishBar, .toast, .modal-bg, .quick-nav-bar, .post-actions, form {
+      header, footer, #bieSplash, #offlineBanner, #bottomPublishBar, .toast, .modal-bg, .quick-nav-bar, .section-menu-tabs, .post-actions, form {
         display: none !important;
       }
       body {
         background: #FFFFFF !important;
         color: #000000 !important;
       }
-      .card, .post-card, .comment-item {
+      .card, .post-card {
         background: #FFFFFF !important;
         color: #000000 !important;
         border-color: #000000 !important;
@@ -989,74 +1147,84 @@
         <p>Suivez les communiqués, réunions de parents, calendriers d'examens et avis des écoles en direct.</p>
       </div>
 
-      <div class="card">
-        <img id="homeSectionPhoto" class="section-photo hidden" alt="Photo Accueil Binga Info École" />
-        <div class="section-title">
-          <span>Écoles de Binga</span>
-          <span class="pill pill-active" id="activeSchoolsCount">0 école active</span>
-        </div>
-        <p class="muted" style="margin-bottom:12px;">
-          Sélectionnez une école pour consulter ses communiqués, réunions, examens et informations en direct.
-        </p>
-        <input type="text" id="schoolSearchInput" placeholder="Rechercher une école par nom..." />
+      <!-- MENU ONGLETS ACCUEIL -->
+      <div class="section-menu-tabs" id="homeMenuTabs">
+        <button type="button" class="menu-tab-btn active" data-tab="schools" onclick="switchHomeTab('schools')">Écoles de Binga</button>
+        <button type="button" class="menu-tab-btn" data-tab="binga" onclick="switchHomeTab('binga')">Infos Générales Binga</button>
       </div>
 
-      <div id="schoolsGrid" class="schools-grid"></div>
+      <div id="homeTabSchools">
+        <div class="card">
+          <img id="homeSectionPhoto" class="section-photo hidden" alt="Photo Accueil Binga Info École" />
+          <div class="section-title">
+            <span>Écoles de Binga</span>
+            <span class="pill pill-active" id="activeSchoolsCount">0 école active</span>
+          </div>
+          <p class="muted" style="margin-bottom:12px;">
+            Sélectionnez une école pour consulter ses communiqués, réunions, examens et informations en direct.
+          </p>
+          <input type="text" id="schoolSearchInput" placeholder="Rechercher une école par nom..." />
+        </div>
+
+        <div id="schoolsGrid" class="schools-grid"></div>
+      </div>
 
       <!-- FIL D'ACTUALITÉS GÉNÉRALES DE BINGA (SUPER ADMIN & DEMI-PILIERS / CO-ADMINS) -->
-      <div class="card" style="margin-top:18px;">
-        <div class="section-title">
-          <span>Actualités & Informations Générales de Binga</span>
-          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-            <button type="button" class="btn btn-outline btn-sm" onclick="openModal('prefectLoginModal')">Code Co-Admin</button>
-            <span class="meta-verified-pill" id="bingaFeedBadge">
-              <span id="bingaFeedBadgeIcon"></span>
-              <span>Infos Officielles Binga</span>
-            </span>
+      <div id="homeTabBinga" class="hidden">
+        <div class="card">
+          <div class="section-title">
+            <span>Actualités & Informations Générales de Binga</span>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="openModal('prefectLoginModal')">Code Co-Admin</button>
+              <span class="meta-verified-pill" id="bingaFeedBadge">
+                <span id="bingaFeedBadgeIcon"></span>
+                <span>Infos Officielles Binga</span>
+              </span>
+            </div>
           </div>
-        </div>
-        <p class="muted" style="margin-bottom:12px;">
-          Annonces générales de Binga publiées par le Super Admin et les Demi-piliers / Co-Admins vérifiés.
-        </p>
+          <p class="muted" style="margin-bottom:12px;">
+            Annonces générales de Binga publiées par le Super Admin et les Demi-piliers / Co-Admins vérifiés.
+          </p>
 
-        <div id="bingaCoAdminComposer" class="hidden" style="background:#132542; border:1px solid #335282; border-radius:12px; padding:14px; margin-bottom:14px;">
-          <div style="font-weight:900; margin-bottom:10px;">Publier une information concernant Binga</div>
-          <form id="bingaNewsForm">
-            <div class="two-col">
-              <div class="form-group">
-                <label for="bingaNewsCategory">Catégorie</label>
-                <select id="bingaNewsCategory">
-                  <option value="Info Binga">Info Binga</option>
-                  <option value="Communiqué">Communiqué</option>
-                  <option value="Événement">Événement</option>
-                  <option value="Vie scolaire">Vie scolaire</option>
-                </select>
+          <div id="bingaCoAdminComposer" class="hidden" style="background:#132542; border:1px solid #335282; border-radius:12px; padding:14px; margin-bottom:14px;">
+            <div style="font-weight:900; margin-bottom:10px;">Publier une information concernant Binga</div>
+            <form id="bingaNewsForm">
+              <div class="two-col">
+                <div class="form-group">
+                  <label for="bingaNewsCategory">Catégorie</label>
+                  <select id="bingaNewsCategory">
+                    <option value="Info Binga">Info Binga</option>
+                    <option value="Communiqué">Communiqué</option>
+                    <option value="Événement">Événement</option>
+                    <option value="Vie scolaire">Vie scolaire</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="bingaNewsTitle">Titre</label>
+                  <input type="text" id="bingaNewsTitle" placeholder="Ex: Activité ou annonce générale à Binga" required />
+                </div>
               </div>
               <div class="form-group">
-                <label for="bingaNewsTitle">Titre</label>
-                <input type="text" id="bingaNewsTitle" placeholder="Ex: Activité ou annonce générale à Binga" required />
+                <label for="bingaNewsContent">Message</label>
+                <textarea id="bingaNewsContent" placeholder="Rédigez l'information de Binga..." required></textarea>
               </div>
-            </div>
-            <div class="form-group">
-              <label for="bingaNewsContent">Message</label>
-              <textarea id="bingaNewsContent" placeholder="Rédigez l'information de Binga..." required></textarea>
-            </div>
-            <div class="form-group">
-              <label>Photo de publication (optionnelle)</label>
-              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-                <label class="btn btn-outline btn-sm" style="cursor:pointer; margin:0;">
-                  Importer & ajuster photo
-                  <input type="file" accept="image/*" class="hidden" onchange="onPhotoSelectForAdjust(event, 'bingaPostDraft', false)" />
-                </label>
-                <button type="button" class="btn btn-danger btn-sm hidden" id="btnClearBingaDraftPhoto" onclick="clearComposerPhotoDraft('binga')">Retirer photo</button>
+              <div class="form-group">
+                <label>Photo de publication (optionnelle)</label>
+                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                  <label class="btn btn-outline btn-sm" style="cursor:pointer; margin:0;">
+                    Importer & ajuster photo
+                    <input type="file" accept="image/*" class="hidden" onchange="onPhotoSelectForAdjust(event, 'bingaPostDraft', false)" />
+                  </label>
+                  <button type="button" class="btn btn-danger btn-sm hidden" id="btnClearBingaDraftPhoto" onclick="clearComposerPhotoDraft('binga')">Retirer photo</button>
+                </div>
+                <img id="bingaPostDraftPreview" class="post-photo hidden" style="margin-top:10px; max-height:180px;" alt="Aperçu photo publication Binga" />
               </div>
-              <img id="bingaPostDraftPreview" class="post-photo hidden" style="margin-top:10px; max-height:180px;" alt="Aperçu photo publication Binga" />
-            </div>
-            <button type="submit" class="btn btn-gold btn-sm">Publier sur Binga</button>
-          </form>
-        </div>
+              <button type="submit" class="btn btn-gold btn-sm">Publier sur Binga</button>
+            </form>
+          </div>
 
-        <div id="bingaGeneralPostsList"></div>
+          <div id="bingaGeneralPostsList"></div>
+        </div>
       </div>
     </section>
 
@@ -1076,6 +1244,13 @@
 
       <div class="card" id="schoolHeaderCard"></div>
 
+      <!-- MENU ONGLETS ÉCOLE (VISIBLE QUAND PRÉFET / SUPER ADMIN CONNECTÉ) -->
+      <div class="section-menu-tabs hidden" id="schoolMenuTabs">
+        <button type="button" class="menu-tab-btn active" data-tab="posts" onclick="switchSchoolTab('posts')">Publications & Publier</button>
+        <button type="button" class="menu-tab-btn" data-tab="notifs" onclick="switchSchoolTab('notifs')">📣 Notifications</button>
+        <button type="button" class="menu-tab-btn" data-tab="sub" onclick="switchSchoolTab('sub')">Abonnement & Badge</button>
+      </div>
+
       <!-- ESPACE NOTIFICATIONS (📣) DE L'ÉCOLE -->
       <div class="card hidden" id="schoolNotificationsCard">
         <div class="section-title">
@@ -1094,68 +1269,70 @@
       <!-- BANDEAU ABONNEMENT & CERTIFICATION (VISIBLE UNIQUEMENT PAR L'ÉCOLE ET LE SUPER ADMIN) -->
       <div class="card hidden" id="schoolSubscriptionCard"></div>
 
-      <!-- FORMULAIRE PUBLICATION PRÉFET (SI CONNECTÉ PRÉFET OU SUPER ADMIN ET ABONNEMENT ACTIF/ESSAI) -->
-      <div class="card hidden" id="prefectComposerCard">
-        <div class="section-title">
-          <span id="composerTitle">Publier une nouvelle information</span>
-          <button type="button" class="btn btn-outline btn-sm hidden" id="btnCancelEditPost" onclick="cancelEditPost()">Annuler modification</button>
-        </div>
-        <form id="postForm">
-          <input type="hidden" id="editingPostId" />
-          <div class="two-col">
-            <div class="form-group">
-              <label for="postCategorySelect">Catégorie</label>
-              <select id="postCategorySelect">
-                <option value="Communiqué">Communiqué</option>
-                <option value="Réunion parents">Réunion parents</option>
-                <option value="Examens">Examens</option>
-                <option value="Vie scolaire">Vie scolaire</option>
-              </select>
+      <div id="schoolTabPostsWrap">
+        <!-- FORMULAIRE PUBLICATION PRÉFET (SI CONNECTÉ PRÉFET OU SUPER ADMIN ET ABONNEMENT ACTIF/ESSAI) -->
+        <div class="card hidden" id="prefectComposerCard">
+          <div class="section-title">
+            <span id="composerTitle">Publier une nouvelle information</span>
+            <button type="button" class="btn btn-outline btn-sm hidden" id="btnCancelEditPost" onclick="cancelEditPost()">Annuler modification</button>
+          </div>
+          <form id="postForm">
+            <input type="hidden" id="editingPostId" />
+            <div class="two-col">
+              <div class="form-group">
+                <label for="postCategorySelect">Catégorie</label>
+                <select id="postCategorySelect">
+                  <option value="Communiqué">Communiqué</option>
+                  <option value="Réunion parents">Réunion parents</option>
+                  <option value="Examens">Examens</option>
+                  <option value="Vie scolaire">Vie scolaire</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="postTitleInput">Titre de l'annonce</label>
+                <input type="text" id="postTitleInput" placeholder="Ex: Rentrée des classes ou horaire des examens" required />
+              </div>
             </div>
             <div class="form-group">
-              <label for="postTitleInput">Titre de l'annonce</label>
-              <input type="text" id="postTitleInput" placeholder="Ex: Rentrée des classes ou horaire des examens" required />
+              <label for="postContentInput">Message détaillé</label>
+              <textarea id="postContentInput" placeholder="Rédigez l'information destinée aux parents et élèves..." required></textarea>
             </div>
-          </div>
-          <div class="form-group">
-            <label for="postContentInput">Message détaillé</label>
-            <textarea id="postContentInput" placeholder="Rédigez l'information destinée aux parents et élèves..." required></textarea>
-          </div>
-          <div class="form-group">
-            <label>Photo de la publication (optionnelle)</label>
-            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-              <label class="btn btn-outline btn-sm" style="cursor:pointer; margin:0;">
-                Importer & ajuster photo
-                <input type="file" accept="image/*" class="hidden" onchange="onPhotoSelectForAdjust(event, 'schoolPostDraft', false)" />
+            <div class="form-group">
+              <label>Photo de la publication (optionnelle)</label>
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <label class="btn btn-outline btn-sm" style="cursor:pointer; margin:0;">
+                  Importer & ajuster photo
+                  <input type="file" accept="image/*" class="hidden" onchange="onPhotoSelectForAdjust(event, 'schoolPostDraft', false)" />
+                </label>
+                <button type="button" class="btn btn-danger btn-sm hidden" id="btnClearSchoolDraftPhoto" onclick="clearComposerPhotoDraft('school')">Retirer photo</button>
+              </div>
+              <img id="schoolPostDraftPreview" class="post-photo hidden" style="margin-top:10px; max-height:180px;" alt="Aperçu photo publication" />
+            </div>
+            <div class="form-group">
+              <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-weight:700;">
+                <input type="checkbox" id="postPinnedInput" style="width:auto;" />
+                <span>Épingler cette annonce en haut (Urgent / Prioritaire)</span>
               </label>
-              <button type="button" class="btn btn-danger btn-sm hidden" id="btnClearSchoolDraftPhoto" onclick="clearComposerPhotoDraft('school')">Retirer photo</button>
             </div>
-            <img id="schoolPostDraftPreview" class="post-photo hidden" style="margin-top:10px; max-height:180px;" alt="Aperçu photo publication" />
-          </div>
-          <div class="form-group">
-            <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-weight:700;">
-              <input type="checkbox" id="postPinnedInput" style="width:auto;" />
-              <span>Épingler cette annonce en haut (Urgent / Prioritaire)</span>
-            </label>
-          </div>
-          <button type="submit" class="btn btn-primary" id="btnSubmitPost">Publier l'annonce</button>
-        </form>
-      </div>
+            <button type="submit" class="btn btn-primary" id="btnSubmitPost">Publier l'annonce</button>
+          </form>
+        </div>
 
-      <!-- FILTRE PAR CATÉGORIE + PUBLICATIONS -->
-      <div class="card">
-        <div class="section-title">
-          <span>Publications en direct</span>
-          <button type="button" class="btn btn-outline btn-sm" onclick="downloadPdfReport()">Télécharger en PDF</button>
+        <!-- FILTRE PAR CATÉGORIE + PUBLICATIONS -->
+        <div class="card">
+          <div class="section-title">
+            <span>Publications en direct</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="downloadPdfReport()">Télécharger en PDF</button>
+          </div>
+          <div class="filter-row" id="categoryFilterBar">
+            <button type="button" class="filter-chip active" data-cat="ALL" onclick="setPostCategoryFilter('ALL')">Tout</button>
+            <button type="button" class="filter-chip" data-cat="Communiqué" onclick="setPostCategoryFilter('Communiqué')">Communiqué</button>
+            <button type="button" class="filter-chip" data-cat="Réunion parents" onclick="setPostCategoryFilter('Réunion parents')">Réunion parents</button>
+            <button type="button" class="filter-chip" data-cat="Examens" onclick="setPostCategoryFilter('Examens')">Examens</button>
+            <button type="button" class="filter-chip" data-cat="Vie scolaire" onclick="setPostCategoryFilter('Vie scolaire')">Vie scolaire</button>
+          </div>
+          <div id="schoolPostsList"></div>
         </div>
-        <div class="filter-row" id="categoryFilterBar">
-          <button type="button" class="filter-chip active" data-cat="ALL" onclick="setPostCategoryFilter('ALL')">Tout</button>
-          <button type="button" class="filter-chip" data-cat="Communiqué" onclick="setPostCategoryFilter('Communiqué')">Communiqué</button>
-          <button type="button" class="filter-chip" data-cat="Réunion parents" onclick="setPostCategoryFilter('Réunion parents')">Réunion parents</button>
-          <button type="button" class="filter-chip" data-cat="Examens" onclick="setPostCategoryFilter('Examens')">Examens</button>
-          <button type="button" class="filter-chip" data-cat="Vie scolaire" onclick="setPostCategoryFilter('Vie scolaire')">Vie scolaire</button>
-        </div>
-        <div id="schoolPostsList"></div>
       </div>
     </section>
 
@@ -1179,114 +1356,129 @@
         <div class="admin-kpi-grid" id="adminKpiGrid"></div>
       </div>
 
-      <!-- CRÉER UN DEMI-PILIER / CO-ADMIN (RÉSERVÉ AU SUPER ADMIN) -->
-      <div class="card">
-        <div class="section-title">
-          <span>Demi-piliers / Co-Admins (Infos de Binga — Créés uniquement par le Super Admin)</span>
-        </div>
-        <p class="muted" style="margin-bottom:12px;">
-          Les Demi-piliers / Co-Admins reçoivent un badge vérifié style Meta et peuvent publier les informations générales concernant Binga.
-        </p>
-        <form id="createCoAdminForm" style="margin-bottom:14px;">
-          <div class="two-col">
-            <div class="form-group">
-              <label for="newCoAdminName">Nom du Demi-pilier / Co-Admin</label>
-              <input type="text" id="newCoAdminName" placeholder="Ex: Responsable Info Binga" required />
-            </div>
-            <div class="form-group">
-              <label for="newCoAdminCode">Code d'accès Co-Admin</label>
-              <div style="display:flex; gap:8px;">
-                <input type="text" id="newCoAdminCode" placeholder="Ex: BNG-ADMIN-01" required />
-                <button type="button" class="btn btn-outline btn-sm" onclick="fillGeneratedCoAdminCode('newCoAdminCode')">Générer</button>
+      <!-- MENU ONGLETS SUPER ADMIN POUR NAVIGUER SANS DÉFILER -->
+      <div class="section-menu-tabs" id="adminMenuTabs">
+        <button type="button" class="menu-tab-btn active" data-tab="schools" onclick="switchAdminTab('schools')">Écoles & Codes</button>
+        <button type="button" class="menu-tab-btn" data-tab="coadmins" onclick="switchAdminTab('coadmins')">Co-Admins Binga</button>
+        <button type="button" class="menu-tab-btn" data-tab="media" onclick="switchAdminTab('media')">Logo & Photos</button>
+        <button type="button" class="menu-tab-btn" data-tab="history" onclick="switchAdminTab('history')">Historique</button>
+      </div>
+
+      <!-- ONGLET ADMIN 1 : CRÉER & GÉRER LES ÉCOLES -->
+      <div id="adminTabSchools">
+        <div class="card">
+          <div class="section-title"><span>Créer une école et générer son code Préfet</span></div>
+          <form id="createSchoolForm">
+            <div class="two-col">
+              <div class="form-group">
+                <label for="newSchoolName">Nom de l'école</label>
+                <input type="text" id="newSchoolName" placeholder="Ex: Complexe Scolaire de Binga" required />
+              </div>
+              <div class="form-group">
+                <label for="newSchoolPrefectName">Nom du Préfet / Responsable</label>
+                <input type="text" id="newSchoolPrefectName" placeholder="Ex: Préfet Jean" required />
               </div>
             </div>
-          </div>
-          <button type="submit" class="btn btn-gold btn-sm">Créer le Co-Admin vérifié</button>
-        </form>
-        <div id="adminCoAdminsList"></div>
-      </div>
-
-      <!-- CRÉER UNE ÉCOLE + GÉNÉRER CODE PRÉFET -->
-      <div class="card">
-        <div class="section-title"><span>Créer une école et générer son code Préfet</span></div>
-        <form id="createSchoolForm">
-          <div class="two-col">
-            <div class="form-group">
-              <label for="newSchoolName">Nom de l'école</label>
-              <input type="text" id="newSchoolName" placeholder="Ex: Complexe Scolaire de Binga" required />
-            </div>
-            <div class="form-group">
-              <label for="newSchoolPrefectName">Nom du Préfet / Responsable</label>
-              <input type="text" id="newSchoolPrefectName" placeholder="Ex: Préfet Jean" required />
-            </div>
-          </div>
-          <div class="two-col">
-            <div class="form-group">
-              <label for="newSchoolCode">Code d'accès Préfet</label>
-              <div style="display:flex; gap:8px;">
-                <input type="text" id="newSchoolCode" placeholder="Ex: BIE-BNG-101" required />
-                <button type="button" class="btn btn-outline btn-sm" onclick="fillGeneratedCode('newSchoolCode')">Générer</button>
+            <div class="two-col">
+              <div class="form-group">
+                <label for="newSchoolCode">Code d'accès Préfet</label>
+                <div style="display:flex; gap:8px;">
+                  <input type="text" id="newSchoolCode" placeholder="Ex: BIE-BNG-101" required />
+                  <button type="button" class="btn btn-outline btn-sm" onclick="fillGeneratedCode('newSchoolCode')">Générer</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="newSchoolPhone">Téléphone / Contact école (optionnel)</label>
+                <input type="text" id="newSchoolPhone" placeholder="Ex: +243 ..." />
               </div>
             </div>
-            <div class="form-group">
-              <label for="newSchoolPhone">Téléphone / Contact école (optionnel)</label>
-              <input type="text" id="newSchoolPhone" placeholder="Ex: +243 ..." />
+            <button type="submit" class="btn btn-navy">Créer l'école (1 mois d'essai offert)</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="section-title"><span>Gestion des écoles, abonnements (5$ / mois), badges (3$ / mois) et codes Préfet</span></div>
+          <div class="two-col" style="margin-bottom:12px;">
+            <input type="text" id="adminSchoolSearch" placeholder="Filtrer par école, Préfet ou code..." oninput="renderAdminView()" />
+            <select id="adminSchoolStatusFilter" onchange="renderAdminView()">
+              <option value="ALL">Tous les statuts</option>
+              <option value="trial">Essai gratuit</option>
+              <option value="active">Actif (5 $ / mois)</option>
+              <option value="suspended">Suspendue</option>
+              <option value="expired">Abonnement terminé</option>
+            </select>
+          </div>
+          <div id="adminSchoolsManagerList"></div>
+        </div>
+      </div>
+
+      <!-- ONGLET ADMIN 2 : DEMI-PILIERS / CO-ADMINS -->
+      <div id="adminTabCoadmins" class="hidden">
+        <div class="card">
+          <div class="section-title">
+            <span>Demi-piliers / Co-Admins (Infos de Binga — Créés uniquement par le Super Admin)</span>
+          </div>
+          <p class="muted" style="margin-bottom:12px;">
+            Les Demi-piliers / Co-Admins reçoivent un badge vérifié style Meta et peuvent publier les informations générales concernant Binga.
+          </p>
+          <form id="createCoAdminForm" style="margin-bottom:14px;">
+            <div class="two-col">
+              <div class="form-group">
+                <label for="newCoAdminName">Nom du Demi-pilier / Co-Admin</label>
+                <input type="text" id="newCoAdminName" placeholder="Ex: Responsable Info Binga" required />
+              </div>
+              <div class="form-group">
+                <label for="newCoAdminCode">Code d'accès Co-Admin</label>
+                <div style="display:flex; gap:8px;">
+                  <input type="text" id="newCoAdminCode" placeholder="Ex: BNG-ADMIN-01" required />
+                  <button type="button" class="btn btn-outline btn-sm" onclick="fillGeneratedCoAdminCode('newCoAdminCode')">Générer</button>
+                </div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-gold btn-sm">Créer le Co-Admin vérifié</button>
+          </form>
+          <div id="adminCoAdminsList"></div>
+        </div>
+      </div>
+
+      <!-- ONGLET ADMIN 3 : PERSONNALISATION LOGO & PHOTOS -->
+      <div id="adminTabMedia" class="hidden">
+        <div class="card">
+          <div class="section-title"><span>Logo & Photos des sections (avec fonction d'ajustement)</span></div>
+          <p class="muted" style="margin-bottom:12px;">
+            L'icône d'installation de l'application reste <strong>BIE</strong> via <code>/manifest.json</code>. Modifiez ici le logo et les photos de chaque section avec ajustement (zoom, rotation, cadrage).
+          </p>
+
+          <div class="list-row">
+            <div>
+              <div style="font-weight:800;">Logo de l'application</div>
+              <div class="muted" style="font-size:0.8rem;">Affiché dans l'en-tête et l'écran d'ouverture</div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <label class="btn btn-outline btn-sm" style="cursor:pointer; margin:0;">
+                Choisir & ajuster
+                <input type="file" accept="image/*" class="hidden" onchange="onPhotoSelectForAdjust(event, 'logo', true)" />
+              </label>
+              <button type="button" class="btn btn-danger btn-sm" onclick="clearMediaSlot('logo', 'Logo')">Retirer</button>
             </div>
           </div>
-          <button type="submit" class="btn btn-navy">Créer l'école (1 mois d'essai offert)</button>
-        </form>
+
+          <div id="adminMediaSlotsContainer"></div>
+        </div>
       </div>
 
-      <!-- PERSONNALISATION LOGO & PHOTOS -->
-      <div class="card">
-        <div class="section-title"><span>Logo & Photos des sections (avec fonction d'ajustement)</span></div>
-        <p class="muted" style="margin-bottom:12px;">
-          L'icône d'installation de l'application reste <strong>BIE</strong> via <code>/manifest.json</code>. Modifiez ici le logo et les photos de chaque section avec ajustement (zoom, rotation, cadrage).
-        </p>
-
-        <div class="list-row">
-          <div>
-            <div style="font-weight:800;">Logo de l'application</div>
-            <div class="muted" style="font-size:0.8rem;">Affiché dans l'en-tête et l'écran d'ouverture</div>
+      <!-- ONGLET ADMIN 4 : JOURNAL D'ACTIVITÉ / HISTORIQUE -->
+      <div id="adminTabHistory" class="hidden">
+        <div class="card">
+          <div class="section-title">
+            <span>Historique & Journal d'activité</span>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="downloadPdfReport()">Télécharger en PDF</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="clearActivityHistory()">Effacer l'historique</button>
+            </div>
           </div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-            <label class="btn btn-outline btn-sm" style="cursor:pointer; margin:0;">
-              Choisir & ajuster
-              <input type="file" accept="image/*" class="hidden" onchange="onPhotoSelectForAdjust(event, 'logo', true)" />
-            </label>
-            <button type="button" class="btn btn-danger btn-sm" onclick="clearMediaSlot('logo', 'Logo')">Retirer</button>
-          </div>
+          <div id="adminActivityLogList"></div>
         </div>
-
-        <div id="adminMediaSlotsContainer"></div>
-      </div>
-
-      <!-- LISTE & GESTION DES ÉCOLES, ABONNEMENTS, BADGES 3$ & CODES -->
-      <div class="card">
-        <div class="section-title"><span>Gestion des écoles, abonnements (5$ / mois), badges (3$ / mois) et codes Préfet</span></div>
-        <div class="two-col" style="margin-bottom:12px;">
-          <input type="text" id="adminSchoolSearch" placeholder="Filtrer par école, Préfet ou code..." oninput="renderAdminView()" />
-          <select id="adminSchoolStatusFilter" onchange="renderAdminView()">
-            <option value="ALL">Tous les statuts</option>
-            <option value="trial">Essai gratuit</option>
-            <option value="active">Actif (5 $ / mois)</option>
-            <option value="suspended">Suspendue</option>
-            <option value="expired">Abonnement terminé</option>
-          </select>
-        </div>
-        <div id="adminSchoolsManagerList"></div>
-      </div>
-
-      <!-- JOURNAL D'ACTIVITÉ / HISTORIQUE -->
-      <div class="card">
-        <div class="section-title">
-          <span>Historique & Journal d'activité</span>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-outline btn-sm" onclick="downloadPdfReport()">Télécharger en PDF</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="clearActivityHistory()">Effacer l'historique</button>
-          </div>
-        </div>
-        <div id="adminActivityLogList"></div>
       </div>
     </section>
   </main>
@@ -1345,6 +1537,35 @@
       </div>
     </div>
   </footer>
+
+  <!-- ================= FENÊTRE COMMENTAIRES & RÉPONSES STYLE FACEBOOK ================= -->
+  <div class="modal-bg" id="fbCommentsModal">
+    <div class="fb-comments-sheet">
+      <div class="fb-comments-header">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeFbCommentsModal()">← Retour</button>
+        <div style="font-weight:900; font-size:0.95rem; text-align:center; flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" id="fbCommentsModalTitle">
+          Commentaires
+        </div>
+        <span class="pill pill-active" id="fbCommentsModalCount">0</span>
+      </div>
+
+      <div class="fb-comments-body" id="fbCommentsListContainer"></div>
+
+      <div class="fb-comments-footer">
+        <div id="fbReplyTargetBar" class="fb-reply-indicator hidden">
+          <span id="fbReplyTargetLabel">Réponse à...</span>
+          <button type="button" class="btn btn-danger btn-sm" onclick="clearFbReplyTarget()">Annuler</button>
+        </div>
+        <form id="fbCommentSubmitForm" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <input type="text" id="fbCommentAuthorInput" placeholder="Votre nom" style="flex:1 1 130px;" />
+          <div style="display:flex; gap:6px; flex:2 1 220px;">
+            <input type="text" id="fbCommentTextInput" placeholder="Écrire un commentaire..." required />
+            <button type="submit" class="btn btn-primary btn-sm">Envoyer</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
 
   <!-- ================= MODAL MON PROFIL ================= -->
   <div class="modal-bg" id="profileModal">
@@ -1556,8 +1777,19 @@
     let pendingDeleteFn = null;
     let deferredInstallPrompt = null;
 
-    // État réponse aux commentaires (style WhatsApp)
-    let activeReplyTarget = null; // { scope: 'school'|'binga', postId, commentId, author, text }
+    // État des onglets actifs
+    let activeHomeTab = "schools";
+    let activeSchoolTab = "posts";
+    let activeAdminTab = "schools";
+
+    // État fenêtre commentaires style Facebook
+    let fbCommentSheetState = {
+      scope: null, // 'school' | 'binga'
+      postId: null,
+      replyToCommentId: null,
+      replyToAuthor: "",
+      expandedReplies: {} // { [commentId]: true }
+    };
 
     // État de la fonction d'ajustement photo
     let adjustTargetKey = "";
@@ -1596,6 +1828,10 @@
     }
 
     function goBackApp() {
+      if (document.getElementById("fbCommentsModal").classList.contains("open")) {
+        closeFbCommentsModal();
+        return;
+      }
       const openModals = document.querySelectorAll(".modal-bg.open");
       if (openModals.length > 0) {
         openModals[openModals.length - 1].classList.remove("open");
@@ -1609,11 +1845,47 @@
         goHome();
         return;
       }
-      if (window.history.length > 1) {
-        window.history.back();
-      } else {
-        goHome();
+      if (activeHomeTab !== "schools") {
+        switchHomeTab("schools");
+        return;
       }
+      goHome();
+    }
+
+    // ================= NAVIGATION PAR ONGLETS =================
+    function switchHomeTab(tab) {
+      activeHomeTab = tab;
+      document.querySelectorAll("#homeMenuTabs .menu-tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+      document.getElementById("homeTabSchools").classList.toggle("hidden", tab !== "schools");
+      document.getElementById("homeTabBinga").classList.toggle("hidden", tab !== "binga");
+    }
+
+    function switchSchoolTab(tab) {
+      activeSchoolTab = tab;
+      document.querySelectorAll("#schoolMenuTabs .menu-tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+      const school = (appData.schools || []).find((s) => s.id === selectedSchoolId);
+      const canManageThisSchool = Boolean(
+        school && (session.role === "admin" || (session.role === "prefect" && session.schoolId === school.id))
+      );
+
+      document.getElementById("schoolTabPostsWrap").classList.toggle("hidden", tab !== "posts");
+      document.getElementById("schoolNotificationsCard").classList.toggle("hidden", !canManageThisSchool || tab !== "notifs");
+      document.getElementById("schoolSubscriptionCard").classList.toggle("hidden", !canManageThisSchool || tab !== "sub");
+    }
+
+    function switchAdminTab(tab) {
+      activeAdminTab = tab;
+      document.querySelectorAll("#adminMenuTabs .menu-tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+      document.getElementById("adminTabSchools").classList.toggle("hidden", tab !== "schools");
+      document.getElementById("adminTabCoadmins").classList.toggle("hidden", tab !== "coadmins");
+      document.getElementById("adminTabMedia").classList.toggle("hidden", tab !== "media");
+      document.getElementById("adminTabHistory").classList.toggle("hidden", tab !== "history");
     }
 
     function showBottomSending(message = "Publication en cours d'envoi...") {
@@ -1741,15 +2013,27 @@
       }
     }
 
+    // SUPPRESSION ISOLÉE : VIDE UNIQUEMENT LE JOURNAL TEXTE DU SUPER ADMIN (AUCUNE FICHE DE L'APP TOUCHÉE)
     function clearActivityHistory() {
       if (session.role !== "admin") return;
       openDeleteConfirm(
-        "Voulez-vous vraiment effacer tout l'historique ?",
-        "Toutes les lignes du journal d'activité seront supprimées.",
+        "Voulez-vous vraiment effacer le journal d'activité ?",
+        "Seuls les messages d'historique du Super Admin seront effacés. Vos écoles, publications et réglages restent intacts.",
         () => {
           appData.activityLog = [];
-          saveAppData(true, "Effacement de l'historique...", "Historique effacé ✓");
-          showToast("Historique effacé.");
+          try {
+            localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(appData));
+          } catch {}
+          renderAdminView();
+          if (typeof window.bieClearAdminLogOnly === "function") {
+            showBottomSending("Effacement de l'historique...");
+            window.bieClearAdminLogOnly().then((ok) => {
+              showBottomSent(ok ? "Historique effacé ✓" : "Historique local effacé ✓");
+            });
+          } else {
+            showBottomSent("Historique effacé ✓");
+          }
+          showToast("Historique du Super Admin effacé (fiches conservées).");
         }
       );
     }
@@ -2209,6 +2493,7 @@
         closeModal("prefectLoginModal");
         updateRoleButtons();
         goHome();
+        switchHomeTab("binga");
         showToast(`Connecté en tant que Demi-pilier / Co-Admin — ${coAdmin.name}`);
         return;
       }
@@ -2240,6 +2525,7 @@
         closeModal("adminLoginModal");
         updateRoleButtons();
         showView("viewAdmin");
+        switchAdminTab("schools");
         renderAdminView();
         showToast("Connexion Super Admin réussie.");
       } else {
@@ -2264,6 +2550,7 @@
 
     document.getElementById("btnCoAdminPortal").addEventListener("click", () => {
       goHome();
+      switchHomeTab("binga");
       const composer = document.getElementById("bingaCoAdminComposer");
       if (composer) composer.scrollIntoView({ behavior: "smooth" });
     });
@@ -2297,9 +2584,9 @@
 
     function goHome() {
       selectedSchoolId = null;
-      activeReplyTarget = null;
       cancelEditPost();
       showView("viewHome");
+      switchHomeTab(activeHomeTab || "schools");
       renderHomeSchools();
       renderBingaGeneralPosts();
     }
@@ -2432,32 +2719,204 @@
       }).join("");
     }
 
-    // ================= RÉPONSE DIRECTE AUX COMMENTAIRES (STYLE WHATSAPP) =================
-    function setReplyTarget(scope, postId, commentId, author, text) {
-      activeReplyTarget = {
+    // ================= FENÊTRE COMMENTAIRES & RÉPONSES STYLE FACEBOOK STUDIO =================
+    function countTotalCommentsAndReplies(post) {
+      const comments = toArr(post?.comments);
+      let total = comments.length;
+      comments.forEach((c) => {
+        total += toArr(c.replies).length;
+      });
+      return total;
+    }
+
+    function openFbCommentsModal(scope, postId) {
+      fbCommentSheetState = {
         scope,
         postId,
-        commentId,
-        author: author || "Commentaire",
-        text: text || ""
+        replyToCommentId: null,
+        replyToAuthor: "",
+        expandedReplies: {}
       };
-      if (scope === "binga") {
-        renderBingaGeneralPosts();
-        const inp = document.getElementById("bcmtText_" + postId);
-        if (inp) inp.focus();
-      } else {
-        renderSchoolPosts();
-        const inp = document.getElementById("cmtText_" + postId);
-        if (inp) inp.focus();
+      clearFbReplyTarget();
+      renderFbCommentsSheet();
+      openModal("fbCommentsModal");
+    }
+
+    function closeFbCommentsModal() {
+      fbCommentSheetState.scope = null;
+      fbCommentSheetState.postId = null;
+      fbCommentSheetState.replyToCommentId = null;
+      fbCommentSheetState.replyToAuthor = "";
+      closeModal("fbCommentsModal");
+    }
+
+    function setFbReplyTarget(commentId, author) {
+      fbCommentSheetState.replyToCommentId = commentId;
+      fbCommentSheetState.replyToAuthor = author || "Commentaire";
+      const bar = document.getElementById("fbReplyTargetBar");
+      const lbl = document.getElementById("fbReplyTargetLabel");
+      const inp = document.getElementById("fbCommentTextInput");
+      if (bar && lbl) {
+        lbl.textContent = `Réponse à ${fbCommentSheetState.replyToAuthor}`;
+        bar.classList.remove("hidden");
+      }
+      if (inp) {
+        inp.placeholder = `Répondre à ${fbCommentSheetState.replyToAuthor}...`;
+        inp.focus();
       }
     }
 
-    function clearReplyTarget(scope, postId) {
-      activeReplyTarget = null;
-      if (scope === "binga") renderBingaGeneralPosts();
-      else renderSchoolPosts();
-      const inp = document.getElementById((scope === "binga" ? "bcmtText_" : "cmtText_") + postId);
-      if (inp) inp.focus();
+    function clearFbReplyTarget() {
+      fbCommentSheetState.replyToCommentId = null;
+      fbCommentSheetState.replyToAuthor = "";
+      const bar = document.getElementById("fbReplyTargetBar");
+      const inp = document.getElementById("fbCommentTextInput");
+      if (bar) bar.classList.add("hidden");
+      if (inp) inp.placeholder = "Écrire un commentaire...";
+    }
+
+    function toggleFbCommentReplies(commentId) {
+      fbCommentSheetState.expandedReplies[commentId] = !fbCommentSheetState.expandedReplies[commentId];
+      renderFbCommentsSheet();
+    }
+
+    function getActiveFbCommentPost() {
+      if (!fbCommentSheetState.scope || !fbCommentSheetState.postId) return null;
+      const list = fbCommentSheetState.scope === "binga" ? (appData.bingaPosts || []) : (appData.posts || []);
+      return list.find((p) => p.id === fbCommentSheetState.postId) || null;
+    }
+
+    function renderFbCommentsSheet() {
+      const post = getActiveFbCommentPost();
+      if (!post) return;
+
+      const totalCount = countTotalCommentsAndReplies(post);
+      document.getElementById("fbCommentsModalTitle").textContent = post.title || "Commentaires";
+      document.getElementById("fbCommentsModalCount").textContent = `${totalCount}`;
+
+      const canModerate = fbCommentSheetState.scope === "binga"
+        ? (session.role === "admin" || session.role === "coadmin")
+        : (session.role === "admin" || (session.role === "prefect" && session.schoolId === post.schoolId));
+
+      const comments = toArr(post.comments);
+      const container = document.getElementById("fbCommentsListContainer");
+
+      if (!comments.length) {
+        container.innerHTML = `<p class="muted" style="text-align:center; padding:28px 10px;">Aucun commentaire pour le moment. Soyez le premier à commenter.</p>`;
+        return;
+      }
+
+      container.innerHTML = comments.map((c) => {
+        const replies = toArr(c.replies);
+        const isExpanded = Boolean(fbCommentSheetState.expandedReplies[c.id]);
+        const initial = escapeHtml((c.author || "U").trim().charAt(0).toUpperCase() || "U");
+
+        const viewRepliesBtnHtml = replies.length > 0
+          ? `<button type="button" class="fb-view-replies-btn" onclick="toggleFbCommentReplies('${c.id}')">
+               <span>${isExpanded ? "∧ Masquer" : "∨ Voir"} ${replies.length === 1 ? "1 réponse" : `les ${replies.length} réponses`}</span>
+             </button>`
+          : "";
+
+        const repliesListHtml = (replies.length > 0 && isExpanded)
+          ? `<div class="fb-replies-box">
+               ${replies.map((r) => {
+                 const rInit = escapeHtml((r.author || "U").trim().charAt(0).toUpperCase() || "U");
+                 return `
+                   <div class="fb-reply-item">
+                     <div class="fb-comment-avatar" style="width:26px; height:26px; font-size:0.74rem;">${rInit}</div>
+                     <div style="flex:1; min-width:0;">
+                       <div class="fb-comment-bubble" style="padding:7px 11px;">
+                         <div class="fb-comment-author" style="font-size:0.8rem;">${escapeHtml(r.author)}</div>
+                         <div class="fb-comment-text" style="font-size:0.86rem;">${escapeHtml(r.text)}</div>
+                       </div>
+                       <div class="fb-comment-meta-bar">
+                         <span>${escapeHtml(r.createdAt || "")}</span>
+                         <button type="button" class="fb-link-btn" onclick="setFbReplyTarget('${c.id}', '${escapeHtml(r.author).replace(/'/g, "\\'")}')">Répondre</button>
+                       </div>
+                     </div>
+                   </div>
+                 `;
+               }).join("")}
+             </div>`
+          : "";
+
+        return `
+          <div class="fb-comment-row">
+            <div class="fb-comment-avatar">${initial}</div>
+            <div class="fb-comment-main">
+              <div class="fb-comment-bubble">
+                <div class="fb-comment-author">${escapeHtml(c.author)}</div>
+                <div class="fb-comment-text">${escapeHtml(c.text)}</div>
+              </div>
+              <div class="fb-comment-meta-bar">
+                <span>${escapeHtml(c.createdAt || "")}</span>
+                <button type="button" class="fb-link-btn" onclick="setFbReplyTarget('${c.id}', '${escapeHtml(c.author).replace(/'/g, "\\'")}')">Répondre</button>
+                ${canModerate ? `<button type="button" class="fb-link-btn" style="color:#FCA5A5;" onclick="deleteCommentFromFbSheet('${c.id}')">Supprimer</button>` : ""}
+              </div>
+              ${viewRepliesBtnHtml}
+              ${repliesListHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("fbCommentSubmitForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const post = getActiveFbCommentPost();
+      if (!post) return;
+
+      const authorInp = document.getElementById("fbCommentAuthorInput");
+      const textInp = document.getElementById("fbCommentTextInput");
+      const defaultAuthor = fbCommentSheetState.scope === "binga" ? "Habitant de Binga" : "Parent / Élève";
+      const author = (authorInp?.value || "").trim() || defaultAuthor;
+      const text = (textInp?.value || "").trim();
+      if (!text) return;
+
+      post.comments = toArr(post.comments);
+
+      if (fbCommentSheetState.replyToCommentId) {
+        const targetComment = post.comments.find((c) => c.id === fbCommentSheetState.replyToCommentId);
+        if (targetComment) {
+          targetComment.replies = toArr(targetComment.replies);
+          targetComment.replies.push({
+            id: "rep_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+            author,
+            text,
+            createdAt: new Date().toLocaleString("fr-FR")
+          });
+          fbCommentSheetState.expandedReplies[targetComment.id] = true;
+        }
+        clearFbReplyTarget();
+      } else {
+        post.comments.push({
+          id: "cmt_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+          author,
+          text,
+          replies: [],
+          createdAt: new Date().toLocaleString("fr-FR")
+        });
+      }
+
+      textInp.value = "";
+      saveAppData(true, "Envoi du commentaire...", "Commentaire envoyé ✓");
+      renderFbCommentsSheet();
+      showToast("Commentaire envoyé.");
+    });
+
+    function deleteCommentFromFbSheet(commentId) {
+      const post = getActiveFbCommentPost();
+      if (!post) return;
+      openDeleteConfirm(
+        "Supprimer ce commentaire ?",
+        "Le commentaire et ses réponses seront retirés.",
+        () => {
+          post.comments = (post.comments || []).filter((c) => c.id !== commentId);
+          saveAppData(true);
+          renderFbCommentsSheet();
+          showToast("Commentaire supprimé.");
+        }
+      );
     }
 
     // ================= ACTUALITÉS GÉNÉRALES DE BINGA (SUPER ADMIN & CO-ADMINS) =================
@@ -2526,40 +2985,6 @@
       );
     }
 
-    function addCommentToBingaPost(event, postId) {
-      event.preventDefault();
-      const nameInp = document.getElementById("bcmtAuthor_" + postId);
-      const textInp = document.getElementById("bcmtText_" + postId);
-      const author = (nameInp?.value || "").trim() || "Habitants de Binga";
-      const text = (textInp?.value || "").trim();
-      if (!text) return;
-
-      const post = (appData.bingaPosts || []).find((p) => p.id === postId);
-      if (!post) return;
-
-      let replyTo = null;
-      if (activeReplyTarget && activeReplyTarget.scope === "binga" && activeReplyTarget.postId === postId) {
-        replyTo = {
-          commentId: activeReplyTarget.commentId,
-          author: activeReplyTarget.author,
-          text: activeReplyTarget.text
-        };
-        activeReplyTarget = null;
-      }
-
-      post.comments = toArr(post.comments);
-      post.comments.push({
-        id: "bcmt_" + Date.now(),
-        author,
-        text,
-        replyTo,
-        createdAt: new Date().toLocaleString("fr-FR")
-      });
-      textInp.value = "";
-      saveAppData(true, "Envoi du commentaire...", "Commentaire envoyé ✓");
-      showToast("Commentaire ajouté.");
-    }
-
     function renderBingaGeneralPosts() {
       const composer = document.getElementById("bingaCoAdminComposer");
       if (composer) {
@@ -2578,33 +3003,7 @@
       }
 
       listEl.innerHTML = posts.map((p) => {
-        const comments = toArr(p.comments);
-        const commentsHtml = comments.map((c) => {
-          const quoteHtml = c.replyTo
-            ? `<div class="reply-quote-box"><strong>↩ ${escapeHtml(c.replyTo.author)}</strong> : ${escapeHtml(String(c.replyTo.text || "").slice(0, 120))}</div>`
-            : "";
-          return `
-            <div class="comment-item">
-              ${quoteHtml}
-              <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:3px;">
-                <strong>${escapeHtml(c.author)}</strong>
-                <span style="font-size:0.75rem; color:#334155;">${escapeHtml(c.createdAt || "")}</span>
-              </div>
-              <div style="color:#000000;">${escapeHtml(c.text)}</div>
-              <div style="margin-top:6px;">
-                <button type="button" class="btn btn-outline btn-sm" onclick="setReplyTarget('binga', '${p.id}', '${c.id}', '${escapeHtml(c.author).replace(/'/g, "\\'")}', '${escapeHtml(c.text).replace(/'/g, "\\'")}')">Répondre</button>
-              </div>
-            </div>
-          `;
-        }).join("");
-
-        const isReplyingHere = activeReplyTarget && activeReplyTarget.scope === "binga" && activeReplyTarget.postId === p.id;
-        const replyBannerHtml = isReplyingHere
-          ? `<div class="replying-to-banner">
-               <span>Réponse à <strong>${escapeHtml(activeReplyTarget.author)}</strong> : « ${escapeHtml(String(activeReplyTarget.text || "").slice(0, 70))} »</span>
-               <button type="button" class="btn btn-danger btn-sm" onclick="clearReplyTarget('binga', '${p.id}')">Annuler</button>
-             </div>`
-          : "";
+        const totalComments = countTotalCommentsAndReplies(p);
 
         return `
           <article class="post-card pinned">
@@ -2623,20 +3022,9 @@
             ${p.photo ? `<img class="post-photo" src="${escapeHtml(p.photo)}" alt="${escapeHtml(p.title)}" />` : ""}
             <div class="post-text">${escapeHtml(p.content)}</div>
             <div class="post-actions">
-              <button type="button" class="btn btn-outline btn-sm" onclick="likeBingaPost('${p.id}')">J'aime (${Number(p.likes || 0)})</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="likeBingaPost('${p.id}')">👍 ${Number(p.likes || 0)}</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="openFbCommentsModal('binga', '${p.id}')">💬 ${totalComments}</button>
               ${canModerate ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteBingaPost('${p.id}')">Supprimer</button>` : ""}
-            </div>
-            <div style="margin-top:12px;">
-              <div style="font-weight:700; color:#000000; font-size:0.86rem; margin-bottom:4px;">Commentaires (${comments.length})</div>
-              ${commentsHtml}
-              ${replyBannerHtml}
-              <form onsubmit="addCommentToBingaPost(event, '${p.id}')" class="two-col" style="margin-top:10px; align-items:end;">
-                <input type="text" id="bcmtAuthor_${p.id}" placeholder="Votre nom (optionnel)" />
-                <div style="display:flex; gap:6px;">
-                  <input type="text" id="bcmtText_${p.id}" placeholder="${isReplyingHere ? "Écrire votre réponse..." : "Écrire un commentaire..."}" required />
-                  <button type="submit" class="btn btn-navy btn-sm">Envoyer</button>
-                </div>
-              </form>
             </div>
           </article>
         `;
@@ -2647,7 +3035,7 @@
     function openSchoolView(schoolId) {
       selectedSchoolId = schoolId;
       selectedCategoryFilter = "ALL";
-      activeReplyTarget = null;
+      activeSchoolTab = "posts";
       document.querySelectorAll("#categoryFilterBar .filter-chip").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.cat === "ALL");
       });
@@ -2694,12 +3082,7 @@
     }
 
     function renderSchoolNotifications(school, canManageThisSchool) {
-      const card = document.getElementById("schoolNotificationsCard");
-      if (!canManageThisSchool) {
-        card.classList.add("hidden");
-        return;
-      }
-      card.classList.remove("hidden");
+      if (!canManageThisSchool) return;
       const notifs = toArr(school.notifications);
       document.getElementById("schoolNotifCountBadge").textContent = `${notifs.length} notification(s)`;
 
@@ -2765,9 +3148,11 @@
         </div>
       `;
 
+      const schoolTabsEl = document.getElementById("schoolMenuTabs");
+      schoolTabsEl.classList.toggle("hidden", !canManageThisSchool);
+
       renderSchoolNotifications(school, canManageThisSchool);
 
-      // L'abonnement et la certification sont visibles UNIQUEMENT par le compte de l'école ou le Super Admin
       const subCard = document.getElementById("schoolSubscriptionCard");
       if (canManageThisSchool) {
         const mpesaImg = appData.media?.mpesaPhoto
@@ -2777,7 +3162,6 @@
           ? `<img class="method-photo" src="${escapeHtml(appData.media.airtelPhoto)}" alt="Airtel Money" />`
           : "";
 
-        subCard.classList.remove("hidden");
         subCard.innerHTML = `
           <div class="section-title">
             <span>Abonnement & Badge Certifié de l'école (Privé)</span>
@@ -2804,8 +3188,6 @@
             </div>
           </div>
         `;
-      } else {
-        subCard.classList.add("hidden");
       }
 
       const composer = document.getElementById("prefectComposerCard");
@@ -2815,6 +3197,7 @@
         composer.classList.add("hidden");
       }
 
+      switchSchoolTab(canManageThisSchool ? activeSchoolTab : "posts");
       renderSchoolPosts();
     }
 
@@ -2884,6 +3267,7 @@
     function startEditPost(postId) {
       const post = (appData.posts || []).find((p) => p.id === postId);
       if (!post) return;
+      switchSchoolTab("posts");
       document.getElementById("editingPostId").value = post.id;
       document.getElementById("postCategorySelect").value = post.category || "Communiqué";
       document.getElementById("postTitleInput").value = post.title || "";
@@ -2951,56 +3335,6 @@
       }
     }
 
-    function addCommentToPost(event, postId) {
-      event.preventDefault();
-      const nameInp = document.getElementById("cmtAuthor_" + postId);
-      const textInp = document.getElementById("cmtText_" + postId);
-      const author = (nameInp?.value || "").trim() || "Parent / Élève";
-      const text = (textInp?.value || "").trim();
-      if (!text) return;
-
-      const post = (appData.posts || []).find((p) => p.id === postId);
-      if (!post) return;
-
-      let replyTo = null;
-      if (activeReplyTarget && activeReplyTarget.scope === "school" && activeReplyTarget.postId === postId) {
-        replyTo = {
-          commentId: activeReplyTarget.commentId,
-          author: activeReplyTarget.author,
-          text: activeReplyTarget.text
-        };
-        activeReplyTarget = null;
-      }
-
-      post.comments = toArr(post.comments);
-      post.comments.push({
-        id: "cmt_" + Date.now(),
-        author,
-        text,
-        replyTo,
-        createdAt: new Date().toLocaleString("fr-FR")
-      });
-      textInp.value = "";
-      saveAppData(true, "Envoi du commentaire...", "Commentaire envoyé ✓");
-      showToast("Commentaire ajouté.");
-    }
-
-    function deleteCommentFromPost(postId, commentId) {
-      const post = (appData.posts || []).find((p) => p.id === postId);
-      if (!post) return;
-      const canManage = session.role === "admin" || (session.role === "prefect" && session.schoolId === post.schoolId);
-      if (!canManage) return;
-      openDeleteConfirm(
-        "Supprimer ce commentaire ?",
-        "Le commentaire sera retiré définitivement.",
-        () => {
-          post.comments = (post.comments || []).filter((c) => c.id !== commentId);
-          saveAppData(true);
-          showToast("Commentaire supprimé.");
-        }
-      );
-    }
-
     function renderSchoolPosts() {
       const listEl = document.getElementById("schoolPostsList");
       const canManage = session.role === "admin" || (session.role === "prefect" && session.schoolId === selectedSchoolId);
@@ -3017,34 +3351,7 @@
       }
 
       listEl.innerHTML = posts.map((p) => {
-        const comments = toArr(p.comments);
-        const commentsHtml = comments.map((c) => {
-          const quoteHtml = c.replyTo
-            ? `<div class="reply-quote-box"><strong>↩ ${escapeHtml(c.replyTo.author)}</strong> : ${escapeHtml(String(c.replyTo.text || "").slice(0, 120))}</div>`
-            : "";
-          return `
-            <div class="comment-item">
-              ${quoteHtml}
-              <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:3px;">
-                <strong>${escapeHtml(c.author)}</strong>
-                <span style="font-size:0.75rem; color:#334155;">${escapeHtml(c.createdAt || "")}</span>
-              </div>
-              <div style="color:#000000;">${escapeHtml(c.text)}</div>
-              <div style="margin-top:6px; display:flex; gap:6px; flex-wrap:wrap;">
-                <button type="button" class="btn btn-outline btn-sm" onclick="setReplyTarget('school', '${p.id}', '${c.id}', '${escapeHtml(c.author).replace(/'/g, "\\'")}', '${escapeHtml(c.text).replace(/'/g, "\\'")}')">Répondre</button>
-                ${canManage ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteCommentFromPost('${p.id}', '${c.id}')">Supprimer</button>` : ""}
-              </div>
-            </div>
-          `;
-        }).join("");
-
-        const isReplyingHere = activeReplyTarget && activeReplyTarget.scope === "school" && activeReplyTarget.postId === p.id;
-        const replyBannerHtml = isReplyingHere
-          ? `<div class="replying-to-banner">
-               <span>Réponse à <strong>${escapeHtml(activeReplyTarget.author)}</strong> : « ${escapeHtml(String(activeReplyTarget.text || "").slice(0, 70))} »</span>
-               <button type="button" class="btn btn-danger btn-sm" onclick="clearReplyTarget('school', '${p.id}')">Annuler</button>
-             </div>`
-          : "";
+        const totalComments = countTotalCommentsAndReplies(p);
 
         return `
           <article class="post-card ${p.pinned ? "pinned" : ""}">
@@ -3064,25 +3371,13 @@
             <div class="post-text">${escapeHtml(p.content)}</div>
 
             <div class="post-actions">
-              <button type="button" class="btn btn-outline btn-sm" onclick="likePost('${p.id}')">J'aime (${Number(p.likes || 0)})</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="likePost('${p.id}')">👍 ${Number(p.likes || 0)}</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="openFbCommentsModal('school', '${p.id}')">💬 ${totalComments}</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="sharePost('${p.id}')">Partager</button>
               ${canManage ? `
                 <button type="button" class="btn btn-outline btn-sm" onclick="startEditPost('${p.id}')">Modifier</button>
                 <button type="button" class="btn btn-danger btn-sm" onclick="deletePost('${p.id}')">Supprimer</button>
               ` : ""}
-            </div>
-
-            <div style="margin-top:12px;">
-              <div style="font-weight:700; color:#000000; font-size:0.86rem; margin-bottom:4px;">Commentaires (${comments.length})</div>
-              ${commentsHtml}
-              ${replyBannerHtml}
-              <form onsubmit="addCommentToPost(event, '${p.id}')" class="two-col" style="margin-top:10px; align-items:end;">
-                <input type="text" id="cmtAuthor_${p.id}" placeholder="Votre nom" />
-                <div style="display:flex; gap:6px;">
-                  <input type="text" id="cmtText_${p.id}" placeholder="${isReplyingHere ? "Écrire votre réponse..." : "Écrire un commentaire..."}" required />
-                  <button type="submit" class="btn btn-navy btn-sm">Envoyer</button>
-                </div>
-              </form>
             </div>
           </article>
         `;
@@ -3464,6 +3759,9 @@
       }
       renderHomeSchools();
       renderBingaGeneralPosts();
+      if (document.getElementById("fbCommentsModal").classList.contains("open")) {
+        renderFbCommentsSheet();
+      }
       if (!document.getElementById("viewSchool").classList.contains("hidden") && selectedSchoolId) {
         renderSchoolDetailView();
       }
@@ -3485,6 +3783,7 @@
     });
     const db = getDatabase(app);
     const dbRef = ref(db, "binga_info_ecole/state");
+    const logRef = ref(db, "binga_info_ecole/state/activityLog");
 
     let initialSyncDone = false;
 
@@ -3512,6 +3811,16 @@
       isApplyingRemote = false;
       return true;
     }
+
+    window.bieClearAdminLogOnly = async function() {
+      try {
+        await set(logRef, []);
+        return true;
+      } catch (err) {
+        console.error("Erreur effacement historique Firebase:", err);
+        return false;
+      }
+    };
 
     window.biePushState = async function(payload) {
       try {
