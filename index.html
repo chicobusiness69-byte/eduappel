@@ -64,6 +64,7 @@
       justify-content: center;
       gap: 14px;
       color: #FFFFFF;
+      cursor: pointer;
       transition: opacity 0.35s ease, visibility 0.35s ease;
     }
 
@@ -71,6 +72,7 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
+      display: none;
     }
 
     .bie-splash-badge {
@@ -90,7 +92,7 @@
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
       transform: scale(0.35);
       opacity: 0;
-      animation: bieZoomIn 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: bieZoomIn 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     .bie-splash-badge img {
@@ -105,14 +107,14 @@
       font-weight: 900;
       color: #FFFFFF;
       opacity: 0;
-      animation: bieFadeUp 0.5s ease 0.35s forwards;
+      animation: bieFadeUp 0.5s ease 0.3s forwards;
     }
 
     .bie-splash-sub {
       font-size: 0.9rem;
       color: #DBEAFE;
       opacity: 0;
-      animation: bieFadeUp 0.5s ease 0.5s forwards;
+      animation: bieFadeUp 0.5s ease 0.45s forwards;
     }
 
     @keyframes bieZoomIn {
@@ -1291,6 +1293,18 @@
   <div class="toast" id="toastBox"></div>
 
   <script>
+    function hideSplash() {
+      const el = document.getElementById("bieSplash");
+      if (el) {
+        el.classList.add("hide");
+        el.style.display = "none";
+      }
+    }
+    setTimeout(hideSplash, 1400);
+    window.addEventListener("load", () => {
+      setTimeout(hideSplash, 1400);
+    });
+
     const SUPER_ADMIN_EMAIL = "chicobusiness69@gmail.com";
     const SUPER_ADMIN_PASS = "Chico899@@";
     const PAYMENT_MPESA = "0815897990";
@@ -1362,12 +1376,6 @@
     let adjustImg = new Image();
     let adjScale = 1, adjOffsetX = 0, adjOffsetY = 0, adjRot = 0;
     let adjDragging = false, adjDragStartX = 0, adjDragStartY = 0;
-
-    function hideSplash() {
-      const el = document.getElementById("bieSplash");
-      if (el) el.classList.add("hide");
-    }
-    setTimeout(hideSplash, 1450);
 
     function updateOnlineState() {
       const banner = document.getElementById("offlineBanner");
@@ -2046,4 +2054,1100 @@
         return {
           state: "trial",
           label: `Essai gratuit (${daysLeft} j restants)`,
-          pillClass: "pill-
+          pillClass: "pill-trial",
+          daysLeft,
+          message: `Période d'essai gratuite d'1 mois active — ${daysLeft} jour(s) restant(s), ensuite ${MONTHLY_PRICE_USD} $ / mois.`
+        };
+      }
+      return {
+        state: "expired",
+        label: "Abonnement terminé",
+        pillClass: "pill-suspended",
+        daysLeft: 0,
+        message: `Votre délai est terminé : l'utilisation de votre compte est coupée. Abonnement : ${MONTHLY_PRICE_USD} $ / mois via M-Pesa (${PAYMENT_MPESA}) ou Airtel Money (${PAYMENT_AIRTEL}).`
+      };
+    }
+
+    function canSchoolPublish(school) {
+      const st = getSchoolSubscriptionStatus(school);
+      return st.state === "active" || st.state === "trial";
+    }
+
+    function buildPaymentProofWaUrl(school, extraLabel = "") {
+      const msg = encodeURIComponent(
+        `Bonjour Super Admin Binga Info École, voici ma preuve de paiement ${extraLabel || `d'abonnement (${MONTHLY_PRICE_USD} $ / mois)`} pour l'école : ${school.name} (Code : ${school.accessCode}).`
+      );
+      return `${WHATSAPP_LINK}?text=${msg}`;
+    }
+
+    document.getElementById("schoolSearchInput").addEventListener("input", renderHomeSchools);
+
+    function renderHomeSchools() {
+      const query = (document.getElementById("schoolSearchInput")?.value || "").trim().toLowerCase();
+      const schools = (appData.schools || []).filter((s) => !s.archived);
+      const filtered = schools.filter((s) => !query || String(s.name || "").toLowerCase().includes(query));
+
+      const activeCount = schools.filter((s) => canSchoolPublish(s)).length;
+      document.getElementById("activeSchoolsCount").textContent =
+        `${activeCount} école(s) active(s) / ${schools.length}`;
+
+      const grid = document.getElementById("schoolsGrid");
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="card"><p class="muted">Aucune école enregistrée pour le moment.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((s) => {
+        const postCount = (appData.posts || []).filter((p) => p.schoolId === s.id).length;
+        const verifiedHtml = s.isVerified ? META_VERIFIED_BADGE_SVG : "";
+        return `
+          <div class="school-card" onclick="openSchoolView('${s.id}')">
+            <div>
+              ${s.homePhoto ? `<img class="section-photo" style="max-height:145px;" src="${escapeHtml(s.homePhoto)}" alt="Photo ${escapeHtml(s.name)}" />` : ""}
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:8px;">
+                <div style="font-size:1.05rem; font-weight:900; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <span>${escapeHtml(s.name)}</span>
+                  ${verifiedHtml}
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <img class="avatar-sm" src="${s.prefectPhoto ? escapeHtml(s.prefectPhoto) : DEFAULT_AVATAR_SVG}" alt="Profil Préfet" />
+                <div class="muted">Responsable : ${escapeHtml(s.prefectName || "Préfet")}</div>
+              </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid var(--border); font-size:0.82rem; font-weight:700;">
+              <span>${postCount} publication(s)</span>
+              <span>Voir →</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ================= ACTUALITÉS GÉNÉRALES DE BINGA (SUPER ADMIN & CO-ADMINS) =================
+    document.getElementById("bingaNewsForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (session.role !== "admin" && session.role !== "coadmin") {
+        showToast("Seul le Super Admin ou un Demi-pilier / Co-Admin peut publier ici.");
+        return;
+      }
+
+      const category = document.getElementById("bingaNewsCategory").value;
+      const title = document.getElementById("bingaNewsTitle").value.trim();
+      const content = document.getElementById("bingaNewsContent").value.trim();
+      if (!title || !content) return;
+
+      let authorName = "Super Admin";
+      let authorPhoto = appData.adminProfile?.photo || "";
+      if (session.role === "coadmin" && session.coAdminId) {
+        const ca = (appData.coAdmins || []).find((c) => c.id === session.coAdminId);
+        authorName = ca?.name || "Co-Admin Binga";
+        authorPhoto = ca?.photo || "";
+      }
+
+      appData.bingaPosts = toArr(appData.bingaPosts);
+      appData.bingaPosts.unshift({
+        id: "bpost_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        category,
+        title,
+        content,
+        photo: bingaPostPhotoDraft || "",
+        author: authorName,
+        authorPhoto,
+        verified: true,
+        likes: 0,
+        comments: [],
+        createdAt: new Date().toLocaleString("fr-FR")
+      });
+
+      clearComposerPhotoDraft("binga");
+      document.getElementById("bingaNewsForm").reset();
+      addLogEntry(`Info Binga publiée par ${authorName} : "${title}".`);
+      saveAppData(true);
+      showToast("Information de Binga publiée.");
+    });
+
+    function likeBingaPost(postId) {
+      const post = (appData.bingaPosts || []).find((p) => p.id === postId);
+      if (!post) return;
+      post.likes = Number(post.likes || 0) + 1;
+      saveAppData(true);
+    }
+
+    function deleteBingaPost(postId) {
+      if (session.role !== "admin" && session.role !== "coadmin") return;
+      const post = (appData.bingaPosts || []).find((p) => p.id === postId);
+      if (!post) return;
+      openDeleteConfirm(
+        "Supprimer cette publication de Binga ?",
+        `Annonce : "${post.title}"`,
+        () => {
+          appData.bingaPosts = (appData.bingaPosts || []).filter((p) => p.id !== postId);
+          addLogEntry(`Info Binga supprimée : "${post.title}".`);
+          saveAppData(true);
+          showToast("Publication supprimée.");
+        }
+      );
+    }
+
+    function addCommentToBingaPost(event, postId) {
+      event.preventDefault();
+      const nameInp = document.getElementById("bcmtAuthor_" + postId);
+      const textInp = document.getElementById("bcmtText_" + postId);
+      const author = (nameInp?.value || "").trim() || "Habitants de Binga";
+      const text = (textInp?.value || "").trim();
+      if (!text) return;
+
+      const post = (appData.bingaPosts || []).find((p) => p.id === postId);
+      if (!post) return;
+      post.comments = toArr(post.comments);
+      post.comments.push({
+        id: "bcmt_" + Date.now(),
+        author,
+        text,
+        createdAt: new Date().toLocaleString("fr-FR")
+      });
+      textInp.value = "";
+      saveAppData(true);
+      showToast("Commentaire ajouté.");
+    }
+
+    function renderBingaGeneralPosts() {
+      const composer = document.getElementById("bingaCoAdminComposer");
+      if (composer) {
+        composer.classList.toggle("hidden", session.role !== "admin" && session.role !== "coadmin");
+      }
+
+      const listEl = document.getElementById("bingaGeneralPostsList");
+      if (!listEl) return;
+
+      const posts = toArr(appData.bingaPosts);
+      const canModerate = session.role === "admin" || session.role === "coadmin";
+
+      if (!posts.length) {
+        listEl.innerHTML = `<p class="muted">Aucune information générale de Binga publiée pour le moment.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = posts.map((p) => {
+        const comments = toArr(p.comments);
+        const commentsHtml = comments.map((c) => `
+          <div class="comment-item">
+            <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:3px;">
+              <strong>${escapeHtml(c.author)}</strong>
+              <span class="muted" style="font-size:0.75rem;">${escapeHtml(c.createdAt || "")}</span>
+            </div>
+            <div>${escapeHtml(c.text)}</div>
+          </div>
+        `).join("");
+
+        return `
+          <article class="post-card pinned">
+            <div class="post-meta">
+              <div>
+                <span class="pill pill-cat">${escapeHtml(p.category || "Info Binga")}</span>
+                <strong style="color:#FFFFFF; margin-left:6px;">${escapeHtml(p.title)}</strong>
+              </div>
+              <span>${escapeHtml(p.createdAt || "")}</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+              <img class="avatar-sm" style="width:32px; height:32px;" src="${p.authorPhoto ? escapeHtml(p.authorPhoto) : DEFAULT_AVATAR_SVG}" alt="Auteur" />
+              <span style="font-weight:800; font-size:0.86rem; display:inline-flex; align-items:center; gap:5px;">
+                <span>${escapeHtml(p.author || "Super Admin")}</span>
+                ${META_VERIFIED_BADGE_SVG}
+              </span>
+            </div>
+            ${p.photo ? `<img class="post-photo" src="${escapeHtml(p.photo)}" alt="${escapeHtml(p.title)}" />` : ""}
+            <div class="post-text">${escapeHtml(p.content)}</div>
+            <div class="post-actions">
+              <button type="button" class="btn btn-outline btn-sm" onclick="likeBingaPost('${p.id}')">J'aime (${Number(p.likes || 0)})</button>
+              ${canModerate ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteBingaPost('${p.id}')">Supprimer</button>` : ""}
+            </div>
+            <div style="margin-top:12px;">
+              <div class="muted" style="font-weight:700; margin-bottom:4px;">Commentaires (${comments.length})</div>
+              ${commentsHtml}
+              <form onsubmit="addCommentToBingaPost(event, '${p.id}')" class="two-col" style="margin-top:10px; align-items:end;">
+                <input type="text" id="bcmtAuthor_${p.id}" placeholder="Votre nom (optionnel)" />
+                <div style="display:flex; gap:6px;">
+                  <input type="text" id="bcmtText_${p.id}" placeholder="Écrire un commentaire..." required />
+                  <button type="submit" class="btn btn-navy btn-sm">Envoyer</button>
+                </div>
+              </form>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // ================= VUE D'UNE ÉCOLE =================
+    function openSchoolView(schoolId) {
+      selectedSchoolId = schoolId;
+      selectedCategoryFilter = "ALL";
+      document.querySelectorAll("#categoryFilterBar .filter-chip").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.cat === "ALL");
+      });
+      cancelEditPost();
+      showView("viewSchool");
+      renderSchoolDetailView();
+    }
+
+    function setPostCategoryFilter(cat) {
+      selectedCategoryFilter = cat;
+      document.querySelectorAll("#categoryFilterBar .filter-chip").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.cat === cat);
+      });
+      renderSchoolPosts();
+    }
+
+    document.getElementById("btnShareSchool").addEventListener("click", async () => {
+      const school = (appData.schools || []).find((s) => s.id === selectedSchoolId);
+      if (!school) return;
+      const shareText = `Binga Info École — ${school.name}\nConsultez les informations de l'école sur : ${window.location.href}`;
+      try {
+        await navigator.clipboard.writeText(shareText);
+        showToast("Lien et résumé de l'école copiés.");
+      } catch {
+        showToast(shareText);
+      }
+    });
+
+    function deleteSchoolNotification(schoolId, notifId) {
+      const school = (appData.schools || []).find((s) => s.id === schoolId);
+      if (!school) return;
+      const canManage = session.role === "admin" || (session.role === "prefect" && session.schoolId === school.id);
+      if (!canManage) return;
+      const notif = (school.notifications || []).find((n) => n.id === notifId);
+      openDeleteConfirm(
+        "Voulez-vous vraiment supprimer cette notification ?",
+        notif ? notif.message : "Cette notification sera retirée de votre boîte.",
+        () => {
+          school.notifications = (school.notifications || []).filter((n) => n.id !== notifId);
+          saveAppData(true);
+          showToast("Notification supprimée.");
+        }
+      );
+    }
+
+    function renderSchoolNotifications(school, canManageThisSchool) {
+      const card = document.getElementById("schoolNotificationsCard");
+      if (!canManageThisSchool) {
+        card.classList.add("hidden");
+        return;
+      }
+      card.classList.remove("hidden");
+      const notifs = toArr(school.notifications);
+      document.getElementById("schoolNotifCountBadge").textContent = `${notifs.length} notification(s)`;
+
+      const listEl = document.getElementById("schoolNotificationsList");
+      if (!notifs.length) {
+        listEl.innerHTML = `<p class="muted">Aucune notification pour le moment.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = notifs.map((n) => `
+        <div class="notif-item">
+          <div>
+            <div style="font-weight:700;">${escapeHtml(n.message)}</div>
+            <div class="muted" style="font-size:0.76rem;">${escapeHtml(n.createdAt || "")}</div>
+          </div>
+          <button type="button" class="btn btn-danger btn-sm" onclick="deleteSchoolNotification('${school.id}', '${n.id}')">Supprimer</button>
+        </div>
+      `).join("");
+    }
+
+    function renderSchoolDetailView() {
+      const school = (appData.schools || []).find((s) => s.id === selectedSchoolId);
+      if (!school) {
+        goHome();
+        return;
+      }
+
+      const sub = getSchoolSubscriptionStatus(school);
+      const canManageThisSchool =
+        session.role === "admin" || (session.role === "prefect" && session.schoolId === school.id);
+
+      const verifiedBadgeHtml = school.isVerified
+        ? `<span class="meta-verified-pill">${META_VERIFIED_BADGE_SVG}<span>École Certifiée</span></span>`
+        : "";
+
+      document.getElementById("schoolHeaderCard").innerHTML = `
+        ${school.homePhoto ? `<img class="section-photo" src="${escapeHtml(school.homePhoto)}" alt="Photo d'accueil ${escapeHtml(school.name)}" />` : ""}
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <img class="avatar-lg" src="${school.prefectPhoto ? escapeHtml(school.prefectPhoto) : DEFAULT_AVATAR_SVG}" alt="Profil Préfet" />
+            <div>
+              <h1 style="font-size:1.35rem; font-weight:900; margin-bottom:4px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span>${escapeHtml(school.name)}</span>
+                ${verifiedBadgeHtml}
+              </h1>
+              <div class="muted">Préfet : <strong>${escapeHtml(school.prefectName || "Préfet")}</strong>${school.phone ? ` • Contact : ${escapeHtml(school.phone)}` : ""}</div>
+              ${school.prefectBio ? `<div class="muted" style="margin-top:4px;">${escapeHtml(school.prefectBio)}</div>` : ""}
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            ${canManageThisSchool ? `<span class="pill ${sub.pillClass}">${escapeHtml(sub.label)}</span>` : ""}
+            ${canManageThisSchool ? `
+              <label class="btn btn-outline btn-sm" style="cursor:pointer; margin:0;">
+                Photo accueil école
+                <input type="file" accept="image/*" class="hidden" onchange="onPhotoSelectForAdjust(event, 'schoolHomePhoto_${school.id}', false)" />
+              </label>
+              ${school.homePhoto ? `<button type="button" class="btn btn-danger btn-sm" onclick="clearSchoolHomePhoto('${school.id}')">Retirer photo</button>` : ""}
+            ` : ""}
+            ${session.role === "prefect" && session.schoolId === school.id
+              ? `<button type="button" class="btn btn-outline btn-sm" onclick="openProfileModal()">Modifier mon profil</button>`
+              : ""}
+          </div>
+        </div>
+      `;
+
+      renderSchoolNotifications(school, canManageThisSchool);
+
+      // L'abonnement et la certification sont visibles UNIQUEMENT par le compte de l'école ou le Super Admin
+      const subCard = document.getElementById("schoolSubscriptionCard");
+      if (canManageThisSchool) {
+        const mpesaImg = appData.media?.mpesaPhoto
+          ? `<img class="method-photo" src="${escapeHtml(appData.media.mpesaPhoto)}" alt="M-Pesa" />`
+          : "";
+        const airtelImg = appData.media?.airtelPhoto
+          ? `<img class="method-photo" src="${escapeHtml(appData.media.airtelPhoto)}" alt="Airtel Money" />`
+          : "";
+
+        subCard.classList.remove("hidden");
+        subCard.innerHTML = `
+          <div class="section-title">
+            <span>Abonnement & Badge Certifié de l'école (Privé)</span>
+            ${school.isVerified ? `<span class="meta-verified-pill">${META_VERIFIED_BADGE_SVG}<span>Certifié (${VERIFIED_BADGE_PRICE_USD}$ / mois)</span></span>` : `<span class="pill pill-trial">Badge certifié : ${VERIFIED_BADGE_PRICE_USD}$ / mois</span>`}
+          </div>
+          <p style="font-weight:700; margin-bottom:8px;">${escapeHtml(sub.message)}</p>
+          <div class="payment-box">
+            <div style="font-weight:800; margin-bottom:8px;">Tarifs : Abonnement <strong>${MONTHLY_PRICE_USD} $ / mois</strong> (après 1 mois d'essai gratuit) • Badge certifié style Meta : <strong>${VERIFIED_BADGE_PRICE_USD} $ / mois</strong></div>
+            <div class="payment-method-line">
+              ${mpesaImg}
+              <div>M-Pesa : <strong>${PAYMENT_MPESA}</strong></div>
+            </div>
+            <div class="payment-method-line">
+              ${airtelImg}
+              <div>Airtel Money : <strong>${PAYMENT_AIRTEL}</strong></div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+              <a class="btn btn-wa btn-sm" href="${buildPaymentProofWaUrl(school, `d'abonnement (${MONTHLY_PRICE_USD} $ / mois)`)}" target="_blank" rel="noopener">
+                Preuve paiement abonnement (5$)
+              </a>
+              <a class="btn btn-primary btn-sm" href="${buildPaymentProofWaUrl(school, `du badge certifié (${VERIFIED_BADGE_PRICE_USD} $ / mois)`)}" target="_blank" rel="noopener">
+                Demander / Payer badge certifié (3$)
+              </a>
+            </div>
+          </div>
+        `;
+      } else {
+        subCard.classList.add("hidden");
+      }
+
+      const composer = document.getElementById("prefectComposerCard");
+      if (canManageThisSchool && canSchoolPublish(school)) {
+        composer.classList.remove("hidden");
+      } else {
+        composer.classList.add("hidden");
+      }
+
+      renderSchoolPosts();
+    }
+
+    document.getElementById("postForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const school = (appData.schools || []).find((s) => s.id === selectedSchoolId);
+      if (!school) return;
+      const canManage = session.role === "admin" || (session.role === "prefect" && session.schoolId === school.id);
+      if (!canManage) {
+        showToast("Seul le Préfet de cette école ou le Super Admin peut publier.");
+        return;
+      }
+      if (!canSchoolPublish(school)) {
+        showToast("Délai terminé : l'utilisation du compte pour publier est coupée.");
+        return;
+      }
+
+      const editId = document.getElementById("editingPostId").value;
+      const category = document.getElementById("postCategorySelect").value;
+      const title = document.getElementById("postTitleInput").value.trim();
+      const content = document.getElementById("postContentInput").value.trim();
+      const pinned = Boolean(document.getElementById("postPinnedInput").checked);
+      if (!title || !content) return;
+
+      appData.posts = toArr(appData.posts);
+
+      if (editId) {
+        const idx = appData.posts.findIndex((p) => p.id === editId);
+        if (idx !== -1) {
+          appData.posts[idx] = {
+            ...appData.posts[idx],
+            category,
+            title,
+            content,
+            photo: schoolPostPhotoDraft || appData.posts[idx].photo || "",
+            pinned,
+            updatedAt: new Date().toLocaleString("fr-FR")
+          };
+          addLogEntry(`Publication modifiée dans ${school.name} : "${title}".`);
+          showToast("Publication mise à jour.");
+        }
+      } else {
+        appData.posts.unshift({
+          id: "post_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          schoolId: school.id,
+          author: session.role === "admin" ? (appData.adminProfile?.displayName || "Super Admin") : (school.prefectName || "Préfet"),
+          authorVerified: session.role === "admin" || Boolean(school.isVerified),
+          category,
+          title,
+          content,
+          photo: schoolPostPhotoDraft || "",
+          pinned,
+          likes: 0,
+          comments: [],
+          createdAt: new Date().toLocaleString("fr-FR")
+        });
+        addLogEntry(`Nouvelle publication dans ${school.name} (${category}) : "${title}".`);
+        showToast("Annonce publiée en direct.");
+      }
+
+      cancelEditPost();
+      saveAppData(true);
+    });
+
+    function startEditPost(postId) {
+      const post = (appData.posts || []).find((p) => p.id === postId);
+      if (!post) return;
+      document.getElementById("editingPostId").value = post.id;
+      document.getElementById("postCategorySelect").value = post.category || "Communiqué";
+      document.getElementById("postTitleInput").value = post.title || "";
+      document.getElementById("postContentInput").value = post.content || "";
+      document.getElementById("postPinnedInput").checked = Boolean(post.pinned);
+      schoolPostPhotoDraft = post.photo || "";
+      if (schoolPostPhotoDraft) {
+        setOptionalPhotoEl("schoolPostDraftPreview", schoolPostPhotoDraft);
+        document.getElementById("btnClearSchoolDraftPhoto").classList.remove("hidden");
+      } else {
+        clearComposerPhotoDraft("school");
+      }
+      document.getElementById("composerTitle").textContent = "Modifier la publication";
+      document.getElementById("btnSubmitPost").textContent = "Enregistrer les modifications";
+      document.getElementById("btnCancelEditPost").classList.remove("hidden");
+      document.getElementById("prefectComposerCard").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function cancelEditPost() {
+      document.getElementById("editingPostId").value = "";
+      document.getElementById("postForm").reset();
+      clearComposerPhotoDraft("school");
+      document.getElementById("composerTitle").textContent = "Publier une nouvelle information";
+      document.getElementById("btnSubmitPost").textContent = "Publier l'annonce";
+      document.getElementById("btnCancelEditPost").classList.add("hidden");
+    }
+
+    function deletePost(postId) {
+      const post = (appData.posts || []).find((p) => p.id === postId);
+      if (!post) return;
+      const canManage = session.role === "admin" || (session.role === "prefect" && session.schoolId === post.schoolId);
+      if (!canManage) {
+        showToast("Action non autorisée.");
+        return;
+      }
+      openDeleteConfirm(
+        "Supprimer cette publication ?",
+        `Annonce : "${post.title}"`,
+        () => {
+          appData.posts = (appData.posts || []).filter((p) => p.id !== postId);
+          addLogEntry(`Publication supprimée : "${post.title}".`);
+          saveAppData(true);
+          showToast("Publication supprimée.");
+        }
+      );
+    }
+
+    function likePost(postId) {
+      const post = (appData.posts || []).find((p) => p.id === postId);
+      if (!post) return;
+      post.likes = Number(post.likes || 0) + 1;
+      saveAppData(true);
+    }
+
+    async function sharePost(postId) {
+      const post = (appData.posts || []).find((p) => p.id === postId);
+      const school = (appData.schools || []).find((s) => s.id === selectedSchoolId);
+      if (!post) return;
+      const text = `${school ? school.name + " — " : ""}${post.title}\n${post.content}\n(${window.location.href})`;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("Publication copiée pour partage.");
+      } catch {
+        showToast(text);
+      }
+    }
+
+    function addCommentToPost(event, postId) {
+      event.preventDefault();
+      const nameInp = document.getElementById("cmtAuthor_" + postId);
+      const textInp = document.getElementById("cmtText_" + postId);
+      const author = (nameInp?.value || "").trim() || "Parent / Élève";
+      const text = (textInp?.value || "").trim();
+      if (!text) return;
+
+      const post = (appData.posts || []).find((p) => p.id === postId);
+      if (!post) return;
+      post.comments = toArr(post.comments);
+      post.comments.push({
+        id: "cmt_" + Date.now(),
+        author,
+        text,
+        createdAt: new Date().toLocaleString("fr-FR")
+      });
+      textInp.value = "";
+      saveAppData(true);
+      showToast("Commentaire ajouté.");
+    }
+
+    function deleteCommentFromPost(postId, commentId) {
+      const post = (appData.posts || []).find((p) => p.id === postId);
+      if (!post) return;
+      const canManage = session.role === "admin" || (session.role === "prefect" && session.schoolId === post.schoolId);
+      if (!canManage) return;
+      openDeleteConfirm(
+        "Supprimer ce commentaire ?",
+        "Le commentaire sera retiré définitivement.",
+        () => {
+          post.comments = (post.comments || []).filter((c) => c.id !== commentId);
+          saveAppData(true);
+          showToast("Commentaire supprimé.");
+        }
+      );
+    }
+
+    function renderSchoolPosts() {
+      const listEl = document.getElementById("schoolPostsList");
+      const canManage = session.role === "admin" || (session.role === "prefect" && session.schoolId === selectedSchoolId);
+
+      let posts = (appData.posts || []).filter((p) => p.schoolId === selectedSchoolId);
+      if (selectedCategoryFilter !== "ALL") {
+        posts = posts.filter((p) => (p.category || "Communiqué") === selectedCategoryFilter);
+      }
+      posts = [...posts].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+
+      if (!posts.length) {
+        listEl.innerHTML = `<p class="muted">Aucune publication dans cette catégorie pour le moment.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = posts.map((p) => {
+        const comments = toArr(p.comments);
+        const commentsHtml = comments.map((c) => `
+          <div class="comment-item">
+            <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:3px;">
+              <strong>${escapeHtml(c.author)}</strong>
+              <span class="muted" style="font-size:0.75rem;">${escapeHtml(c.createdAt || "")}</span>
+            </div>
+            <div>${escapeHtml(c.text)}</div>
+            ${canManage ? `<div style="margin-top:6px;"><button type="button" class="btn btn-danger btn-sm" onclick="deleteCommentFromPost('${p.id}', '${c.id}')">Supprimer</button></div>` : ""}
+          </div>
+        `).join("");
+
+        return `
+          <article class="post-card ${p.pinned ? "pinned" : ""}">
+            <div class="post-meta">
+              <div>
+                ${p.pinned ? `<span class="pill pill-urgent">ÉPINGLÉ</span>` : ""}
+                <span class="pill pill-cat">${escapeHtml(p.category || "Communiqué")}</span>
+                <strong style="color:#FFFFFF; margin-left:6px;">${escapeHtml(p.title)}</strong>
+              </div>
+              <span>${escapeHtml(p.createdAt || "")}${p.updatedAt ? ` (modifié ${escapeHtml(p.updatedAt)})` : ""}</span>
+            </div>
+            <div class="muted" style="margin-bottom:8px; display:inline-flex; align-items:center; gap:5px;">
+              <span>Par : ${escapeHtml(p.author || "Préfet")}</span>
+              ${p.authorVerified ? META_VERIFIED_BADGE_SVG : ""}
+            </div>
+            ${p.photo ? `<img class="post-photo" src="${escapeHtml(p.photo)}" alt="${escapeHtml(p.title)}" />` : ""}
+            <div class="post-text">${escapeHtml(p.content)}</div>
+
+            <div class="post-actions">
+              <button type="button" class="btn btn-outline btn-sm" onclick="likePost('${p.id}')">J'aime (${Number(p.likes || 0)})</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="sharePost('${p.id}')">Partager</button>
+              ${canManage ? `
+                <button type="button" class="btn btn-outline btn-sm" onclick="startEditPost('${p.id}')">Modifier</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deletePost('${p.id}')">Supprimer</button>
+              ` : ""}
+            </div>
+
+            <div style="margin-top:12px;">
+              <div class="muted" style="font-weight:700; margin-bottom:4px;">Commentaires (${comments.length})</div>
+              ${commentsHtml}
+              <form onsubmit="addCommentToPost(event, '${p.id}')" class="two-col" style="margin-top:10px; align-items:end;">
+                <input type="text" id="cmtAuthor_${p.id}" placeholder="Votre nom" />
+                <div style="display:flex; gap:6px;">
+                  <input type="text" id="cmtText_${p.id}" placeholder="Écrire un commentaire..." required />
+                  <button type="submit" class="btn btn-navy btn-sm">Envoyer</button>
+                </div>
+              </form>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // ================= CO-ADMINS / DEMI-PILIERS (CRÉÉS UNIQUEMENT PAR SUPER ADMIN) =================
+    function generateCoAdminCode() {
+      const num = Math.floor(10 + Math.random() * 90);
+      return `BNG-CO-${num}`;
+    }
+
+    function fillGeneratedCoAdminCode(inputId) {
+      const el = document.getElementById(inputId);
+      if (el) el.value = generateCoAdminCode();
+    }
+
+    document.getElementById("createCoAdminForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (session.role !== "admin") {
+        showToast("Seul le Super Admin peut créer un Demi-pilier / Co-Admin.");
+        return;
+      }
+
+      const name = document.getElementById("newCoAdminName").value.trim();
+      const accessCode = document.getElementById("newCoAdminCode").value.trim() || generateCoAdminCode();
+      if (!name) return;
+
+      appData.coAdmins = toArr(appData.coAdmins);
+      appData.coAdmins.unshift({
+        id: "coadmin_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+        name,
+        accessCode,
+        phone: "",
+        bio: "Demi-pilier / Co-Admin — Infos de Binga",
+        photo: "",
+        verified: true,
+        active: true,
+        createdAt: new Date().toLocaleString("fr-FR")
+      });
+
+      document.getElementById("createCoAdminForm").reset();
+      addLogEntry(`Nouveau Demi-pilier / Co-Admin créé par le Super Admin : "${name}" (${accessCode}).`);
+      saveAppData(true);
+      showToast(`Co-Admin « ${name} » créé avec badge vérifié.`);
+    });
+
+    function toggleCoAdminActive(coAdminId) {
+      if (session.role !== "admin") return;
+      const ca = (appData.coAdmins || []).find((c) => c.id === coAdminId);
+      if (!ca) return;
+      ca.active = ca.active === false ? true : false;
+      addLogEntry(`${ca.active ? "Activation" : "Désactivation"} du Co-Admin "${ca.name}".`);
+      saveAppData(true);
+      showToast(ca.active ? "Co-Admin activé." : "Co-Admin désactivé.");
+    }
+
+    function deleteCoAdmin(coAdminId) {
+      if (session.role !== "admin") return;
+      const ca = (appData.coAdmins || []).find((c) => c.id === coAdminId);
+      if (!ca) return;
+      openDeleteConfirm(
+        "Supprimer ce Demi-pilier / Co-Admin ?",
+        `Compte : ${ca.name} (${ca.accessCode})`,
+        () => {
+          appData.coAdmins = (appData.coAdmins || []).filter((c) => c.id !== coAdminId);
+          addLogEntry(`Co-Admin supprimé : "${ca.name}".`);
+          saveAppData(true);
+          showToast("Co-Admin supprimé.");
+        }
+      );
+    }
+
+    // ================= GESTION ÉCOLES & ABONNEMENTS =================
+    function generateAccessCode() {
+      const num = Math.floor(100 + Math.random() * 900);
+      return `BIE-${num}`;
+    }
+
+    function fillGeneratedCode(inputId) {
+      const el = document.getElementById(inputId);
+      if (el) el.value = generateAccessCode();
+    }
+
+    async function copyPrefectCode(code) {
+      try {
+        await navigator.clipboard.writeText(code);
+        showToast(`Code copié : ${code}`);
+      } catch {
+        showToast(`Code : ${code}`);
+      }
+    }
+
+    function exportAdminBackupJson() {
+      if (session.role !== "admin") return;
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `binga-info-ecole-sauvegarde-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Sauvegarde JSON téléchargée.");
+    }
+
+    document.getElementById("createSchoolForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (session.role !== "admin") return;
+
+      const name = document.getElementById("newSchoolName").value.trim();
+      const prefectName = document.getElementById("newSchoolPrefectName").value.trim() || "Préfet";
+      const accessCode = document.getElementById("newSchoolCode").value.trim() || generateAccessCode();
+      const phone = document.getElementById("newSchoolPhone").value.trim();
+      if (!name) return;
+
+      const now = Date.now();
+      const newSchool = {
+        id: "school_" + now + "_" + Math.random().toString(36).slice(2, 5),
+        name,
+        prefectName,
+        prefectBio: "",
+        prefectPhoto: "",
+        homePhoto: "",
+        accessCode,
+        phone,
+        isVerified: false,
+        createdAt: now,
+        trialEndsAt: now + TRIAL_MS,
+        paidUntil: 0,
+        manuallySuspended: false,
+        archived: false,
+        notifications: [
+          {
+            id: "notif_" + now,
+            message: "📣 Bienvenue sur Binga Info École : 1 mois d'essai gratuit activé, puis 5 $ / mois.",
+            type: "welcome",
+            createdAt: new Date().toLocaleString("fr-FR")
+          }
+        ]
+      };
+
+      appData.schools = toArr(appData.schools);
+      appData.schools.unshift(newSchool);
+      addLogEntry(`École créée : "${name}" (Préfet : ${prefectName}, essai 30 jours offert).`);
+      document.getElementById("createSchoolForm").reset();
+      saveAppData(true);
+      showToast(`École « ${name} » créée (1 mois d'essai gratuit).`);
+    });
+
+    function confirmSchoolPayment(schoolId) {
+      if (session.role !== "admin") return;
+      const school = (appData.schools || []).find((s) => s.id === schoolId);
+      if (!school) return;
+      const base = Math.max(Date.now(), Number(school.paidUntil || 0));
+      school.paidUntil = base + SUB_MS;
+      school.manuallySuspended = false;
+      school._expiringAlertSent = false;
+      school._expiredAlertSent = false;
+      addSchoolNotification(school.id, `📣 Paiement de ${MONTHLY_PRICE_USD} $ / mois validé par le Super Admin : votre abonnement est prolongé de 30 jours.`, "payment");
+      addLogEntry(`Paiement de ${MONTHLY_PRICE_USD} $ / mois confirmé pour "${school.name}".`);
+      saveAppData(true);
+      showToast(`Abonnement de 30 jours validé pour ${school.name}.`);
+    }
+
+    function toggleSchoolVerifiedBadge(schoolId) {
+      if (session.role !== "admin") return;
+      const school = (appData.schools || []).find((s) => s.id === schoolId);
+      if (!school) return;
+      school.isVerified = !Boolean(school.isVerified);
+      addSchoolNotification(
+        school.id,
+        school.isVerified
+          ? `📣 Badge certifié style Meta (${VERIFIED_BADGE_PRICE_USD} $ / mois) activé sur votre école par le Super Admin.`
+          : "📣 Badge certifié désactivé sur votre école par le Super Admin.",
+        "badge"
+      );
+      addLogEntry(`${school.isVerified ? "Badge certifié (3$/mois) activé" : "Badge certifié retiré"} pour "${school.name}".`);
+      saveAppData(true);
+      showToast(school.isVerified ? "Badge certifié activé." : "Badge certifié retiré.");
+    }
+
+    function toggleSuspendSchool(schoolId) {
+      if (session.role !== "admin") return;
+      const school = (appData.schools || []).find((s) => s.id === schoolId);
+      if (!school) return;
+      school.manuallySuspended = !school.manuallySuspended;
+      addSchoolNotification(
+        school.id,
+        school.manuallySuspended
+          ? "📣 Votre compte école a été suspendu par le Super Admin."
+          : "📣 Votre compte école a été réactivé par le Super Admin.",
+        "status"
+      );
+      addLogEntry(`${school.manuallySuspended ? "Suspension" : "Réactivation"} de l'école "${school.name}".`);
+      saveAppData(true);
+      showToast(school.manuallySuspended ? "École suspendue." : "École réactivée.");
+    }
+
+    function regeneratePrefectCode(schoolId) {
+      if (session.role !== "admin") return;
+      const school = (appData.schools || []).find((s) => s.id === schoolId);
+      if (!school) return;
+      school.accessCode = generateAccessCode();
+      addSchoolNotification(school.id, `📣 Nouveau code d'accès Préfet généré par le Super Admin : ${school.accessCode}.`, "code");
+      addLogEntry(`Code Préfet régénéré pour "${school.name}" (${school.accessCode}).`);
+      saveAppData(true);
+      showToast(`Nouveau code pour ${school.name} : ${school.accessCode}`);
+    }
+
+    function deleteSchool(schoolId) {
+      if (session.role !== "admin") return;
+      const school = (appData.schools || []).find((s) => s.id === schoolId);
+      if (!school) return;
+      openDeleteConfirm(
+        "Supprimer définitivement cette école ?",
+        `L'école "${school.name}" et toutes ses publications seront supprimées.`,
+        () => {
+          appData.schools = (appData.schools || []).filter((s) => s.id !== schoolId);
+          appData.posts = (appData.posts || []).filter((p) => p.schoolId !== schoolId);
+          if (selectedSchoolId === schoolId) goHome();
+          addLogEntry(`École supprimée : "${school.name}".`);
+          saveAppData(true);
+          showToast("École supprimée.");
+        }
+      );
+    }
+
+    function renderAdminMediaSlots() {
+      const box = document.getElementById("adminMediaSlotsContainer");
+      if (!box) return;
+      const m = appData.media || {};
+
+      box.innerHTML = ADMIN_PHOTO_SLOTS.map((slot) => {
+        const currentSrc = m[slot.key] || "";
+        return `
+          <div class="list-row">
+            <div style="display:flex; align-items:center; gap:10px;">
+              ${currentSrc ? `<img class="method-photo" src="${escapeHtml(currentSrc)}" alt="${escapeHtml(slot.label)}" />` : ""}
+              <div>
+                <div style="font-weight:800;">${escapeHtml(slot.label)}</div>
+                <div class="muted" style="font-size:0.78rem;">${currentSrc ? "Photo active" : "Aucune photo définie"}</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <label class="btn btn-outline btn-sm" style="cursor:pointer; margin:0;">
+                Choisir & ajuster
+                <input type="file" accept="image/*" class="hidden" onchange="onPhotoSelectForAdjust(event, '${slot.key}', ${slot.circle})" />
+              </label>
+              ${currentSrc ? `<button type="button" class="btn btn-outline btn-sm" onclick="openAdjustModal('${escapeHtml(currentSrc)}', '${slot.key}', ${slot.circle})">Ajuster</button>` : ""}
+              ${currentSrc ? `<button type="button" class="btn btn-danger btn-sm" onclick="clearMediaSlot('${slot.key}', '${escapeHtml(slot.label)}')">Retirer</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAdminView() {
+      if (session.role !== "admin") return;
+
+      renderAdminMediaSlots();
+
+      // Liste des Demi-piliers / Co-Admins
+      const coAdminBox = document.getElementById("adminCoAdminsList");
+      const coAdmins = toArr(appData.coAdmins);
+      if (!coAdmins.length) {
+        coAdminBox.innerHTML = `<p class="muted">Aucun Demi-pilier / Co-Admin créé pour le moment.</p>`;
+      } else {
+        coAdminBox.innerHTML = coAdmins.map((ca) => `
+          <div class="list-row">
+            <div>
+              <div style="font-weight:900; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span>${escapeHtml(ca.name)}</span>
+                ${META_VERIFIED_BADGE_SVG}
+                <span class="pill ${ca.active === false ? "pill-suspended" : "pill-active"}">${ca.active === false ? "Désactivé" : "Actif"}</span>
+              </div>
+              <div class="muted">Code : <strong>${escapeHtml(ca.accessCode)}</strong></div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="copyPrefectCode('${escapeHtml(ca.accessCode)}')">Copier code</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="toggleCoAdminActive('${ca.id}')">${ca.active === false ? "Activer" : "Désactiver"}</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteCoAdmin('${ca.id}')">Supprimer</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const allSchools = appData.schools || [];
+      const allPosts = appData.posts || [];
+      const activePaidCount = allSchools.filter((s) => getSchoolSubscriptionStatus(s).state === "active").length;
+      const verifiedCount = allSchools.filter((s) => Boolean(s.isVerified)).length;
+
+      document.getElementById("adminKpiGrid").innerHTML = `
+        <div class="admin-kpi-box">
+          <div class="admin-kpi-num">${allSchools.length}</div>
+          <div class="admin-kpi-label">Écoles enregistrées</div>
+        </div>
+        <div class="admin-kpi-box">
+          <div class="admin-kpi-num">${activePaidCount}</div>
+          <div class="admin-kpi-label">Abonnements actifs (5$)</div>
+        </div>
+        <div class="admin-kpi-box">
+          <div class="admin-kpi-num">${verifiedCount}</div>
+          <div class="admin-kpi-label">Écoles certifiées (3$)</div>
+        </div>
+        <div class="admin-kpi-box">
+          <div class="admin-kpi-num">${allPosts.length}</div>
+          <div class="admin-kpi-label">Annonces publiées</div>
+        </div>
+      `;
+
+      const searchQ = (document.getElementById("adminSchoolSearch")?.value || "").trim().toLowerCase();
+      const statusF = document.getElementById("adminSchoolStatusFilter")?.value || "ALL";
+
+      const filteredSchools = allSchools.filter((s) => {
+        const sub = getSchoolSubscriptionStatus(s);
+        const matchesStatus = statusF === "ALL" || sub.state === statusF;
+        const matchesQuery =
+          !searchQ ||
+          String(s.name || "").toLowerCase().includes(searchQ) ||
+          String(s.prefectName || "").toLowerCase().includes(searchQ) ||
+          String(s.accessCode || "").toLowerCase().includes(searchQ);
+        return matchesStatus && matchesQuery;
+      });
+
+      const listEl = document.getElementById("adminSchoolsManagerList");
+      if (!filteredSchools.length) {
+        listEl.innerHTML = `<p class="muted">Aucune école correspondante.</p>`;
+      } else {
+        listEl.innerHTML = filteredSchools.map((s) => {
+          const sub = getSchoolSubscriptionStatus(s);
+          return `
+            <div class="list-row">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <img class="avatar-sm" src="${s.prefectPhoto ? escapeHtml(s.prefectPhoto) : DEFAULT_AVATAR_SVG}" alt="Profil Préfet" />
+                <div>
+                  <div style="font-weight:900; font-size:0.98rem; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                    <span>${escapeHtml(s.name)}</span>
+                    ${s.isVerified ? META_VERIFIED_BADGE_SVG : ""}
+                    <span class="pill ${sub.pillClass}">${escapeHtml(sub.label)}</span>
+                  </div>
+                  <div class="muted">Préfet : <strong>${escapeHtml(s.prefectName || "Préfet")}</strong> • Code : <strong>${escapeHtml(s.accessCode)}</strong></div>
+                  <div class="muted" style="font-size:0.8rem;">${escapeHtml(sub.message)}</div>
+                </div>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="copyPrefectCode('${escapeHtml(s.accessCode)}')">Copier code</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="openSchoolView('${s.id}')">Ouvrir</button>
+                <button type="button" class="btn btn-success btn-sm" onclick="confirmSchoolPayment('${s.id}')">Valider paiement (5$)</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="toggleSchoolVerifiedBadge('${s.id}')">${s.isVerified ? "Retirer badge (3$)" : "Certifier (3$)"}</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="regeneratePrefectCode('${s.id}')">Nouveau code</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="toggleSuspendSchool('${s.id}')">${s.manuallySuspended ? "Réactiver" : "Suspendre"}</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteSchool('${s.id}')">Supprimer</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const logEl = document.getElementById("adminActivityLogList");
+      const logs = appData.activityLog || [];
+      if (!logs.length) {
+        logEl.innerHTML = `<p class="muted">Aucune activité enregistrée.</p>`;
+      } else {
+        logEl.innerHTML = logs.map((l) => `
+          <div class="list-row">
+            <span>${escapeHtml(l.text)}</span>
+            <span class="muted" style="font-size:0.78rem;">${escapeHtml(l.at || "")}</span>
+          </div>
+        `).join("");
+      }
+    }
+
+    function renderAllViews() {
+      const alertAdded = syncSubscriptionLifecycleAlerts();
+      if (alertAdded && !isApplyingRemote) {
+        try {
+          localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(appData));
+        } catch {}
+      }
+      renderHomeSchools();
+      renderBingaGeneralPosts();
+      if (!document.getElementById("viewSchool").classList.contains("hidden") && selectedSchoolId) {
+        renderSchoolDetailView();
+      }
+      if (!document.getElementById("viewAdmin").classList.contains("hidden") && session.role === "admin") {
+        renderAdminView();
+      }
+    }
+
+    applyLogoAndPhotosToUI();
+    renderAllViews();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const app = initializeApp({
+      databaseURL: "https://eduappel-live-default-rtdb.firebaseio.com/"
+    });
+    const db = getDatabase(app);
+    const dbRef = ref(db, "binga_info_ecole/state");
+
+    let initialSyncDone = false;
+
+    window.biePushState = async function(payload) {
+      try {
+        await set(dbRef, {
+          logoUrl: typeof payload.logoUrl === "string" ? payload.logoUrl : "",
+          media: payload.media && typeof payload.media === "object" ? payload.media : {},
+          adminProfile: payload.adminProfile && typeof payload.adminProfile === "object" ? payload.adminProfile : {},
+          coAdmins: Array.isArray(payload.coAdmins) ? payload.coAdmins : [],
+          schools: Array.isArray(payload.schools) ? payload.schools : [],
+          posts: Array.isArray(payload.posts) ? payload.posts : [],
+          bingaPosts: Array.isArray(payload.bingaPosts) ? payload.bingaPosts : [],
+          activityLog: Array.isArray(payload.activityLog) ? payload.activityLog : [],
+          updatedAt: Number(payload.updatedAt || Date.now())
+        });
+        return true;
+      } catch (err) {
+        console.error("Erreur Firebase:", err);
+        return false;
+      }
+    };
+
+    onValue(dbRef, (snapshot) => {
+      const remote = snapshot.val();
+      if (!remote || typeof remote !== "object") {
+        document.getElementById("syncStatusText").textContent = "Connecté en direct";
+        return;
+      }
+
+      const remoteTs = Number(remote.updatedAt || 0);
+      const localTs = Number(appData.updatedAt || 0);
+
+      if (!initialSyncDone || remoteTs > localTs) {
+        initialSyncDone = true;
+        isApplyingRemote = true;
+
+        const empty = createEmptyAppData();
+        appData = {
+          logoUrl: typeof remote.logoUrl === "string" ? remote.logoUrl : appData.logoUrl || "",
+          media: { ...empty.media, ...(appData.media || {}), ...(remote.media && typeof remote.media === "object" ? remote.media : {}) },
+          adminProfile: { ...empty.adminProfile, ...(appData.adminProfile || {}), ...(remote.adminProfile && typeof remote.adminProfile === "object" ? remote.adminProfile : {}) },
+          coAdmins: Array.isArray(remote.coAdmins) ? remote.coAdmins : (remote.coAdmins ? Object.values(remote.coAdmins) : []),
+          schools: Array.isArray(remote.schools) ? remote.schools : (remote.schools ? Object.values(remote.schools) : []),
+          posts: Array.isArray(remote.posts) ? remote.posts : (remote.posts ? Object.values(remote.posts) : []),
+          bingaPosts: Array.isArray(remote.bingaPosts) ? remote.bingaPosts : (remote.bingaPosts ? Object.values(remote.bingaPosts) : []),
+          activityLog: Array.isArray(remote.activityLog) ? remote.activityLog : (remote.activityLog ? Object.values(remote.activityLog) : []),
+          updatedAt: remoteTs || Date.now()
+        };
+
+        try {
+          localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(appData));
+        } catch {}
+
+        applyLogoAndPhotosToUI();
+        renderAllViews();
+        document.getElementById("syncStatusText").textContent = "Synchronisé en direct";
+        isApplyingRemote = false;
+      }
+    });
+  </script>
+</body>
+</html>
