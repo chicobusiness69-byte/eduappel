@@ -214,6 +214,27 @@
       flex-wrap: wrap;
     }
 
+    /* ================= BARRE D'ACCÈS RAPIDE (RETOUR, RAFRAÎCHIR, SYNCHRO, CODES, PDF) ================= */
+    .quick-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: #0E1D36;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+    }
+
+    .quick-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
     /* ================= BADGE VÉRIFIÉ STYLE META ================= */
     .meta-verified-badge {
       display: inline-flex;
@@ -357,8 +378,8 @@
     .pill-active { background: var(--green-bg); color: #86EFAC; border: 1px solid rgba(74, 222, 128, 0.4); }
     .pill-trial { background: var(--amber-bg); color: #FDE68A; border: 1px solid rgba(251, 191, 36, 0.45); }
     .pill-suspended { background: var(--red-bg); color: #FCA5A5; border: 1px solid rgba(248, 113, 113, 0.45); }
-    .pill-cat { background: rgba(37, 99, 235, 0.25); color: #DBEAFE; border: 1px solid rgba(96, 165, 250, 0.45); }
-    .pill-urgent { background: rgba(245, 158, 11, 0.22); color: #FDE68A; border: 1px solid rgba(245, 158, 11, 0.65); }
+    .pill-cat { background: #DBEAFE; color: #000000; border: 1px solid #93C5FD; }
+    .pill-urgent { background: #FEF3C7; color: #000000; border: 1px solid #F59E0B; }
 
     .avatar-sm {
       width: 44px;
@@ -395,7 +416,7 @@
       max-height: 360px;
       object-fit: cover;
       border-radius: 12px;
-      border: 1px solid #3B5B8C;
+      border: 1px solid #D1D5DB;
       margin-bottom: 12px;
       display: block;
     }
@@ -416,7 +437,7 @@
       max-width: 1080px;
       width: 100%;
       margin: 0 auto;
-      padding: 20px 16px 36px;
+      padding: 20px 16px 68px;
     }
 
     .card {
@@ -522,7 +543,7 @@
     }
     .school-card:hover { border-color: var(--gold); border-top-color: var(--gold); }
 
-    /* ================= PUBLICATIONS & COMMENTAIRES (THÈME CHIC DISTINCT + TEXTE BLANC) ================= */
+    /* ================= PUBLICATIONS & COMMENTAIRES (FOND BLANC #FFFFFF + TEXTE NOIR #000000) ================= */
     .filter-row {
       display: flex;
       gap: 8px;
@@ -533,38 +554,38 @@
     .filter-chip {
       padding: 6px 12px;
       border-radius: 999px;
-      border: 1px solid #335282;
-      background: #132542;
-      color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #000000;
       font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
     }
     .filter-chip.active {
-      background: var(--gold);
-      color: #091324;
-      border-color: var(--gold);
+      background: #0A192F;
+      color: #FFFFFF;
+      border-color: #0A192F;
     }
 
     .post-card {
-      background: linear-gradient(160deg, #132645 0%, #0E1C33 100%);
-      color: #FFFFFF;
-      border: 1px solid #2D4B7A;
-      border-left: 5px solid #3B82F6;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1px solid #CBD5E1;
+      border-left: 5px solid #2563EB;
       border-radius: var(--radius);
       padding: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
     }
 
     .post-card.pinned {
-      border-left-color: var(--gold);
-      border-color: rgba(245, 158, 11, 0.55);
+      border-left-color: #D97706;
+      border-color: #F59E0B;
     }
 
     .post-meta {
-      font-size: 0.8rem;
-      color: #E2E8F0;
+      font-size: 0.82rem;
+      color: #000000;
       margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
@@ -572,9 +593,19 @@
       flex-wrap: wrap;
     }
 
+    .post-author-line {
+      color: #000000;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .post-text {
       font-size: 0.96rem;
-      color: #FFFFFF;
+      color: #000000;
       white-space: pre-wrap;
       margin-bottom: 12px;
     }
@@ -584,17 +615,60 @@
       gap: 8px;
       flex-wrap: wrap;
       padding-top: 10px;
-      border-top: 1px solid #284169;
+      border-top: 1px solid #E2E8F0;
+    }
+
+    .post-card .btn-outline {
+      background: #F1F5F9;
+      color: #000000;
+      border-color: #94A3B8;
+    }
+    .post-card .btn-outline:hover {
+      background: #E2E8F0;
+    }
+
+    .post-card input[type="text"] {
+      background: #FFFFFF;
+      color: #000000;
+      border: 1px solid #94A3B8;
+    }
+    .post-card input[type="text"]::placeholder {
+      color: #475569;
     }
 
     .comment-item {
-      background: #172B4D;
-      color: #FFFFFF;
-      border: 1px solid #2C4875;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1px solid #CBD5E1;
+      border-left: 3px solid #2563EB;
       border-radius: 10px;
-      padding: 8px 11px;
+      padding: 9px 12px;
       margin-top: 8px;
       font-size: 0.88rem;
+    }
+
+    .reply-quote-box {
+      background: #F1F5F9;
+      color: #000000;
+      border-left: 3px solid #16A34A;
+      border-radius: 6px;
+      padding: 6px 9px;
+      margin-bottom: 6px;
+      font-size: 0.8rem;
+    }
+
+    .replying-to-banner {
+      background: #EFF6FF;
+      color: #000000;
+      border: 1px solid #93C5FD;
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin-top: 8px;
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
 
     .notif-item {
@@ -678,9 +752,9 @@
 
     /* ================= PIED DE PAGE (COULEUR DIFFÉRENTE DE L'EN-TÊTE) ================= */
     footer {
-      background: linear-gradient(180deg, #060D1A 0%, #030712 100%);
-      border-top: 3px solid #2563EB;
-      padding: 24px 16px;
+      background: linear-gradient(180deg, #050C18 0%, #02050C 100%);
+      border-top: 3px solid #38BDF8;
+      padding: 24px 16px 72px;
       color: #FFFFFF;
     }
 
@@ -759,6 +833,49 @@
       cursor: grab;
     }
 
+    /* ================= BARRE D'ENVOI EN BAS (STYLE FACEBOOK) ================= */
+    #bottomPublishBar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(110px);
+      background: #0A192F;
+      color: #FFFFFF;
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      z-index: 290;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      max-width: 92vw;
+    }
+
+    #bottomPublishBar.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .spinner-ring {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.28);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: bieSpin 0.75s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes bieSpin {
+      to { transform: rotate(360deg); }
+    }
+
     .toast {
       position: fixed;
       bottom: 20px;
@@ -797,6 +914,22 @@
       gap: 10px;
       flex-wrap: wrap;
     }
+
+    @media print {
+      header, footer, #bieSplash, #offlineBanner, #bottomPublishBar, .toast, .modal-bg, .quick-nav-bar, .post-actions, form {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      .card, .post-card, .comment-item {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        border-color: #000000 !important;
+        box-shadow: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -822,6 +955,8 @@
       </div>
 
       <div class="header-actions">
+        <button type="button" class="btn btn-outline btn-sm" onclick="forceSyncNow()">Synchroniser</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="reloadAppNow()" title="Recharger l'application">↻</button>
         <button type="button" class="btn btn-outline btn-sm hidden" id="btnInstallPwa">Installer l'app</button>
         <button type="button" class="btn btn-outline btn-sm hidden" id="btnPrefectPortal">Espace Préfet</button>
         <button type="button" class="btn btn-outline btn-sm hidden" id="btnCoAdminPortal">Infos Binga (Co-Admin)</button>
@@ -833,6 +968,20 @@
   </header>
 
   <main>
+    <!-- BARRE D'ACCÈS RAPIDE DISPONIBLE SUR TOUTES LES SECTIONS -->
+    <div class="quick-nav-bar">
+      <div class="quick-nav-group">
+        <button type="button" class="btn btn-outline btn-sm" onclick="goBackApp()">← Retour</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="reloadAppNow()" title="Recharger l'application">↻ Actualiser</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="forceSyncNow()">Synchroniser</button>
+      </div>
+      <div class="quick-nav-group">
+        <button type="button" class="btn btn-outline btn-sm" onclick="openModal('prefectLoginModal')">Menu Code (Préfet / Co-Admin)</button>
+        <button type="button" class="btn btn-gold btn-sm" onclick="openModal('adminLoginModal')">Code Super Admin</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="downloadPdfReport()">Télécharger en PDF</button>
+      </div>
+    </div>
+
     <!-- ================= VUE 1 : ACCUEIL PUBLIC (LISTE DES ÉCOLES + INFOS BINGA) ================= -->
     <section id="viewHome">
       <div class="hero-banner">
@@ -858,10 +1007,13 @@
       <div class="card" style="margin-top:18px;">
         <div class="section-title">
           <span>Actualités & Informations Générales de Binga</span>
-          <span class="meta-verified-pill" id="bingaFeedBadge">
-            <span id="bingaFeedBadgeIcon"></span>
-            <span>Infos Officielles Binga</span>
-          </span>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="openModal('prefectLoginModal')">Code Co-Admin</button>
+            <span class="meta-verified-pill" id="bingaFeedBadge">
+              <span id="bingaFeedBadgeIcon"></span>
+              <span>Infos Officielles Binga</span>
+            </span>
+          </div>
         </div>
         <p class="muted" style="margin-bottom:12px;">
           Annonces générales de Binga publiées par le Super Admin et les Demi-piliers / Co-Admins vérifiés.
@@ -910,9 +1062,16 @@
 
     <!-- ================= VUE 2 : ESPACE D'UNE ÉCOLE (PUBLIC + PRÉFET + NOTIFICATIONS) ================= -->
     <section id="viewSchool" class="hidden">
-      <div style="margin-bottom:12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-        <button type="button" class="btn btn-outline btn-sm" onclick="goHome()">← Toutes les écoles</button>
-        <button type="button" class="btn btn-outline btn-sm" id="btnShareSchool">Partager l'école</button>
+      <div style="margin-bottom:12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="goBackApp()">← Retour</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="goHome()">Toutes les écoles</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnShareSchool">Partager l'école</button>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="openModal('prefectLoginModal')">Code Préfet</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="downloadPdfReport()">Télécharger en PDF</button>
+        </div>
       </div>
 
       <div class="card" id="schoolHeaderCard"></div>
@@ -921,7 +1080,10 @@
       <div class="card hidden" id="schoolNotificationsCard">
         <div class="section-title">
           <span id="schoolNotifTitle">📣 Notifications de l'école</span>
-          <span class="pill pill-trial" id="schoolNotifCountBadge">0 alerte</span>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <span class="pill pill-trial" id="schoolNotifCountBadge">0 alerte</span>
+            <button type="button" class="btn btn-danger btn-sm" id="btnClearSchoolNotifs" onclick="clearSchoolNotificationsHistory()">Effacer l'historique</button>
+          </div>
         </div>
         <p class="muted" style="margin-bottom:10px;">
           Alertes d'abonnement et notifications automatiques envoyées lors des actions du Super Admin.
@@ -984,6 +1146,7 @@
       <div class="card">
         <div class="section-title">
           <span>Publications en direct</span>
+          <button type="button" class="btn btn-outline btn-sm" onclick="downloadPdfReport()">Télécharger en PDF</button>
         </div>
         <div class="filter-row" id="categoryFilterBar">
           <button type="button" class="filter-chip active" data-cat="ALL" onclick="setPostCategoryFilter('ALL')">Tout</button>
@@ -1002,7 +1165,9 @@
         <div class="section-title" style="color:#FFFFFF; margin-bottom:6px;">
           <span>CENTRE DE COMMANDE — SUPER ADMIN</span>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="goBackApp()">← Retour</button>
             <button type="button" class="btn btn-gold btn-sm" onclick="exportAdminBackupJson()">Exporter JSON</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="downloadPdfReport()">Télécharger en PDF</button>
             <button type="button" class="btn btn-outline btn-sm" onclick="openProfileModal()">Modifier mon profil</button>
             <button type="button" class="btn btn-outline btn-sm" onclick="goHome()">Accueil public</button>
           </div>
@@ -1112,9 +1277,15 @@
         <div id="adminSchoolsManagerList"></div>
       </div>
 
-      <!-- JOURNAL D'ACTIVITÉ -->
+      <!-- JOURNAL D'ACTIVITÉ / HISTORIQUE -->
       <div class="card">
-        <div class="section-title"><span>Journal d'activité récente</span></div>
+        <div class="section-title">
+          <span>Historique & Journal d'activité</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="downloadPdfReport()">Télécharger en PDF</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="clearActivityHistory()">Effacer l'historique</button>
+          </div>
+        </div>
         <div id="adminActivityLogList"></div>
       </div>
     </section>
@@ -1123,6 +1294,15 @@
   <!-- ================= PIED DE PAGE (COULEUR DIFFÉRENTE DE L'EN-TÊTE) ================= -->
   <footer>
     <div class="footer-inner">
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="goBackApp()">← Retour</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="reloadAppNow()">↻ Recharger</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="forceSyncNow()">Synchroniser</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="openModal('prefectLoginModal')">Menu Code (Préfet / Co-Admin)</button>
+        <button type="button" class="btn btn-gold btn-sm" onclick="openModal('adminLoginModal')">Code Super Admin</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="downloadPdfReport()">Télécharger en PDF</button>
+      </div>
+
       <div class="footer-grid">
         <div>
           <div class="footer-title">FAQ</div>
@@ -1290,6 +1470,12 @@
     </div>
   </div>
 
+  <!-- INDICATEUR EN BAS STYLE FACEBOOK PENDANT L'ENVOI / SYNCHRO -->
+  <div id="bottomPublishBar">
+    <span class="spinner-ring" id="bottomPublishSpinner"></span>
+    <span id="bottomPublishText">Publication en cours d'envoi...</span>
+  </div>
+
   <div class="toast" id="toastBox"></div>
 
   <script>
@@ -1312,7 +1498,7 @@
     const MONTHLY_PRICE_USD = 5;
     const VERIFIED_BADGE_PRICE_USD = 3;
     const WHATSAPP_LINK = "https://wa.me/message/2DFDG7JRKVQQL1";
-    const LOCAL_CACHE_KEY = "binga_info_ecole_cache_v4";
+    const LOCAL_CACHE_KEY = "binga_info_ecole_cache_v5";
     const DEFAULT_AVATAR_SVG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect width='80' height='80' rx='40' fill='%23132542'/><circle cx='40' cy='31' r='14' fill='%23FFFFFF'/><ellipse cx='40' cy='64' rx='24' ry='14' fill='%23FFFFFF'/></svg>";
 
     const META_VERIFIED_BADGE_SVG = `<span class="meta-verified-badge" title="Vérifié (style Meta)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 1.8L14.6 3.7L17.8 3.3L19.1 6.3L21.8 8.1L21 11.3L22.2 14.3L19.9 16.6L19.3 19.8L16.1 20.5L13.8 22.8L11 21.6L7.9 22.4L6.1 19.7L2.9 19.1L2.5 15.9L0.8 13.3L2.5 10.6L2.4 7.4L5.3 6L6.8 3.2L10 3.6L12 1.8Z" fill="#1D9BF0"/><path d="M7.6 12.2L10.5 15.1L16.5 9.1" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
@@ -1370,6 +1556,9 @@
     let pendingDeleteFn = null;
     let deferredInstallPrompt = null;
 
+    // État réponse aux commentaires (style WhatsApp)
+    let activeReplyTarget = null; // { scope: 'school'|'binga', postId, commentId, author, text }
+
     // État de la fonction d'ajustement photo
     let adjustTargetKey = "";
     let adjustIsCircle = false;
@@ -1402,6 +1591,89 @@
       }
     });
 
+    function reloadAppNow() {
+      window.location.reload();
+    }
+
+    function goBackApp() {
+      const openModals = document.querySelectorAll(".modal-bg.open");
+      if (openModals.length > 0) {
+        openModals[openModals.length - 1].classList.remove("open");
+        return;
+      }
+      if (!document.getElementById("viewAdmin").classList.contains("hidden")) {
+        goHome();
+        return;
+      }
+      if (!document.getElementById("viewSchool").classList.contains("hidden")) {
+        goHome();
+        return;
+      }
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        goHome();
+      }
+    }
+
+    function showBottomSending(message = "Publication en cours d'envoi...") {
+      const bar = document.getElementById("bottomPublishBar");
+      const spinner = document.getElementById("bottomPublishSpinner");
+      const txt = document.getElementById("bottomPublishText");
+      if (!bar || !spinner || !txt) return;
+      spinner.style.display = "inline-block";
+      txt.textContent = message;
+      bar.classList.add("show");
+      clearTimeout(window._bieBottomTimer);
+    }
+
+    function showBottomSent(message = "Publication envoyée avec succès ✓") {
+      const bar = document.getElementById("bottomPublishBar");
+      const spinner = document.getElementById("bottomPublishSpinner");
+      const txt = document.getElementById("bottomPublishText");
+      if (!bar || !spinner || !txt) return;
+      spinner.style.display = "none";
+      txt.textContent = message;
+      bar.classList.add("show");
+      clearTimeout(window._bieBottomTimer);
+      window._bieBottomTimer = setTimeout(() => {
+        bar.classList.remove("show");
+      }, 2600);
+    }
+
+    function forceSyncNow() {
+      appData.updatedAt = Date.now();
+      try {
+        localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(appData));
+      } catch {}
+      document.getElementById("syncStatusText").textContent = "Synchronisation forcée...";
+      showBottomSending("Synchronisation en cours...");
+
+      if (typeof window.bieForceSync === "function") {
+        window.bieForceSync(appData).then((ok) => {
+          document.getElementById("syncStatusText").textContent = ok
+            ? "Synchronisé en direct"
+            : "Synchronisé localement";
+          showBottomSent(ok ? "Synchronisation terminée ✓" : "Données locales synchronisées ✓");
+        });
+      } else if (typeof window.biePushState === "function") {
+        window.biePushState(appData).then((ok) => {
+          document.getElementById("syncStatusText").textContent = ok
+            ? "Synchronisé en direct"
+            : "Synchronisé localement";
+          showBottomSent(ok ? "Synchronisation terminée ✓" : "Données locales synchronisées ✓");
+        });
+      } else {
+        renderAllViews();
+        showBottomSent("Synchronisation terminée ✓");
+      }
+    }
+
+    function downloadPdfReport() {
+      showToast("Préparation du PDF...");
+      window.print();
+    }
+
     function toArr(v) {
       if (Array.isArray(v)) return v;
       if (v && typeof v === "object") return Object.values(v);
@@ -1430,7 +1702,7 @@
       }
     }
 
-    function saveAppData(pushRemote = true) {
+    function saveAppData(pushRemote = true, sendingLabel = "Publication en cours d'envoi...", sentLabel = "Publication bien envoyée ✓") {
       if (pushRemote) {
         appData.updatedAt = Date.now();
       }
@@ -1441,13 +1713,19 @@
       applyLogoAndPhotosToUI();
       renderAllViews();
 
-      if (pushRemote && !isApplyingRemote && typeof window.biePushState === "function") {
-        document.getElementById("syncStatusText").textContent = "Synchronisation en cours...";
-        window.biePushState(appData).then((ok) => {
-          document.getElementById("syncStatusText").textContent = ok
-            ? "Synchronisé en direct"
-            : "Enregistré localement";
-        });
+      if (pushRemote && !isApplyingRemote) {
+        showBottomSending(sendingLabel);
+        if (typeof window.biePushState === "function") {
+          document.getElementById("syncStatusText").textContent = "Synchronisation en cours...";
+          window.biePushState(appData).then((ok) => {
+            document.getElementById("syncStatusText").textContent = ok
+              ? "Synchronisé en direct"
+              : "Enregistré localement";
+            showBottomSent(ok ? sentLabel : "Enregistré localement ✓");
+          });
+        } else {
+          showBottomSent(sentLabel);
+        }
       }
     }
 
@@ -1461,6 +1739,35 @@
       if (appData.activityLog.length > 80) {
         appData.activityLog = appData.activityLog.slice(0, 80);
       }
+    }
+
+    function clearActivityHistory() {
+      if (session.role !== "admin") return;
+      openDeleteConfirm(
+        "Voulez-vous vraiment effacer tout l'historique ?",
+        "Toutes les lignes du journal d'activité seront supprimées.",
+        () => {
+          appData.activityLog = [];
+          saveAppData(true, "Effacement de l'historique...", "Historique effacé ✓");
+          showToast("Historique effacé.");
+        }
+      );
+    }
+
+    function clearSchoolNotificationsHistory() {
+      const school = (appData.schools || []).find((s) => s.id === selectedSchoolId);
+      if (!school) return;
+      const canManage = session.role === "admin" || (session.role === "prefect" && session.schoolId === school.id);
+      if (!canManage) return;
+      openDeleteConfirm(
+        "Voulez-vous vraiment effacer l'historique des notifications ?",
+        `Toutes les notifications de ${school.name} seront supprimées.`,
+        () => {
+          school.notifications = [];
+          saveAppData(true, "Effacement en cours...", "Historique des notifications effacé ✓");
+          showToast("Historique des notifications effacé.");
+        }
+      );
     }
 
     function addSchoolNotification(schoolId, message, type = "admin") {
@@ -1686,18 +1993,18 @@
             addSchoolNotification(s.id, "Le Super Admin a mis à jour la photo d'accueil de votre école.", "admin");
           }
           addLogEntry(`Photo d'accueil mise à jour pour "${school.name}".`);
-          saveAppData(true);
+          saveAppData(true, "Envoi de la photo...", "Photo d'accueil enregistrée ✓");
           showToast("Photo d'accueil de l'école enregistrée.");
         }
       } else if (adjustTargetKey === "logo" && session.role === "admin") {
         appData.logoUrl = resultDataUrl;
         addLogEntry("Logo ajusté et enregistré par le Super Admin.");
-        saveAppData(true);
+        saveAppData(true, "Envoi du logo...", "Logo enregistré ✓");
         showToast("Logo ajusté et enregistré.");
       } else if (session.role === "admin" && adjustTargetKey) {
         appData.media = { ...(appData.media || {}), [adjustTargetKey]: resultDataUrl };
         addLogEntry(`Photo mise à jour (${adjustTargetKey}) par le Super Admin.`);
-        saveAppData(true);
+        saveAppData(true, "Envoi de la photo...", "Photo enregistrée ✓");
         showToast("Photo enregistrée.");
       }
     });
@@ -1811,7 +2118,7 @@
         };
         addLogEntry("Profil Super Admin mis à jour.");
         closeModal("profileModal");
-        saveAppData(true);
+        saveAppData(true, "Mise à jour du profil...", "Profil enregistré ✓");
         showToast("Profil Super Admin enregistré.");
         return;
       }
@@ -1825,7 +2132,7 @@
         ca.photo = profilePhotoDraft;
         addLogEntry(`Profil Co-Admin mis à jour : "${ca.name}".`);
         closeModal("profileModal");
-        saveAppData(true);
+        saveAppData(true, "Mise à jour du profil...", "Profil enregistré ✓");
         showToast("Profil Co-Admin enregistré.");
         return;
       }
@@ -1839,7 +2146,7 @@
         school.prefectPhoto = profilePhotoDraft;
         addLogEntry(`Profil Préfet mis à jour pour "${school.name}".`);
         closeModal("profileModal");
-        saveAppData(true);
+        saveAppData(true, "Mise à jour du profil...", "Profil enregistré ✓");
         showToast("Profil enregistré.");
       }
     });
@@ -1990,6 +2297,7 @@
 
     function goHome() {
       selectedSchoolId = null;
+      activeReplyTarget = null;
       cancelEditPost();
       showView("viewHome");
       renderHomeSchools();
@@ -2124,6 +2432,34 @@
       }).join("");
     }
 
+    // ================= RÉPONSE DIRECTE AUX COMMENTAIRES (STYLE WHATSAPP) =================
+    function setReplyTarget(scope, postId, commentId, author, text) {
+      activeReplyTarget = {
+        scope,
+        postId,
+        commentId,
+        author: author || "Commentaire",
+        text: text || ""
+      };
+      if (scope === "binga") {
+        renderBingaGeneralPosts();
+        const inp = document.getElementById("bcmtText_" + postId);
+        if (inp) inp.focus();
+      } else {
+        renderSchoolPosts();
+        const inp = document.getElementById("cmtText_" + postId);
+        if (inp) inp.focus();
+      }
+    }
+
+    function clearReplyTarget(scope, postId) {
+      activeReplyTarget = null;
+      if (scope === "binga") renderBingaGeneralPosts();
+      else renderSchoolPosts();
+      const inp = document.getElementById((scope === "binga" ? "bcmtText_" : "cmtText_") + postId);
+      if (inp) inp.focus();
+    }
+
     // ================= ACTUALITÉS GÉNÉRALES DE BINGA (SUPER ADMIN & CO-ADMINS) =================
     document.getElementById("bingaNewsForm").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -2163,7 +2499,7 @@
       clearComposerPhotoDraft("binga");
       document.getElementById("bingaNewsForm").reset();
       addLogEntry(`Info Binga publiée par ${authorName} : "${title}".`);
-      saveAppData(true);
+      saveAppData(true, "Publication sur Binga en cours...", "Publication Binga envoyée ✓");
       showToast("Information de Binga publiée.");
     });
 
@@ -2171,7 +2507,7 @@
       const post = (appData.bingaPosts || []).find((p) => p.id === postId);
       if (!post) return;
       post.likes = Number(post.likes || 0) + 1;
-      saveAppData(true);
+      saveAppData(true, "Mise à jour...", "J'aime enregistré ✓");
     }
 
     function deleteBingaPost(postId) {
@@ -2184,7 +2520,7 @@
         () => {
           appData.bingaPosts = (appData.bingaPosts || []).filter((p) => p.id !== postId);
           addLogEntry(`Info Binga supprimée : "${post.title}".`);
-          saveAppData(true);
+          saveAppData(true, "Suppression en cours...", "Publication supprimée ✓");
           showToast("Publication supprimée.");
         }
       );
@@ -2200,15 +2536,27 @@
 
       const post = (appData.bingaPosts || []).find((p) => p.id === postId);
       if (!post) return;
+
+      let replyTo = null;
+      if (activeReplyTarget && activeReplyTarget.scope === "binga" && activeReplyTarget.postId === postId) {
+        replyTo = {
+          commentId: activeReplyTarget.commentId,
+          author: activeReplyTarget.author,
+          text: activeReplyTarget.text
+        };
+        activeReplyTarget = null;
+      }
+
       post.comments = toArr(post.comments);
       post.comments.push({
         id: "bcmt_" + Date.now(),
         author,
         text,
+        replyTo,
         createdAt: new Date().toLocaleString("fr-FR")
       });
       textInp.value = "";
-      saveAppData(true);
+      saveAppData(true, "Envoi du commentaire...", "Commentaire envoyé ✓");
       showToast("Commentaire ajouté.");
     }
 
@@ -2231,31 +2579,46 @@
 
       listEl.innerHTML = posts.map((p) => {
         const comments = toArr(p.comments);
-        const commentsHtml = comments.map((c) => `
-          <div class="comment-item">
-            <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:3px;">
-              <strong>${escapeHtml(c.author)}</strong>
-              <span class="muted" style="font-size:0.75rem;">${escapeHtml(c.createdAt || "")}</span>
+        const commentsHtml = comments.map((c) => {
+          const quoteHtml = c.replyTo
+            ? `<div class="reply-quote-box"><strong>↩ ${escapeHtml(c.replyTo.author)}</strong> : ${escapeHtml(String(c.replyTo.text || "").slice(0, 120))}</div>`
+            : "";
+          return `
+            <div class="comment-item">
+              ${quoteHtml}
+              <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:3px;">
+                <strong>${escapeHtml(c.author)}</strong>
+                <span style="font-size:0.75rem; color:#334155;">${escapeHtml(c.createdAt || "")}</span>
+              </div>
+              <div style="color:#000000;">${escapeHtml(c.text)}</div>
+              <div style="margin-top:6px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="setReplyTarget('binga', '${p.id}', '${c.id}', '${escapeHtml(c.author).replace(/'/g, "\\'")}', '${escapeHtml(c.text).replace(/'/g, "\\'")}')">Répondre</button>
+              </div>
             </div>
-            <div>${escapeHtml(c.text)}</div>
-          </div>
-        `).join("");
+          `;
+        }).join("");
+
+        const isReplyingHere = activeReplyTarget && activeReplyTarget.scope === "binga" && activeReplyTarget.postId === p.id;
+        const replyBannerHtml = isReplyingHere
+          ? `<div class="replying-to-banner">
+               <span>Réponse à <strong>${escapeHtml(activeReplyTarget.author)}</strong> : « ${escapeHtml(String(activeReplyTarget.text || "").slice(0, 70))} »</span>
+               <button type="button" class="btn btn-danger btn-sm" onclick="clearReplyTarget('binga', '${p.id}')">Annuler</button>
+             </div>`
+          : "";
 
         return `
           <article class="post-card pinned">
             <div class="post-meta">
               <div>
                 <span class="pill pill-cat">${escapeHtml(p.category || "Info Binga")}</span>
-                <strong style="color:#FFFFFF; margin-left:6px;">${escapeHtml(p.title)}</strong>
+                <strong style="color:#000000; margin-left:6px;">${escapeHtml(p.title)}</strong>
               </div>
-              <span>${escapeHtml(p.createdAt || "")}</span>
+              <span style="color:#000000;">${escapeHtml(p.createdAt || "")}</span>
             </div>
-            <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+            <div class="post-author-line">
               <img class="avatar-sm" style="width:32px; height:32px;" src="${p.authorPhoto ? escapeHtml(p.authorPhoto) : DEFAULT_AVATAR_SVG}" alt="Auteur" />
-              <span style="font-weight:800; font-size:0.86rem; display:inline-flex; align-items:center; gap:5px;">
-                <span>${escapeHtml(p.author || "Super Admin")}</span>
-                ${META_VERIFIED_BADGE_SVG}
-              </span>
+              <span>${escapeHtml(p.author || "Super Admin")}</span>
+              ${META_VERIFIED_BADGE_SVG}
             </div>
             ${p.photo ? `<img class="post-photo" src="${escapeHtml(p.photo)}" alt="${escapeHtml(p.title)}" />` : ""}
             <div class="post-text">${escapeHtml(p.content)}</div>
@@ -2264,12 +2627,13 @@
               ${canModerate ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteBingaPost('${p.id}')">Supprimer</button>` : ""}
             </div>
             <div style="margin-top:12px;">
-              <div class="muted" style="font-weight:700; margin-bottom:4px;">Commentaires (${comments.length})</div>
+              <div style="font-weight:700; color:#000000; font-size:0.86rem; margin-bottom:4px;">Commentaires (${comments.length})</div>
               ${commentsHtml}
+              ${replyBannerHtml}
               <form onsubmit="addCommentToBingaPost(event, '${p.id}')" class="two-col" style="margin-top:10px; align-items:end;">
                 <input type="text" id="bcmtAuthor_${p.id}" placeholder="Votre nom (optionnel)" />
                 <div style="display:flex; gap:6px;">
-                  <input type="text" id="bcmtText_${p.id}" placeholder="Écrire un commentaire..." required />
+                  <input type="text" id="bcmtText_${p.id}" placeholder="${isReplyingHere ? "Écrire votre réponse..." : "Écrire un commentaire..."}" required />
                   <button type="submit" class="btn btn-navy btn-sm">Envoyer</button>
                 </div>
               </form>
@@ -2283,6 +2647,7 @@
     function openSchoolView(schoolId) {
       selectedSchoolId = schoolId;
       selectedCategoryFilter = "ALL";
+      activeReplyTarget = null;
       document.querySelectorAll("#categoryFilterBar .filter-chip").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.cat === "ALL");
       });
@@ -2489,29 +2854,31 @@
             updatedAt: new Date().toLocaleString("fr-FR")
           };
           addLogEntry(`Publication modifiée dans ${school.name} : "${title}".`);
+          cancelEditPost();
+          saveAppData(true, "Mise à jour de la publication...", "Publication modifiée envoyée ✓");
           showToast("Publication mise à jour.");
+          return;
         }
-      } else {
-        appData.posts.unshift({
-          id: "post_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-          schoolId: school.id,
-          author: session.role === "admin" ? (appData.adminProfile?.displayName || "Super Admin") : (school.prefectName || "Préfet"),
-          authorVerified: session.role === "admin" || Boolean(school.isVerified),
-          category,
-          title,
-          content,
-          photo: schoolPostPhotoDraft || "",
-          pinned,
-          likes: 0,
-          comments: [],
-          createdAt: new Date().toLocaleString("fr-FR")
-        });
-        addLogEntry(`Nouvelle publication dans ${school.name} (${category}) : "${title}".`);
-        showToast("Annonce publiée en direct.");
       }
 
+      appData.posts.unshift({
+        id: "post_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        schoolId: school.id,
+        author: session.role === "admin" ? (appData.adminProfile?.displayName || "Super Admin") : (school.prefectName || "Préfet"),
+        authorVerified: session.role === "admin" || Boolean(school.isVerified),
+        category,
+        title,
+        content,
+        photo: schoolPostPhotoDraft || "",
+        pinned,
+        likes: 0,
+        comments: [],
+        createdAt: new Date().toLocaleString("fr-FR")
+      });
+      addLogEntry(`Nouvelle publication dans ${school.name} (${category}) : "${title}".`);
       cancelEditPost();
-      saveAppData(true);
+      saveAppData(true, "Publication en cours d'envoi...", "Publication bien envoyée ✓");
+      showToast("Annonce publiée en direct.");
     });
 
     function startEditPost(postId) {
@@ -2558,7 +2925,7 @@
         () => {
           appData.posts = (appData.posts || []).filter((p) => p.id !== postId);
           addLogEntry(`Publication supprimée : "${post.title}".`);
-          saveAppData(true);
+          saveAppData(true, "Suppression en cours...", "Publication supprimée ✓");
           showToast("Publication supprimée.");
         }
       );
@@ -2568,7 +2935,7 @@
       const post = (appData.posts || []).find((p) => p.id === postId);
       if (!post) return;
       post.likes = Number(post.likes || 0) + 1;
-      saveAppData(true);
+      saveAppData(true, "Mise à jour...", "J'aime enregistré ✓");
     }
 
     async function sharePost(postId) {
@@ -2594,15 +2961,27 @@
 
       const post = (appData.posts || []).find((p) => p.id === postId);
       if (!post) return;
+
+      let replyTo = null;
+      if (activeReplyTarget && activeReplyTarget.scope === "school" && activeReplyTarget.postId === postId) {
+        replyTo = {
+          commentId: activeReplyTarget.commentId,
+          author: activeReplyTarget.author,
+          text: activeReplyTarget.text
+        };
+        activeReplyTarget = null;
+      }
+
       post.comments = toArr(post.comments);
       post.comments.push({
         id: "cmt_" + Date.now(),
         author,
         text,
+        replyTo,
         createdAt: new Date().toLocaleString("fr-FR")
       });
       textInp.value = "";
-      saveAppData(true);
+      saveAppData(true, "Envoi du commentaire...", "Commentaire envoyé ✓");
       showToast("Commentaire ajouté.");
     }
 
@@ -2639,16 +3018,33 @@
 
       listEl.innerHTML = posts.map((p) => {
         const comments = toArr(p.comments);
-        const commentsHtml = comments.map((c) => `
-          <div class="comment-item">
-            <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:3px;">
-              <strong>${escapeHtml(c.author)}</strong>
-              <span class="muted" style="font-size:0.75rem;">${escapeHtml(c.createdAt || "")}</span>
+        const commentsHtml = comments.map((c) => {
+          const quoteHtml = c.replyTo
+            ? `<div class="reply-quote-box"><strong>↩ ${escapeHtml(c.replyTo.author)}</strong> : ${escapeHtml(String(c.replyTo.text || "").slice(0, 120))}</div>`
+            : "";
+          return `
+            <div class="comment-item">
+              ${quoteHtml}
+              <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:3px;">
+                <strong>${escapeHtml(c.author)}</strong>
+                <span style="font-size:0.75rem; color:#334155;">${escapeHtml(c.createdAt || "")}</span>
+              </div>
+              <div style="color:#000000;">${escapeHtml(c.text)}</div>
+              <div style="margin-top:6px; display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="setReplyTarget('school', '${p.id}', '${c.id}', '${escapeHtml(c.author).replace(/'/g, "\\'")}', '${escapeHtml(c.text).replace(/'/g, "\\'")}')">Répondre</button>
+                ${canManage ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteCommentFromPost('${p.id}', '${c.id}')">Supprimer</button>` : ""}
+              </div>
             </div>
-            <div>${escapeHtml(c.text)}</div>
-            ${canManage ? `<div style="margin-top:6px;"><button type="button" class="btn btn-danger btn-sm" onclick="deleteCommentFromPost('${p.id}', '${c.id}')">Supprimer</button></div>` : ""}
-          </div>
-        `).join("");
+          `;
+        }).join("");
+
+        const isReplyingHere = activeReplyTarget && activeReplyTarget.scope === "school" && activeReplyTarget.postId === p.id;
+        const replyBannerHtml = isReplyingHere
+          ? `<div class="replying-to-banner">
+               <span>Réponse à <strong>${escapeHtml(activeReplyTarget.author)}</strong> : « ${escapeHtml(String(activeReplyTarget.text || "").slice(0, 70))} »</span>
+               <button type="button" class="btn btn-danger btn-sm" onclick="clearReplyTarget('school', '${p.id}')">Annuler</button>
+             </div>`
+          : "";
 
         return `
           <article class="post-card ${p.pinned ? "pinned" : ""}">
@@ -2656,11 +3052,11 @@
               <div>
                 ${p.pinned ? `<span class="pill pill-urgent">ÉPINGLÉ</span>` : ""}
                 <span class="pill pill-cat">${escapeHtml(p.category || "Communiqué")}</span>
-                <strong style="color:#FFFFFF; margin-left:6px;">${escapeHtml(p.title)}</strong>
+                <strong style="color:#000000; margin-left:6px;">${escapeHtml(p.title)}</strong>
               </div>
-              <span>${escapeHtml(p.createdAt || "")}${p.updatedAt ? ` (modifié ${escapeHtml(p.updatedAt)})` : ""}</span>
+              <span style="color:#000000;">${escapeHtml(p.createdAt || "")}${p.updatedAt ? ` (modifié ${escapeHtml(p.updatedAt)})` : ""}</span>
             </div>
-            <div class="muted" style="margin-bottom:8px; display:inline-flex; align-items:center; gap:5px;">
+            <div class="post-author-line">
               <span>Par : ${escapeHtml(p.author || "Préfet")}</span>
               ${p.authorVerified ? META_VERIFIED_BADGE_SVG : ""}
             </div>
@@ -2677,12 +3073,13 @@
             </div>
 
             <div style="margin-top:12px;">
-              <div class="muted" style="font-weight:700; margin-bottom:4px;">Commentaires (${comments.length})</div>
+              <div style="font-weight:700; color:#000000; font-size:0.86rem; margin-bottom:4px;">Commentaires (${comments.length})</div>
               ${commentsHtml}
+              ${replyBannerHtml}
               <form onsubmit="addCommentToPost(event, '${p.id}')" class="two-col" style="margin-top:10px; align-items:end;">
                 <input type="text" id="cmtAuthor_${p.id}" placeholder="Votre nom" />
                 <div style="display:flex; gap:6px;">
-                  <input type="text" id="cmtText_${p.id}" placeholder="Écrire un commentaire..." required />
+                  <input type="text" id="cmtText_${p.id}" placeholder="${isReplyingHere ? "Écrire votre réponse..." : "Écrire un commentaire..."}" required />
                   <button type="submit" class="btn btn-navy btn-sm">Envoyer</button>
                 </div>
               </form>
@@ -2831,7 +3228,7 @@
       appData.schools.unshift(newSchool);
       addLogEntry(`École créée : "${name}" (Préfet : ${prefectName}, essai 30 jours offert).`);
       document.getElementById("createSchoolForm").reset();
-      saveAppData(true);
+      saveAppData(true, "Création de l'école...", "École enregistrée ✓");
       showToast(`École « ${name} » créée (1 mois d'essai gratuit).`);
     });
 
@@ -3081,7 +3478,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getDatabase, ref, set, onValue, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     const app = initializeApp({
       databaseURL: "https://eduappel-live-default-rtdb.firebaseio.com/"
@@ -3090,6 +3487,31 @@
     const dbRef = ref(db, "binga_info_ecole/state");
 
     let initialSyncDone = false;
+
+    function applyRemoteSnapshotData(remote) {
+      if (!remote || typeof remote !== "object") return false;
+      const remoteTs = Number(remote.updatedAt || 0);
+      isApplyingRemote = true;
+      const empty = createEmptyAppData();
+      appData = {
+        logoUrl: typeof remote.logoUrl === "string" ? remote.logoUrl : appData.logoUrl || "",
+        media: { ...empty.media, ...(appData.media || {}), ...(remote.media && typeof remote.media === "object" ? remote.media : {}) },
+        adminProfile: { ...empty.adminProfile, ...(appData.adminProfile || {}), ...(remote.adminProfile && typeof remote.adminProfile === "object" ? remote.adminProfile : {}) },
+        coAdmins: Array.isArray(remote.coAdmins) ? remote.coAdmins : (remote.coAdmins ? Object.values(remote.coAdmins) : []),
+        schools: Array.isArray(remote.schools) ? remote.schools : (remote.schools ? Object.values(remote.schools) : []),
+        posts: Array.isArray(remote.posts) ? remote.posts : (remote.posts ? Object.values(remote.posts) : []),
+        bingaPosts: Array.isArray(remote.bingaPosts) ? remote.bingaPosts : (remote.bingaPosts ? Object.values(remote.bingaPosts) : []),
+        activityLog: Array.isArray(remote.activityLog) ? remote.activityLog : (remote.activityLog ? Object.values(remote.activityLog) : []),
+        updatedAt: remoteTs || Date.now()
+      };
+      try {
+        localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(appData));
+      } catch {}
+      applyLogoAndPhotosToUI();
+      renderAllViews();
+      isApplyingRemote = false;
+      return true;
+    }
 
     window.biePushState = async function(payload) {
       try {
@@ -3111,6 +3533,21 @@
       }
     };
 
+    window.bieForceSync = async function(payload) {
+      try {
+        const snap = await get(dbRef);
+        const remote = snap.val();
+        if (remote && Number(remote.updatedAt || 0) > Number(payload.updatedAt || 0)) {
+          applyRemoteSnapshotData(remote);
+          return true;
+        }
+        return await window.biePushState(payload);
+      } catch (err) {
+        console.error("Erreur synchro forcée:", err);
+        return false;
+      }
+    };
+
     onValue(dbRef, (snapshot) => {
       const remote = snapshot.val();
       if (!remote || typeof remote !== "object") {
@@ -3123,29 +3560,8 @@
 
       if (!initialSyncDone || remoteTs > localTs) {
         initialSyncDone = true;
-        isApplyingRemote = true;
-
-        const empty = createEmptyAppData();
-        appData = {
-          logoUrl: typeof remote.logoUrl === "string" ? remote.logoUrl : appData.logoUrl || "",
-          media: { ...empty.media, ...(appData.media || {}), ...(remote.media && typeof remote.media === "object" ? remote.media : {}) },
-          adminProfile: { ...empty.adminProfile, ...(appData.adminProfile || {}), ...(remote.adminProfile && typeof remote.adminProfile === "object" ? remote.adminProfile : {}) },
-          coAdmins: Array.isArray(remote.coAdmins) ? remote.coAdmins : (remote.coAdmins ? Object.values(remote.coAdmins) : []),
-          schools: Array.isArray(remote.schools) ? remote.schools : (remote.schools ? Object.values(remote.schools) : []),
-          posts: Array.isArray(remote.posts) ? remote.posts : (remote.posts ? Object.values(remote.posts) : []),
-          bingaPosts: Array.isArray(remote.bingaPosts) ? remote.bingaPosts : (remote.bingaPosts ? Object.values(remote.bingaPosts) : []),
-          activityLog: Array.isArray(remote.activityLog) ? remote.activityLog : (remote.activityLog ? Object.values(remote.activityLog) : []),
-          updatedAt: remoteTs || Date.now()
-        };
-
-        try {
-          localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(appData));
-        } catch {}
-
-        applyLogoAndPhotosToUI();
-        renderAllViews();
+        applyRemoteSnapshotData(remote);
         document.getElementById("syncStatusText").textContent = "Synchronisé en direct";
-        isApplyingRemote = false;
       }
     });
   </script>
