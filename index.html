@@ -3,25 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0F2C59" />
+  <meta name="theme-color" content="#0A192F" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Binga Info École" />
   <title>Binga Info École — Actualités Scolaires en Direct</title>
-  <link rel="icon" id="dynamicFavicon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='36' fill='%230F2C59'/><text x='96' y='118' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,sans-serif' font-weight='900' font-size='76'>BIE</text></svg>" />
-  <link rel="apple-touch-icon" id="dynamicAppleIcon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='36' fill='%230F2C59'/><text x='96' y='118' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,sans-serif' font-weight='900' font-size='76'>BIE</text></svg>" />
-  <link rel="manifest" id="dynamicManifestLink" href="#" />
+  <link rel="icon" id="dynamicFavicon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='36' fill='%230A192F'/><text x='96' y='118' text-anchor='middle' fill='%23FBBF24' font-family='Arial,sans-serif' font-weight='900' font-size='76'>BIE</text></svg>" />
+  <link rel="apple-touch-icon" id="dynamicAppleIcon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='36' fill='%230A192F'/><text x='96' y='118' text-anchor='middle' fill='%23FBBF24' font-family='Arial,sans-serif' font-weight='900' font-size='76'>BIE</text></svg>" />
+  <link rel="manifest" href="/manifest.json" />
 
   <style>
     :root {
-      --bg-page: #FFFFFF;
+      --bg-page: #F1F5F9;
       --bg-card: #FFFFFF;
       --bg-soft: #F8FAFC;
       --text-main: #000000;
-      --text-muted: #374151;
-      --border: #E5E7EB;
-      --navy: #0F2C59;
-      --navy-hover: #091B38;
+      --text-muted: #334155;
+      --border: #CBD5E1;
+      --navy: #0A192F;
+      --navy-mid: #112240;
+      --navy-hover: #050D1A;
+      --accent: #2563EB;
+      --gold: #F59E0B;
       --green: #15803D;
       --green-bg: #DCFCE7;
       --amber: #B45309;
@@ -49,17 +52,18 @@
       flex-direction: column;
     }
 
-    /* ================= SPLASH ZOOM PROPRE ================= */
+    /* ================= SPLASH ZOOM PRO ================= */
     #bieSplash {
       position: fixed;
       inset: 0;
       z-index: 500;
-      background: #FFFFFF;
+      background: linear-gradient(155deg, #050D1A 0%, #0A192F 55%, #1E3A8A 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 14px;
+      color: #FFFFFF;
       transition: opacity 0.35s ease, visibility 0.35s ease;
     }
 
@@ -70,19 +74,20 @@
     }
 
     .bie-splash-badge {
-      width: 112px;
-      height: 112px;
-      border-radius: 26px;
-      background: var(--navy);
-      color: #FFFFFF;
+      width: 116px;
+      height: 116px;
+      border-radius: 28px;
+      background: #FFFFFF;
+      color: var(--navy);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2.3rem;
+      font-size: 2.35rem;
       font-weight: 900;
       letter-spacing: 1px;
       overflow: hidden;
-      box-shadow: 0 14px 34px rgba(15, 44, 89, 0.22);
+      border: 3px solid var(--gold);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
       transform: scale(0.35);
       opacity: 0;
       animation: bieZoomIn 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -96,16 +101,16 @@
     }
 
     .bie-splash-title {
-      font-size: 1.45rem;
+      font-size: 1.55rem;
       font-weight: 900;
-      color: #000000;
+      color: #FFFFFF;
       opacity: 0;
       animation: bieFadeUp 0.5s ease 0.35s forwards;
     }
 
     .bie-splash-sub {
-      font-size: 0.88rem;
-      color: var(--text-muted);
+      font-size: 0.9rem;
+      color: #DBEAFE;
       opacity: 0;
       animation: bieFadeUp 0.5s ease 0.5s forwards;
     }
@@ -134,19 +139,21 @@
     }
     #offlineBanner.show { display: block; }
 
-    /* ================= EN-TÊTE ================= */
+    /* ================= EN-TÊTE PRINCIPAL COULEURS PRO ================= */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: #FFFFFF;
-      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, #050D1A 0%, #0A192F 58%, #1D4ED8 100%);
+      color: #FFFFFF;
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 6px 20px rgba(10, 25, 47, 0.22);
     }
 
     .header-inner {
-      max-width: 1060px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 13px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -157,24 +164,24 @@
     .brand-zone {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
       cursor: pointer;
       user-select: none;
     }
 
     .brand-logo-box {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      background: var(--navy);
-      color: #FFFFFF;
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: #FFFFFF;
+      color: var(--navy);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
       font-size: 1.05rem;
       overflow: hidden;
-      border: 1px solid var(--navy);
+      border: 2px solid var(--gold);
       flex-shrink: 0;
     }
 
@@ -186,15 +193,16 @@
     }
 
     .brand-name {
-      font-size: 1.08rem;
+      font-size: 1.12rem;
       font-weight: 900;
-      color: #000000;
+      color: #FFFFFF;
+      letter-spacing: 0.2px;
     }
 
     .brand-tag {
       font-size: 0.78rem;
-      color: var(--text-muted);
-      font-weight: 600;
+      color: #FDE68A;
+      font-weight: 700;
     }
 
     .header-actions {
@@ -202,6 +210,31 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+    }
+
+    /* ================= BANNIÈRE HERO D'ACCUEIL ================= */
+    .hero-banner {
+      background: linear-gradient(125deg, #0A192F 0%, #172554 60%, #1E40AF 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      border: 1px solid #1E3A8A;
+      border-left: 5px solid var(--gold);
+      box-shadow: 0 8px 22px rgba(10, 25, 47, 0.14);
+    }
+
+    .hero-banner h1,
+    .hero-banner .hero-title {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+
+    .hero-banner p {
+      color: #E2E8F0;
+      font-size: 0.9rem;
     }
 
     /* ================= BOUTONS, BADGES & AVATARS ================= */
@@ -226,10 +259,21 @@
     }
 
     .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: #1D4ED8; }
+
+    .btn-navy {
       background: var(--navy);
       color: #FFFFFF;
     }
-    .btn-primary:hover { background: var(--navy-hover); }
+    .btn-navy:hover { background: var(--navy-hover); }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #000000;
+    }
 
     .btn-outline {
       background: #FFFFFF;
@@ -237,6 +281,15 @@
       border-color: #CBD5E1;
     }
     .btn-outline:hover { background: var(--bg-soft); }
+
+    header .btn-outline {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    header .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
 
     .btn-wa {
       background: var(--wa);
@@ -277,7 +330,8 @@
     .pill-active { background: var(--green-bg); color: var(--green); }
     .pill-trial { background: var(--amber-bg); color: var(--amber); }
     .pill-suspended { background: var(--red-bg); color: var(--red); }
-    .pill-cat { background: #EEF2FF; color: var(--navy); border: 1px solid #C7D2FE; }
+    .pill-cat { background: #DBEAFE; color: #1E3A8A; border: 1px solid #93C5FD; }
+    .pill-urgent { background: #FEF3C7; color: #92400E; border: 1px solid #F59E0B; }
 
     .avatar-sm {
       width: 44px;
@@ -322,7 +376,7 @@
     /* ================= CONTENEUR PRINCIPAL ================= */
     main {
       flex: 1;
-      max-width: 1060px;
+      max-width: 1080px;
       width: 100%;
       margin: 0 auto;
       padding: 20px 16px 36px;
@@ -334,6 +388,7 @@
       border-radius: var(--radius);
       padding: 16px;
       margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
 
     .section-title {
@@ -396,7 +451,7 @@
     }
 
     input:focus, select:focus, textarea:focus {
-      border-color: var(--navy);
+      border-color: var(--accent);
     }
 
     textarea { min-height: 90px; resize: vertical; }
@@ -411,7 +466,9 @@
 
     .school-card {
       background: #FFFFFF;
+      color: #000000;
       border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
       border-radius: var(--radius);
       padding: 16px;
       cursor: pointer;
@@ -420,9 +477,9 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .school-card:hover { border-color: var(--navy); }
+    .school-card:hover { border-color: var(--accent); border-top-color: var(--gold); }
 
-    /* ================= PUBLICATIONS & COMMENTAIRES ================= */
+    /* ================= PUBLICATIONS & COMMENTAIRES (TOUJOURS FOND BLANC + TEXTE NOIR) ================= */
     .filter-row {
       display: flex;
       gap: 8px;
@@ -448,15 +505,21 @@
 
     .post-card {
       background: #FFFFFF;
-      border: 1px solid var(--border);
+      color: #000000;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid var(--navy);
       border-radius: var(--radius);
       padding: 16px;
       margin-bottom: 14px;
     }
 
+    .post-card.pinned {
+      border-left-color: var(--gold);
+    }
+
     .post-meta {
       font-size: 0.8rem;
-      color: var(--text-muted);
+      color: #000000;
       margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
@@ -476,17 +539,60 @@
       gap: 8px;
       flex-wrap: wrap;
       padding-top: 10px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid #E2E8F0;
     }
 
     .comment-item {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: #000000;
+      border: 1px solid #E2E8F0;
       border-radius: 10px;
       padding: 8px 11px;
       margin-top: 8px;
       font-size: 0.88rem;
-      color: #000000;
+    }
+
+    /* ================= ESPACE SUPER ADMIN STYLE CONSOLE ================= */
+    .admin-command-banner {
+      background: linear-gradient(135deg, #050D1A 0%, #0F172A 60%, #1E293B 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      border: 1px solid #334155;
+      border-top: 4px solid var(--gold);
+    }
+
+    .admin-command-banner .muted {
+      color: #CBD5E1;
+    }
+
+    .admin-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .admin-kpi-box {
+      background: #1E293B;
+      border: 1px solid #334155;
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px;
+      color: #FFFFFF;
+    }
+
+    .admin-kpi-num {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #FDE68A;
+    }
+
+    .admin-kpi-label {
+      font-size: 0.78rem;
+      color: #E2E8F0;
+      font-weight: 700;
     }
 
     /* ================= PAIEMENT & ABONNEMENT ================= */
@@ -512,14 +618,14 @@
 
     /* ================= PIED DE PAGE ================= */
     footer {
-      background: var(--bg-soft);
-      border-top: 1px solid var(--border);
+      background: linear-gradient(180deg, #0A192F 0%, #050D1A 100%);
+      border-top: 3px solid var(--gold);
       padding: 24px 16px;
-      color: #000000;
+      color: #FFFFFF;
     }
 
     .footer-inner {
-      max-width: 1060px;
+      max-width: 1080px;
       margin: 0 auto;
     }
 
@@ -533,15 +639,19 @@
     .footer-title {
       font-size: 0.98rem;
       font-weight: 900;
-      color: #000000;
+      color: #FDE68A;
       margin-bottom: 8px;
+    }
+
+    footer .muted {
+      color: #E2E8F0;
     }
 
     /* ================= MODALES & AJUSTEMENT PHOTO ================= */
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.55);
+      background: rgba(5, 13, 26, 0.65);
       z-index: 120;
       display: none;
       align-items: center;
@@ -596,6 +706,7 @@
       transform: translateX(-50%) translateY(90px);
       background: var(--navy);
       color: #FFFFFF;
+      border: 1px solid var(--gold);
       padding: 10px 16px;
       border-radius: 10px;
       font-size: 0.88rem;
@@ -653,7 +764,7 @@
         <button type="button" class="btn btn-outline btn-sm hidden" id="btnInstallPwa">Installer l'app</button>
         <button type="button" class="btn btn-outline btn-sm hidden" id="btnPrefectPortal">Espace Préfet</button>
         <button type="button" class="btn btn-outline btn-sm hidden" id="btnProfileModalBtn" onclick="openProfileModal()">Mon Profil</button>
-        <button type="button" class="btn btn-primary btn-sm hidden" id="btnAdminPortal">Super Admin</button>
+        <button type="button" class="btn btn-gold btn-sm hidden" id="btnAdminPortal">Super Admin</button>
         <button type="button" class="btn btn-danger btn-sm hidden" id="btnLogoutRole">Déconnexion</button>
       </div>
     </div>
@@ -662,6 +773,11 @@
   <main>
     <!-- ================= VUE 1 : ACCUEIL PUBLIC (LISTE DES ÉCOLES) ================= -->
     <section id="viewHome">
+      <div class="hero-banner">
+        <div class="hero-title">Portail Scolaire Officiel — Binga</div>
+        <p>Suivez les communiqués, réunions de parents, calendriers d'examens et avis des écoles en direct.</p>
+      </div>
+
       <div class="card">
         <img id="homeSectionPhoto" class="section-photo hidden" alt="Photo Accueil Binga Info École" />
         <div class="section-title">
@@ -716,6 +832,12 @@
             <label for="postContentInput">Message détaillé</label>
             <textarea id="postContentInput" placeholder="Rédigez l'information destinée aux parents et élèves..." required></textarea>
           </div>
+          <div class="form-group">
+            <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-weight:700;">
+              <input type="checkbox" id="postPinnedInput" style="width:auto;" />
+              <span>Épingler cette annonce en haut (Urgent / Prioritaire)</span>
+            </label>
+          </div>
           <button type="submit" class="btn btn-primary" id="btnSubmitPost">Publier l'annonce</button>
         </form>
       </div>
@@ -736,19 +858,22 @@
       </div>
     </section>
 
-    <!-- ================= VUE 3 : TABLEAU DE BORD SUPER ADMIN ================= -->
+    <!-- ================= VUE 3 : TABLEAU DE BORD SUPER ADMIN (STYLE CONSOLE) ================= -->
     <section id="viewAdmin" class="hidden">
-      <div class="card">
-        <div class="section-title">
-          <span>Tableau de bord — Super Admin</span>
+      <div class="admin-command-banner">
+        <div class="section-title" style="color:#FFFFFF; margin-bottom:6px;">
+          <span>CENTRE DE COMMANDE — SUPER ADMIN</span>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-outline btn-sm" onclick="openProfileModal()">Modifier mon profil</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="goHome()">Voir l'accueil public</button>
+            <button type="button" class="btn btn-gold btn-sm" onclick="exportAdminBackupJson()">Exporter JSON</button>
+            <button type="button" class="btn btn-outline btn-sm" style="background:#1E293B; color:#FFFFFF; border-color:#475569;" onclick="openProfileModal()">Modifier mon profil</button>
+            <button type="button" class="btn btn-outline btn-sm" style="background:#1E293B; color:#FFFFFF; border-color:#475569;" onclick="goHome()">Accueil public</button>
           </div>
         </div>
         <p class="muted">
           1 mois d'essai gratuit à la création, puis <strong>5 $ / mois</strong>. Paiements : M-Pesa <strong>0815897990</strong> & Airtel Money <strong>0983 995 019</strong>.
         </p>
+
+        <div class="admin-kpi-grid" id="adminKpiGrid"></div>
       </div>
 
       <!-- CRÉER UNE ÉCOLE + GÉNÉRER CODE PRÉFET -->
@@ -778,7 +903,7 @@
               <input type="text" id="newSchoolPhone" placeholder="Ex: +243 ..." />
             </div>
           </div>
-          <button type="submit" class="btn btn-primary">Créer l'école (1 mois d'essai offert)</button>
+          <button type="submit" class="btn btn-navy">Créer l'école (1 mois d'essai offert)</button>
         </form>
       </div>
 
@@ -786,7 +911,7 @@
       <div class="card">
         <div class="section-title"><span>Logo & Photos des sections (avec fonction d'ajustement)</span></div>
         <p class="muted" style="margin-bottom:12px;">
-          L'icône d'installation de l'application reste <strong>BIE</strong> sur fond bleu marine. Modifiez ici le logo et les photos de chaque section avec ajustement (zoom, rotation, cadrage).
+          L'icône d'installation de l'application reste <strong>BIE</strong> via <code>/manifest.json</code>. Modifiez ici le logo et les photos de chaque section avec ajustement (zoom, rotation, cadrage).
         </p>
 
         <div class="list-row">
@@ -809,6 +934,16 @@
       <!-- LISTE & GESTION DES ÉCOLES, ABONNEMENTS, CODES & SUPPRESSIONS -->
       <div class="card">
         <div class="section-title"><span>Gestion des écoles, abonnements (5 $ / mois) et codes Préfet</span></div>
+        <div class="two-col" style="margin-bottom:12px;">
+          <input type="text" id="adminSchoolSearch" placeholder="Filtrer par école, Préfet ou code..." oninput="renderAdminView()" />
+          <select id="adminSchoolStatusFilter" onchange="renderAdminView()">
+            <option value="ALL">Tous les statuts</option>
+            <option value="trial">Essai gratuit</option>
+            <option value="active">Actif (5 $ / mois)</option>
+            <option value="suspended">Suspendue</option>
+            <option value="expired">Abonnement terminé</option>
+          </select>
+        </div>
         <div id="adminSchoolsManagerList"></div>
       </div>
 
@@ -856,12 +991,12 @@
           <div class="footer-title">À propos de nous</div>
           <img id="aboutSectionPhoto" class="section-photo hidden" alt="Photo À propos" />
           <p class="muted">
-            <strong>Binga Info École</strong> diffuse les informations scolaires de Binga en temps réel sur un affichage clair sur fond blanc et texte noir.
+            <strong>Binga Info École</strong> diffuse les informations scolaires de Binga en temps réel sur un affichage clair.
           </p>
         </div>
       </div>
-      <div class="muted" style="border-top:1px solid var(--border); padding-top:12px; font-size:0.8rem;">
-        Binga Info École — Fond blanc, lecture haute clarté.
+      <div class="muted" style="border-top:1px solid rgba(255,255,255,0.16); padding-top:12px; font-size:0.8rem;">
+        Binga Info École — Publications sur fond blanc et texte noir.
       </div>
     </div>
   </footer>
@@ -999,8 +1134,8 @@
     const PAYMENT_AIRTEL = "0983 995 019";
     const MONTHLY_PRICE_USD = 5;
     const WHATSAPP_LINK = "https://wa.me/message/2DFDG7JRKVQQL1";
-    const LOCAL_CACHE_KEY = "binga_info_ecole_cache_v2";
-    const DEFAULT_AVATAR_SVG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect width='80' height='80' rx='40' fill='%230F2C59'/><circle cx='40' cy='31' r='14' fill='%23FFFFFF'/><ellipse cx='40' cy='64' rx='24' ry='14' fill='%23FFFFFF'/></svg>";
+    const LOCAL_CACHE_KEY = "binga_info_ecole_cache_v3";
+    const DEFAULT_AVATAR_SVG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect width='80' height='80' rx='40' fill='%230A192F'/><circle cx='40' cy='31' r='14' fill='%23FFFFFF'/><ellipse cx='40' cy='64' rx='24' ry='14' fill='%23FFFFFF'/></svg>";
 
     const DAY_MS = 24 * 60 * 60 * 1000;
     const TRIAL_MS = 30 * DAY_MS;
@@ -1071,27 +1206,6 @@
     window.addEventListener("online", updateOnlineState);
     window.addEventListener("offline", updateOnlineState);
     updateOnlineState();
-
-    (function setupPwaManifest() {
-      const iconSvg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='36' fill='%230F2C59'/><text x='96' y='118' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,sans-serif' font-weight='900' font-size='76'>BIE</text></svg>`;
-      const iconUrl = "data:image/svg+xml," + encodeURIComponent(iconSvg);
-      document.getElementById("dynamicFavicon").href = iconUrl;
-      document.getElementById("dynamicAppleIcon").href = iconUrl;
-      const manifestObj = {
-        name: "Binga Info École",
-        short_name: "BIE",
-        start_url: "./",
-        display: "standalone",
-        background_color: "#FFFFFF",
-        theme_color: "#0F2C59",
-        icons: [
-          { src: iconUrl, sizes: "192x192", type: "image/svg+xml" },
-          { src: iconUrl, sizes: "512x512", type: "image/svg+xml" }
-        ]
-      };
-      const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
-      document.getElementById("dynamicManifestLink").href = URL.createObjectURL(blob);
-    })();
 
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
@@ -1790,6 +1904,7 @@
       const category = document.getElementById("postCategorySelect").value;
       const title = document.getElementById("postTitleInput").value.trim();
       const content = document.getElementById("postContentInput").value.trim();
+      const pinned = Boolean(document.getElementById("postPinnedInput").checked);
       if (!title || !content) return;
 
       appData.posts = toArr(appData.posts);
@@ -1802,6 +1917,7 @@
             category,
             title,
             content,
+            pinned,
             updatedAt: new Date().toLocaleString("fr-FR")
           };
           addLogEntry(`Publication modifiée dans ${school.name} : "${title}".`);
@@ -1815,6 +1931,7 @@
           category,
           title,
           content,
+          pinned,
           likes: 0,
           comments: [],
           createdAt: new Date().toLocaleString("fr-FR")
@@ -1834,6 +1951,7 @@
       document.getElementById("postCategorySelect").value = post.category || "Communiqué";
       document.getElementById("postTitleInput").value = post.title || "";
       document.getElementById("postContentInput").value = post.content || "";
+      document.getElementById("postPinnedInput").checked = Boolean(post.pinned);
       document.getElementById("composerTitle").textContent = "Modifier la publication";
       document.getElementById("btnSubmitPost").textContent = "Enregistrer les modifications";
       document.getElementById("btnCancelEditPost").classList.remove("hidden");
@@ -1934,6 +2052,7 @@
       if (selectedCategoryFilter !== "ALL") {
         posts = posts.filter((p) => (p.category || "Communiqué") === selectedCategoryFilter);
       }
+      posts = [...posts].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
 
       if (!posts.length) {
         listEl.innerHTML = `<p class="muted">Aucune publication dans cette catégorie pour le moment.</p>`;
@@ -1954,9 +2073,10 @@
         `).join("");
 
         return `
-          <article class="post-card">
+          <article class="post-card ${p.pinned ? "pinned" : ""}">
             <div class="post-meta">
               <div>
+                ${p.pinned ? `<span class="pill pill-urgent">ÉPINGLÉ</span>` : ""}
                 <span class="pill pill-cat">${escapeHtml(p.category || "Communiqué")}</span>
                 <strong style="color:#000000; margin-left:6px;">${escapeHtml(p.title)}</strong>
               </div>
@@ -1981,7 +2101,7 @@
                 <input type="text" id="cmtAuthor_${p.id}" placeholder="Votre nom (optionnel)" />
                 <div style="display:flex; gap:6px;">
                   <input type="text" id="cmtText_${p.id}" placeholder="Écrire un commentaire..." required />
-                  <button type="submit" class="btn btn-primary btn-sm">Envoyer</button>
+                  <button type="submit" class="btn btn-navy btn-sm">Envoyer</button>
                 </div>
               </form>
             </div>
@@ -1998,6 +2118,27 @@
     function fillGeneratedCode(inputId) {
       const el = document.getElementById(inputId);
       if (el) el.value = generateAccessCode();
+    }
+
+    async function copyPrefectCode(code) {
+      try {
+        await navigator.clipboard.writeText(code);
+        showToast(`Code copié : ${code}`);
+      } catch {
+        showToast(`Code Préfet : ${code}`);
+      }
+    }
+
+    function exportAdminBackupJson() {
+      if (session.role !== "admin") return;
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `binga-info-ecole-sauvegarde-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Sauvegarde JSON téléchargée.");
     }
 
     document.getElementById("createSchoolForm").addEventListener("submit", (e) => {
@@ -2118,12 +2259,49 @@
 
       renderAdminMediaSlots();
 
+      const allSchools = appData.schools || [];
+      const allPosts = appData.posts || [];
+      const activePaidCount = allSchools.filter((s) => getSchoolSubscriptionStatus(s).state === "active").length;
+      const trialCount = allSchools.filter((s) => getSchoolSubscriptionStatus(s).state === "trial").length;
+
+      document.getElementById("adminKpiGrid").innerHTML = `
+        <div class="admin-kpi-box">
+          <div class="admin-kpi-num">${allSchools.length}</div>
+          <div class="admin-kpi-label">Écoles enregistrées</div>
+        </div>
+        <div class="admin-kpi-box">
+          <div class="admin-kpi-num">${activePaidCount}</div>
+          <div class="admin-kpi-label">Abonnements actifs (5$)</div>
+        </div>
+        <div class="admin-kpi-box">
+          <div class="admin-kpi-num">${trialCount}</div>
+          <div class="admin-kpi-label">Essais gratuits</div>
+        </div>
+        <div class="admin-kpi-box">
+          <div class="admin-kpi-num">${allPosts.length}</div>
+          <div class="admin-kpi-label">Annonces publiées</div>
+        </div>
+      `;
+
+      const searchQ = (document.getElementById("adminSchoolSearch")?.value || "").trim().toLowerCase();
+      const statusF = document.getElementById("adminSchoolStatusFilter")?.value || "ALL";
+
+      const filteredSchools = allSchools.filter((s) => {
+        const sub = getSchoolSubscriptionStatus(s);
+        const matchesStatus = statusF === "ALL" || sub.state === statusF;
+        const matchesQuery =
+          !searchQ ||
+          String(s.name || "").toLowerCase().includes(searchQ) ||
+          String(s.prefectName || "").toLowerCase().includes(searchQ) ||
+          String(s.accessCode || "").toLowerCase().includes(searchQ);
+        return matchesStatus && matchesQuery;
+      });
+
       const listEl = document.getElementById("adminSchoolsManagerList");
-      const schools = appData.schools || [];
-      if (!schools.length) {
-        listEl.innerHTML = `<p class="muted">Aucune école créée pour le moment.</p>`;
+      if (!filteredSchools.length) {
+        listEl.innerHTML = `<p class="muted">Aucune école correspondante.</p>`;
       } else {
-        listEl.innerHTML = schools.map((s) => {
+        listEl.innerHTML = filteredSchools.map((s) => {
           const sub = getSchoolSubscriptionStatus(s);
           return `
             <div class="list-row">
@@ -2133,11 +2311,12 @@
                   <div style="font-weight:900; font-size:0.98rem;">
                     ${escapeHtml(s.name)} <span class="pill ${sub.pillClass}">${escapeHtml(sub.label)}</span>
                   </div>
-                  <div class="muted">Préfet : <strong>${escapeHtml(s.prefectName || "Préfet")}</strong> • Code d'accès : <strong>${escapeHtml(s.accessCode)}</strong></div>
+                  <div class="muted">Préfet : <strong>${escapeHtml(s.prefectName || "Préfet")}</strong> • Code : <strong>${escapeHtml(s.accessCode)}</strong></div>
                   <div class="muted" style="font-size:0.8rem;">${escapeHtml(sub.message)}</div>
                 </div>
               </div>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="copyPrefectCode('${escapeHtml(s.accessCode)}')">Copier code</button>
                 <button type="button" class="btn btn-outline btn-sm" onclick="openSchoolView('${s.id}')">Ouvrir</button>
                 <button type="button" class="btn btn-success btn-sm" onclick="confirmSchoolPayment('${s.id}')">Valider paiement (5$)</button>
                 <button type="button" class="btn btn-outline btn-sm" onclick="regeneratePrefectCode('${s.id}')">Nouveau code</button>
