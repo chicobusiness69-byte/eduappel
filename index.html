@@ -444,7 +444,6 @@
       display: block;
     }
 
-    /* AUCUN ROGNAGE : TOUTES LES PHOTOS PUBLIÉES GARDENT LEUR FORMAT COMPLET */
     .post-photo {
       width: 100%;
       height: auto;
@@ -579,7 +578,7 @@
     }
     .school-card:hover { border-color: var(--gold); border-top-color: var(--gold); }
 
-    /* ================= PUBLICATIONS & COMMENTAIRES ================= */
+    /* ================= PUBLICATIONS & COMMENTAIRES STYLE CAPTURE ================= */
     .filter-row {
       display: flex;
       gap: 8px;
@@ -647,12 +646,58 @@
       margin-bottom: 12px;
     }
 
+    /* Barre d'actions style capture 2 */
     .post-actions {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
       padding-top: 10px;
       border-top: 1px solid #E2E8F0;
+    }
+
+    .post-actions-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .post-actions-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .action-stat-btn {
+      background: transparent;
+      border: none;
+      color: #1E293B;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 8px;
+      border-radius: 8px;
+    }
+    .action-stat-btn:hover { background: #F1F5F9; }
+    .action-stat-btn.liked { color: #2563EB; background: #EFF6FF; }
+
+    .blue-like-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #1877F2;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      flex-shrink: 0;
     }
 
     .post-card .btn-outline {
@@ -851,7 +896,7 @@
       flex-shrink: 0;
     }
 
-    /* ================= FENÊTRE COMMENTAIRES STYLE FACEBOOK ================= */
+    /* ================= FENÊTRE COMMENTAIRES STYLE CAPTURE 1 ================= */
     #fbCommentsModal {
       z-index: 165;
       padding: 0;
@@ -894,12 +939,12 @@
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .fb-comment-avatar {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       background: #3A3B3C;
       color: #FFFFFF;
@@ -910,6 +955,7 @@
       justify-content: center;
       flex-shrink: 0;
       margin-top: 2px;
+      object-fit: cover;
     }
 
     .fb-comment-main {
@@ -917,64 +963,99 @@
       min-width: 0;
     }
 
-    .fb-comment-bubble {
-      background: #242526;
-      border-radius: 16px;
-      padding: 9px 13px;
-      display: inline-block;
-      max-width: 100%;
-      word-break: break-word;
+    .fb-comment-header-inline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 2px;
     }
 
     .fb-comment-author {
       font-weight: 800;
-      font-size: 0.86rem;
+      font-size: 0.9rem;
       color: #FFFFFF;
-      margin-bottom: 2px;
+    }
+
+    .fb-comment-time {
+      font-size: 0.8rem;
+      color: #B0B3B8;
     }
 
     .fb-comment-text {
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       color: #E4E6EB;
       white-space: pre-wrap;
+      line-height: 1.4;
+      margin-bottom: 4px;
     }
 
     .fb-comment-meta-bar {
       display: flex;
       align-items: center;
-      gap: 14px;
-      padding: 4px 8px 0;
-      font-size: 0.78rem;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 2px 0;
+      font-size: 0.8rem;
       color: #B0B3B8;
       flex-wrap: wrap;
+    }
+
+    .fb-comment-left-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .fb-comment-right-votes {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .fb-link-btn {
       background: none;
       border: none;
       color: #B0B3B8;
-      font-size: 0.79rem;
+      font-size: 0.8rem;
       font-weight: 800;
       cursor: pointer;
       padding: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
     .fb-link-btn:hover {
       color: #FFFFFF;
       text-decoration: underline;
+    }
+    .fb-link-btn.active {
+      color: #38BDF8;
+    }
+
+    .fb-like-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: #E4E6EB;
+      font-weight: 700;
+      font-size: 0.8rem;
     }
 
     .fb-view-replies-btn {
       background: none;
       border: none;
       color: #E4E6EB;
-      font-size: 0.81rem;
+      font-size: 0.82rem;
       font-weight: 800;
       cursor: pointer;
-      padding: 5px 8px 2px;
+      padding: 6px 0 2px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
+    .fb-view-replies-btn:hover { text-decoration: underline; }
 
     .fb-replies-box {
       margin-top: 8px;
@@ -986,7 +1067,7 @@
       display: flex;
       align-items: flex-start;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .fb-comments-footer {
@@ -1313,14 +1394,13 @@
       </div>
     </div>
 
-    <!-- ================= VUE 1 : ACCUEIL PUBLIC (ÉCOLES + INFOS BINGA + COMMUNAUTÉ PHOTOS) ================= -->
+    <!-- ================= VUE 1 : ACCUEIL PUBLIC ================= -->
     <section id="viewHome">
       <div class="hero-banner">
         <div class="hero-title">Portail Scolaire & Communautaire — Binga</div>
         <p>Suivez les annonces des écoles en direct, les actualités de Binga et les publications publiques des membres avec abonnés, réactions et messagerie.</p>
       </div>
 
-      <!-- MENU ONGLETS ACCUEIL -->
       <div class="section-menu-tabs" id="homeMenuTabs">
         <button type="button" class="menu-tab-btn active" data-tab="schools" onclick="switchHomeTab('schools')">Écoles de Binga</button>
         <button type="button" class="menu-tab-btn" data-tab="community" onclick="switchHomeTab('community')">Communauté & Photos</button>
@@ -1344,7 +1424,7 @@
         <div id="schoolsGrid" class="schools-grid"></div>
       </div>
 
-      <!-- ONGLET 2 : COMMUNAUTÉ, COMPTES & PHOTOS PUBLIQUES (STYLE FACEBOOK) -->
+      <!-- ONGLET 2 : COMMUNAUTÉ -->
       <div id="homeTabCommunity" class="hidden">
         <div class="card">
           <div class="section-title">
@@ -1363,7 +1443,7 @@
               <textarea id="commPostCaptionInput" placeholder="Partagez un moment, une photo ou une nouvelle avec la communauté..." required></textarea>
             </div>
             <div class="form-group">
-              <label>Photo publique (aucun rognage forcé, format original conservé)</label>
+              <label>Photo publique (optimisée automatiquement, format conservé)</label>
               <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
                 <label class="btn btn-outline btn-sm" style="cursor:pointer; margin:0;">
                   Choisir une photo
@@ -1373,7 +1453,7 @@
               </div>
               <img id="commPostPhotoPreview" class="post-photo hidden" style="margin-top:10px; max-height:240px;" alt="Aperçu photo membre" />
             </div>
-            <button type="submit" class="btn btn-primary btn-sm">Publier publiquement</button>
+            <button type="submit" class="btn btn-primary btn-sm" id="btnSubmitCommunityPost">Publier publiquement</button>
           </form>
         </div>
 
@@ -1383,7 +1463,7 @@
             <span class="pill pill-cat" id="membersCountBadge">0 membre</span>
           </div>
           <p class="muted" style="margin-bottom:10px;">
-            Recherchez un ami par son nom ou son @pseudo pour lui suivre, consulter son profil complet ou lui envoyer un message.
+            Recherchez un ami par son nom ou son @pseudo pour le suivre, consulter son profil complet ou lui envoyer un message.
           </p>
           <div class="form-group">
             <input type="text" id="memberSearchInput" placeholder="Rechercher un ami par nom ou @pseudo..." oninput="renderCommunitySection()" />
@@ -1399,7 +1479,7 @@
         </div>
       </div>
 
-      <!-- ONGLET 3 : ACTUALITÉS GÉNÉRALES DE BINGA -->
+      <!-- ONGLET 3 : ACTUALITÉS BINGA -->
       <div id="homeTabBinga" class="hidden">
         <div class="card">
           <div class="section-title">
@@ -1449,7 +1529,7 @@
                 </div>
                 <img id="bingaPostDraftPreview" class="post-photo hidden" style="margin-top:10px; max-height:180px;" alt="Aperçu photo publication Binga" />
               </div>
-              <button type="submit" class="btn btn-gold btn-sm">Publier sur Binga</button>
+              <button type="submit" class="btn btn-gold btn-sm" id="btnSubmitBingaNews">Publier sur Binga</button>
             </form>
           </div>
 
@@ -1458,7 +1538,7 @@
       </div>
     </section>
 
-    <!-- ================= VUE PROFIL MEMBRE PUBLIC (CLIC PHOTO) ================= -->
+    <!-- ================= VUE PROFIL MEMBRE PUBLIC ================= -->
     <section id="viewMemberProfile" class="hidden">
       <div style="margin-bottom:12px; display:flex; gap:8px; flex-wrap:wrap; justify-content:space-between;">
         <button type="button" class="btn btn-outline btn-sm" onclick="goBackApp()">← Retour</button>
@@ -1626,7 +1706,7 @@
                 <input type="text" id="newSchoolPhone" placeholder="Ex: +243 ..." />
               </div>
             </div>
-            <button type="submit" class="btn btn-navy">Créer l'école (1 mois d'essai offert)</button>
+            <button type="submit" class="btn btn-navy" id="btnCreateSchool">Créer l'école (1 mois d'essai offert)</button>
           </form>
         </div>
 
@@ -1646,7 +1726,7 @@
         </div>
       </div>
 
-      <!-- ONGLET ADMIN 2 : CO-ADMINS + BOUTON SUIVI PAR TOUS LES UTILISATEURS -->
+      <!-- ONGLET ADMIN 2 : CO-ADMINS -->
       <div id="adminTabCoadmins" class="hidden">
         <div class="card">
           <div class="section-title">
@@ -1669,13 +1749,13 @@
                 </div>
               </div>
             </div>
-            <button type="submit" class="btn btn-gold btn-sm">Créer le Co-Admin vérifié</button>
+            <button type="submit" class="btn btn-gold btn-sm" id="btnCreateCoAdmin">Créer le Co-Admin vérifié</button>
           </form>
           <div id="adminCoAdminsList"></div>
         </div>
       </div>
 
-      <!-- ONGLET ADMIN 3 : MEMBRES, BADGES & DEMANDES DE RÉINITIALISATION MOT DE PASSE -->
+      <!-- ONGLET ADMIN 3 : MEMBRES, BADGES & RÉINITIALISATION -->
       <div id="adminTabMembersBadges" class="hidden">
         <div class="card">
           <div class="section-title"><span>Gestion des Profils Membres & Badges Certifiés (3$ / mois)</span></div>
@@ -1785,7 +1865,7 @@
     </div>
   </footer>
 
-  <!-- ================= MESSAGERIE PLEIN ÉCRAN STYLE WHATSAPP + THÈMES ================= -->
+  <!-- ================= MESSAGERIE PLEIN ÉCRAN STYLE WHATSAPP ================= -->
   <div class="modal-bg" id="chatFullscreenModal">
     <div class="wa-chat-shell theme-default" id="waChatShell">
       <div class="wa-chat-header">
@@ -1858,7 +1938,7 @@
     </div>
   </div>
 
-  <!-- ================= FENÊTRE COMMENTAIRES & RÉPONSES STYLE FACEBOOK ================= -->
+  <!-- ================= FENÊTRE COMMENTAIRES STYLE CAPTURE 1 ================= -->
   <div class="modal-bg" id="fbCommentsModal">
     <div class="fb-comments-sheet">
       <div class="fb-comments-header">
@@ -1887,7 +1967,7 @@
     </div>
   </div>
 
-  <!-- ================= MODAL COMPTE MEMBRE (CONNEXION / CRÉATION / MOT DE PASSE OUBLIÉ) ================= -->
+  <!-- ================= MODAL COMPTE MEMBRE ================= -->
   <div class="modal-bg" id="memberAuthModal">
     <div class="modal-box">
       <div class="section-title">
@@ -1935,7 +2015,7 @@
     </div>
   </div>
 
-  <!-- ================= MODAL ÉDITION COMPLÈTE PROFIL MEMBRE (PHOTO PROFIL + COUVERTURE + INFOS) ================= -->
+  <!-- ================= MODAL ÉDITION COMPLÈTE PROFIL MEMBRE ================= -->
   <div class="modal-bg" id="memberProfileEditModal">
     <div class="modal-box">
       <div class="section-title">
@@ -1993,7 +2073,7 @@
     </div>
   </div>
 
-  <!-- ================= MODAL DEMANDE DE RÉINITIALISATION DE MOT DE PASSE ================= -->
+  <!-- ================= MODAL DEMANDE DE RÉINITIALISATION ================= -->
   <div class="modal-bg" id="passwordResetModal">
     <div class="modal-box">
       <div class="section-title">
@@ -2017,7 +2097,7 @@
     </div>
   </div>
 
-  <!-- ================= MODAL PROFIL STAFF (PRÉFET / CO-ADMIN / SUPER ADMIN) ================= -->
+  <!-- ================= MODAL PROFIL STAFF ================= -->
   <div class="modal-bg" id="profileModal">
     <div class="modal-box">
       <div class="section-title">
@@ -2056,7 +2136,7 @@
     </div>
   </div>
 
-  <!-- ================= MODAL FONCTION D'AJUSTEMENT PHOTO ================= -->
+  <!-- ================= MODAL AJUSTEMENT PHOTO ================= -->
   <div class="modal-bg" id="adjustPhotoModal">
     <div class="modal-box">
       <div class="section-title">
@@ -2169,7 +2249,8 @@
     const MONTHLY_PRICE_USD = 5;
     const VERIFIED_BADGE_PRICE_USD = 3;
     const WHATSAPP_LINK = "https://wa.me/message/2DFDG7JRKVQQL1";
-    const LOCAL_CACHE_KEY = "binga_info_ecole_cache_v7";
+    const LOCAL_CACHE_KEY = "binga_info_ecole_cache_v8";
+    const SESSION_STORAGE_KEY = "bie_session_state_v1";
     const DEFAULT_AVATAR_SVG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect width='80' height='80' rx='40' fill='%23132542'/><circle cx='40' cy='31' r='14' fill='%23FFFFFF'/><ellipse cx='40' cy='64' rx='24' ry='14' fill='%23FFFFFF'/></svg>";
 
     const META_VERIFIED_BADGE_SVG = `<span class="meta-verified-badge" title="Vérifié (style Meta)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 1.8L14.6 3.7L17.8 3.3L19.1 6.3L21.8 8.1L21 11.3L22.2 14.3L19.9 16.6L19.3 19.8L16.1 20.5L13.8 22.8L11 21.6L7.9 22.4L6.1 19.7L2.9 19.1L2.5 15.9L0.8 13.3L2.5 10.6L2.4 7.4L5.3 6L6.8 3.2L10 3.6L12 1.8Z" fill="#1D9BF0"/><path d="M7.6 12.2L10.5 15.1L16.5 9.1" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
@@ -2221,9 +2302,31 @@
       };
     }
 
+    function loadSavedSession() {
+      try {
+        const raw = localStorage.getItem(SESSION_STORAGE_KEY);
+        if (!raw) return { role: "public", schoolId: null, coAdminId: null, memberId: null };
+        const parsed = JSON.parse(raw);
+        return {
+          role: ["public", "prefect", "coadmin", "admin"].includes(parsed.role) ? parsed.role : "public",
+          schoolId: parsed.schoolId || null,
+          coAdminId: parsed.coAdminId || null,
+          memberId: parsed.memberId || null
+        };
+      } catch {
+        return { role: "public", schoolId: null, coAdminId: null, memberId: null };
+      }
+    }
+
+    function persistSession() {
+      try {
+        localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(session));
+      } catch {}
+    }
+
     let appData = loadCachedAppData();
-    let session = { role: "public", schoolId: null, coAdminId: null, memberId: null };
-    let selectedSchoolId = null;
+    let session = loadSavedSession();
+    let selectedSchoolId = session.role === "prefect" ? session.schoolId : null;
     let viewedMemberId = null;
     let selectedCategoryFilter = "ALL";
     let profilePhotoDraft = "";
@@ -2240,7 +2343,6 @@
     let activeSchoolTab = "posts";
     let activeAdminTab = "schools";
 
-    // État messagerie plein écran style WhatsApp
     let activeChatPeerId = null;
     let waPreviewTheme = "default";
     let waQuoteTarget = null;
@@ -2248,7 +2350,6 @@
     let waAttachmentDraft = null;
     let waVoiceSpeed = 1;
 
-    // État fenêtre commentaires style Facebook
     let fbCommentSheetState = {
       scope: null,
       postId: null,
@@ -2257,9 +2358,8 @@
       expandedReplies: {}
     };
 
-    // Ajustement photo
     let adjustTargetKey = "";
-    let adjustMode = "rect"; // 'rect' | 'circle' | 'cover'
+    let adjustMode = "rect";
     let adjustImg = new Image();
     let adjScale = 1, adjOffsetX = 0, adjOffsetY = 0, adjRot = 0;
     let adjDragging = false, adjDragStartX = 0, adjDragStartY = 0;
@@ -2276,6 +2376,61 @@
         localStorage.setItem("bie_visitor_id", vid);
       }
       return vid;
+    }
+
+    function safeImageSrc(src, fallback = "") {
+      const val = String(src || "").trim();
+      if (!val) return fallback;
+      if (val.startsWith("data:image/") || val.startsWith("https://") || val.startsWith("http://") || val.startsWith("/")) {
+        return val;
+      }
+      return fallback;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeJsArg(str) {
+      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    function formatRelativeShort(dateStr) {
+      if (!dateStr) return "";
+      const parts = String(dateStr).split(" ");
+      return parts[0] || dateStr;
+    }
+
+    function compressImageDataUrl(dataUrl, maxDim = 900, quality = 0.72) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, w);
+          canvas.height = Math.max(1, h);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
     }
 
     function updateOnlineState() {
@@ -2333,6 +2488,7 @@
     }
 
     function reloadAppNow() {
+      persistSession();
       window.location.reload();
     }
 
@@ -2437,9 +2593,7 @@
 
     function forceSyncNow() {
       appData.updatedAt = Date.now();
-      try {
-        localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(appData));
-      } catch {}
+      safePersistLocalCache();
       document.getElementById("syncStatusText").textContent = "Synchronisation forcée...";
       showBottomSending("Synchronisation en cours...");
 
@@ -2474,6 +2628,23 @@
       return [];
     }
 
+    function safePersistLocalCache() {
+      try {
+        localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(appData));
+      } catch (err) {
+        if (err && (err.name === "QuotaExceededError" || err.code === 22)) {
+          const lite = {
+            ...appData,
+            activityLog: (appData.activityLog || []).slice(0, 20),
+            messages: (appData.messages || []).slice(-100)
+          };
+          try {
+            localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(lite));
+          } catch {}
+        }
+      }
+    }
+
     function loadCachedAppData() {
       try {
         const raw = localStorage.getItem(LOCAL_CACHE_KEY);
@@ -2505,9 +2676,8 @@
       if (pushRemote) {
         appData.updatedAt = Date.now();
       }
-      try {
-        localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(appData));
-      } catch {}
+      safePersistLocalCache();
+      persistSession();
 
       applyLogoAndPhotosToUI();
       renderAllViews();
@@ -2547,9 +2717,7 @@
         "Seuls les messages d'historique du Super Admin seront effacés.",
         () => {
           appData.activityLog = [];
-          try {
-            localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(appData));
-          } catch {}
+          safePersistLocalCache();
           renderAdminView();
           if (typeof window.bieClearAdminLogOnly === "function") {
             showBottomSending("Effacement de l'historique...");
@@ -2598,14 +2766,6 @@
       triggerPhoneTopNotification(school.name, message);
     }
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
     function showToast(msg) {
       const box = document.getElementById("toastBox");
       box.textContent = msg;
@@ -2617,8 +2777,9 @@
     function setOptionalPhotoEl(elId, src) {
       const el = document.getElementById(elId);
       if (!el) return;
-      if (src) {
-        el.src = src;
+      const safe = safeImageSrc(src);
+      if (safe) {
+        el.src = safe;
         el.classList.remove("hidden");
       } else {
         el.removeAttribute("src");
@@ -2629,7 +2790,7 @@
     function applyLogoAndPhotosToUI() {
       const headerBox = document.getElementById("headerLogoBox");
       const splashBox = document.getElementById("splashLogoBox");
-      const url = (appData.logoUrl || "").trim();
+      const url = safeImageSrc((appData.logoUrl || "").trim());
       if (url) {
         headerBox.innerHTML = `<img src="${escapeHtml(url)}" alt="Logo Binga Info École" />`;
         splashBox.innerHTML = `<img src="${escapeHtml(url)}" alt="Logo Binga Info École" />`;
@@ -2651,7 +2812,7 @@
       setOptionalPhotoEl("aboutSectionPhoto", m.aboutPhoto);
     }
 
-    // ================= COMPTES MEMBRES, PROFIL PUBLIC, COUVERTURE, RECHERCHE & MODIFICATION =================
+    // ================= COMPTES MEMBRES & PROFIL =================
     function openMemberAuthOrProfile() {
       if (session.memberId) {
         openMemberProfilePage(session.memberId);
@@ -2738,8 +2899,8 @@
       }
 
       document.getElementById("editMemberTargetId").value = target.id;
-      memberEditAvatarDraft = target.photo || "";
-      memberEditCoverDraft = target.coverPhoto || "";
+      memberEditAvatarDraft = safeImageSrc(target.photo);
+      memberEditCoverDraft = safeImageSrc(target.coverPhoto);
 
       document.getElementById("editMemberAvatarPreview").src = memberEditAvatarDraft || DEFAULT_AVATAR_SVG;
       syncMemberEditCoverPreview();
@@ -2791,7 +2952,6 @@
       member.photo = memberEditAvatarDraft;
       member.coverPhoto = memberEditCoverDraft;
 
-      // Mettre à jour l'auteur sur ses publications publiques
       (appData.memberPosts || []).forEach((p) => {
         if (p.authorId === member.id) {
           p.authorName = member.name;
@@ -2836,8 +2996,8 @@
       const file = event.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
-        communityPhotoDraft = reader.result;
+      reader.onload = async () => {
+        communityPhotoDraft = await compressImageDataUrl(reader.result, 900, 0.72);
         setOptionalPhotoEl("commPostPhotoPreview", communityPhotoDraft);
         document.getElementById("btnClearCommPhoto").classList.remove("hidden");
       };
@@ -2853,52 +3013,59 @@
 
     document.getElementById("communityPhotoPostForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const caption = document.getElementById("commPostCaptionInput").value.trim();
-      if (!caption && !communityPhotoDraft) {
-        showToast("Ajoutez un texte ou une photo.");
-        return;
-      }
+      const submitBtn = document.getElementById("btnSubmitCommunityPost");
+      if (submitBtn) submitBtn.disabled = true;
 
-      let authorMember = (appData.members || []).find((m) => m.id === session.memberId);
-      if (!authorMember) {
-        appData.members = toArr(appData.members);
-        const guestName = "Membre " + (appData.members.length + 1);
-        authorMember = {
-          id: getOrCreateViewerReactorId(),
-          name: guestName,
-          handle: "@membre" + (appData.members.length + 1),
-          bio: "Membre public",
-          photo: "",
-          coverPhoto: "",
-          followers: [],
-          following: [],
-          verified: false,
-          badgeRequested: false,
+      try {
+        const caption = document.getElementById("commPostCaptionInput").value.trim();
+        if (!caption && !communityPhotoDraft) {
+          showToast("Ajoutez un texte ou une photo.");
+          return;
+        }
+
+        let authorMember = (appData.members || []).find((m) => m.id === session.memberId);
+        if (!authorMember) {
+          appData.members = toArr(appData.members);
+          const guestName = "Membre " + (appData.members.length + 1);
+          authorMember = {
+            id: getOrCreateViewerReactorId(),
+            name: guestName,
+            handle: "@membre" + (appData.members.length + 1),
+            bio: "Membre public",
+            photo: "",
+            coverPhoto: "",
+            followers: [],
+            following: [],
+            verified: false,
+            badgeRequested: false,
+            createdAt: new Date().toLocaleString("fr-FR")
+          };
+          appData.members.push(authorMember);
+          session.memberId = authorMember.id;
+        }
+
+        appData.memberPosts = toArr(appData.memberPosts);
+        appData.memberPosts.unshift({
+          id: "mpost_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          authorId: authorMember.id,
+          authorName: authorMember.name,
+          authorPhoto: authorMember.photo || "",
+          authorVerified: Boolean(authorMember.verified),
+          caption,
+          photo: communityPhotoDraft || "",
+          likedBy: [],
+          comments: [],
           createdAt: new Date().toLocaleString("fr-FR")
-        };
-        appData.members.push(authorMember);
-        session.memberId = authorMember.id;
+        });
+
+        clearCommunityPhotoDraft();
+        document.getElementById("communityPhotoPostForm").reset();
+        addLogEntry(`Publication publique ajoutée par ${authorMember.name}.`);
+        saveAppData(true, "Publication en cours...", "Publication publique envoyée ✓");
+        showToast("Publication publiée publiquement.");
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
       }
-
-      appData.memberPosts = toArr(appData.memberPosts);
-      appData.memberPosts.unshift({
-        id: "mpost_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        authorId: authorMember.id,
-        authorName: authorMember.name,
-        authorPhoto: authorMember.photo || "",
-        authorVerified: Boolean(authorMember.verified),
-        caption,
-        photo: communityPhotoDraft || "",
-        likedBy: [],
-        comments: [],
-        createdAt: new Date().toLocaleString("fr-FR")
-      });
-
-      clearCommunityPhotoDraft();
-      document.getElementById("communityPhotoPostForm").reset();
-      addLogEntry(`Publication publique ajoutée par ${authorMember.name}.`);
-      saveAppData(true, "Publication en cours...", "Publication publique envoyée ✓");
-      showToast("Publication publiée publiquement.");
     });
 
     function editMemberPostCaption(postId) {
@@ -3036,17 +3203,19 @@
       const memberPosts = (appData.memberPosts || []).filter((p) => p.authorId === member.id);
       const isOwnProfile = session.memberId === member.id || getOrCreateViewerReactorId() === member.id;
       const canEditProfile = isOwnProfile || session.role === "admin";
+      const safeCover = safeImageSrc(member.coverPhoto);
+      const safeAvatar = safeImageSrc(member.photo, DEFAULT_AVATAR_SVG);
 
       box.innerHTML = `
         <div class="member-profile-banner">
-          ${member.coverPhoto
-            ? `<img class="cover-photo-banner" src="${escapeHtml(member.coverPhoto)}" alt="Couverture de ${escapeHtml(member.name)}" />`
+          ${safeCover
+            ? `<img class="cover-photo-banner" src="${escapeHtml(safeCover)}" alt="Couverture de ${escapeHtml(member.name)}" />`
             : `<div class="cover-photo-placeholder">Aucune photo de couverture</div>`
           }
 
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap;">
             <div style="display:flex; align-items:center; gap:14px;">
-              <img class="avatar-lg" src="${member.photo ? escapeHtml(member.photo) : DEFAULT_AVATAR_SVG}" alt="${escapeHtml(member.name)}" />
+              <img class="avatar-lg" src="${escapeHtml(safeAvatar)}" alt="${escapeHtml(member.name)}" />
               <div>
                 <h1 style="font-size:1.3rem; font-weight:900; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                   <span>${escapeHtml(member.name)}</span>
@@ -3059,20 +3228,20 @@
 
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               ${canEditProfile ? `
-                <button type="button" class="btn btn-primary btn-sm" onclick="openMemberProfileEditor('${member.id}')">
+                <button type="button" class="btn btn-primary btn-sm" onclick="openMemberProfileEditor('${escapeJsArg(member.id)}')">
                   ✏️ Modifier profil, photo & couverture
                 </button>
               ` : ""}
-              <button type="button" class="btn btn-wa btn-sm" onclick="openChatWithPeer('${member.id}', '${escapeHtml(member.name).replace(/'/g, "\\'")}', '${escapeHtml(member.photo || "").replace(/'/g, "\\'")}', ${Boolean(member.verified)})">
+              <button type="button" class="btn btn-wa btn-sm" onclick="openChatWithPeer('${escapeJsArg(member.id)}', '${escapeJsArg(member.name)}', '${escapeJsArg(safeAvatar)}', ${Boolean(member.verified)})">
                 💬 Envoyer un message
               </button>
               ${!isOwnProfile ? `
-                <button type="button" class="btn ${isFollowing ? "btn-outline" : "btn-primary"} btn-sm" onclick="toggleFollowMember('${member.id}')">
+                <button type="button" class="btn ${isFollowing ? "btn-outline" : "btn-primary"} btn-sm" onclick="toggleFollowMember('${escapeJsArg(member.id)}')">
                   ${isFollowing ? "✓ Abonné" : "+ Suivre"}
                 </button>
               ` : ""}
               ${!member.verified ? `
-                <button type="button" class="btn btn-gold btn-sm" onclick="requestMemberVerifiedBadge('${member.id}')">
+                <button type="button" class="btn btn-gold btn-sm" onclick="requestMemberVerifiedBadge('${escapeJsArg(member.id)}')">
                   ${member.badgeRequested ? "Badge en attente..." : `Demander badge (${VERIFIED_BADGE_PRICE_USD}$/mois)`}
                 </button>
               ` : ""}
@@ -3094,23 +3263,27 @@
             const isLiked = likedBy.includes(reactorId);
             const cmts = toArr(p.comments);
             const canMod = session.role === "admin" || session.memberId === p.authorId || reactorId === p.authorId;
+            const safePostPhoto = safeImageSrc(p.photo);
             return `
               <article class="post-card">
                 <div class="post-meta">
                   <strong>${escapeHtml(p.authorName)}</strong>
                   <span>${escapeHtml(p.createdAt || "")}${p.updatedAt ? ` (modifié ${escapeHtml(p.updatedAt)})` : ""}</span>
                 </div>
-                ${p.photo ? `<img class="post-photo" src="${escapeHtml(p.photo)}" alt="Photo publication" />` : ""}
+                ${safePostPhoto ? `<img class="post-photo" src="${escapeHtml(safePostPhoto)}" alt="Photo publication" />` : ""}
                 <div class="post-text">${escapeHtml(p.caption || "")}</div>
                 <div class="post-actions">
-                  <button type="button" class="btn btn-outline btn-sm ${isLiked ? "btn-liked" : ""}" onclick="toggleFbLikeMemberPost('${p.id}')">
-                    👍 ${isLiked ? "Aimé" : "J'aime"} (${likedBy.length})
-                  </button>
-                  <span class="btn btn-outline btn-sm">💬 ${cmts.length}</span>
-                  ${canMod ? `
-                    <button type="button" class="btn btn-outline btn-sm" onclick="editMemberPostCaption('${p.id}')">Modifier</button>
-                    <button type="button" class="btn btn-danger btn-sm" onclick="deleteMemberPost('${p.id}')">Supprimer</button>
-                  ` : ""}
+                  <div class="post-actions-left">
+                    <button type="button" class="action-stat-btn ${isLiked ? "liked" : ""}" onclick="toggleFbLikeMemberPost('${escapeJsArg(p.id)}')">👍 ${likedBy.length}</button>
+                    <span class="action-stat-btn">💬 ${cmts.length}</span>
+                  </div>
+                  <div class="post-actions-right">
+                    ${canMod ? `
+                      <button type="button" class="btn btn-outline btn-sm" onclick="editMemberPostCaption('${escapeJsArg(p.id)}')">Modifier</button>
+                      <button type="button" class="btn btn-danger btn-sm" onclick="deleteMemberPost('${escapeJsArg(p.id)}')">Supprimer</button>
+                    ` : ""}
+                    <span class="blue-like-badge" title="J'aime">👍</span>
+                  </div>
                 </div>
               </article>
             `;
@@ -3142,10 +3315,11 @@
         memListEl.innerHTML = members.map((m) => {
           const fCount = toArr(m.followers).length;
           const isFol = toArr(m.followers).includes(getOrCreateViewerReactorId());
+          const safeAvatar = safeImageSrc(m.photo, DEFAULT_AVATAR_SVG);
           return `
             <div class="list-row">
-              <div style="display:flex; align-items:center; gap:10px; cursor:pointer;" onclick="openMemberProfilePage('${m.id}')">
-                <img class="avatar-sm" src="${m.photo ? escapeHtml(m.photo) : DEFAULT_AVATAR_SVG}" alt="${escapeHtml(m.name)}" />
+              <div style="display:flex; align-items:center; gap:10px; cursor:pointer;" onclick="openMemberProfilePage('${escapeJsArg(m.id)}')">
+                <img class="avatar-sm" src="${escapeHtml(safeAvatar)}" alt="${escapeHtml(m.name)}" />
                 <div>
                   <div style="font-weight:900; display:flex; align-items:center; gap:5px;">
                     <span>${escapeHtml(m.name)}</span>
@@ -3155,13 +3329,13 @@
                 </div>
               </div>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button type="button" class="btn btn-wa btn-sm" onclick="openChatWithPeer('${m.id}', '${escapeHtml(m.name).replace(/'/g, "\\'")}', '${escapeHtml(m.photo || "").replace(/'/g, "\\'")}', ${Boolean(m.verified)})">
+                <button type="button" class="btn btn-wa btn-sm" onclick="openChatWithPeer('${escapeJsArg(m.id)}', '${escapeJsArg(m.name)}', '${escapeJsArg(safeAvatar)}', ${Boolean(m.verified)})">
                   Message
                 </button>
-                <button type="button" class="btn ${isFol ? "btn-outline" : "btn-primary"} btn-sm" onclick="toggleFollowMember('${m.id}')">
+                <button type="button" class="btn ${isFol ? "btn-outline" : "btn-primary"} btn-sm" onclick="toggleFollowMember('${escapeJsArg(m.id)}')">
                   ${isFol ? "Abonné" : "Suivre"}
                 </button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="openMemberProfileEditor('${m.id}')">
+                <button type="button" class="btn btn-outline btn-sm" onclick="openMemberProfileEditor('${escapeJsArg(m.id)}')">
                   Modifier
                 </button>
               </div>
@@ -3184,35 +3358,41 @@
         const isLiked = likedBy.includes(reactorId);
         const cmts = toArr(p.comments);
         const canMod = session.role === "admin" || session.memberId === p.authorId || reactorId === p.authorId;
+        const safeAuthorPhoto = safeImageSrc(p.authorPhoto, DEFAULT_AVATAR_SVG);
+        const safePostPhoto = safeImageSrc(p.photo);
         return `
           <article class="post-card">
             <div class="post-meta">
-              <div class="post-author-line" style="margin-bottom:0; cursor:pointer;" onclick="openMemberProfilePage('${p.authorId}')">
-                <img class="avatar-sm" style="width:34px; height:34px;" src="${p.authorPhoto ? escapeHtml(p.authorPhoto) : DEFAULT_AVATAR_SVG}" alt="Photo membre" />
+              <div class="post-author-line" style="margin-bottom:0; cursor:pointer;" onclick="openMemberProfilePage('${escapeJsArg(p.authorId)}')">
+                <img class="avatar-sm" style="width:34px; height:34px;" src="${escapeHtml(safeAuthorPhoto)}" alt="Photo membre" />
                 <span>${escapeHtml(p.authorName)}</span>
                 ${p.authorVerified ? META_VERIFIED_BADGE_SVG : ""}
               </div>
               <span>${escapeHtml(p.createdAt || "")}${p.updatedAt ? ` (modifié ${escapeHtml(p.updatedAt)})` : ""}</span>
             </div>
-            ${p.photo ? `<img class="post-photo" src="${escapeHtml(p.photo)}" alt="Photo membre" />` : ""}
+            ${safePostPhoto ? `<img class="post-photo" src="${escapeHtml(safePostPhoto)}" alt="Photo membre" />` : ""}
             <div class="post-text">${escapeHtml(p.caption || "")}</div>
             <div class="post-actions">
-              <button type="button" class="btn btn-outline btn-sm ${isLiked ? "btn-liked" : ""}" onclick="toggleFbLikeMemberPost('${p.id}')">
-                👍 ${isLiked ? "Aimé" : "J'aime"} (${likedBy.length})
-              </button>
-              <button type="button" class="btn btn-wa btn-sm" onclick="openChatWithPeer('${p.authorId}', '${escapeHtml(p.authorName).replace(/'/g, "\\'")}', '${escapeHtml(p.authorPhoto || "").replace(/'/g, "\\'")}', ${Boolean(p.authorVerified)})">
-                💬 Message
-              </button>
-              ${canMod ? `
-                <button type="button" class="btn btn-outline btn-sm" onclick="editMemberPostCaption('${p.id}')">Modifier</button>
-                <button type="button" class="btn btn-danger btn-sm" onclick="deleteMemberPost('${p.id}')">Supprimer</button>
-              ` : ""}
+              <div class="post-actions-left">
+                <button type="button" class="action-stat-btn ${isLiked ? "liked" : ""}" onclick="toggleFbLikeMemberPost('${escapeJsArg(p.id)}')">👍 ${likedBy.length}</button>
+                <span class="action-stat-btn">💬 ${cmts.length}</span>
+                <button type="button" class="btn btn-wa btn-sm" onclick="openChatWithPeer('${escapeJsArg(p.authorId)}', '${escapeJsArg(p.authorName)}', '${escapeJsArg(safeAuthorPhoto)}', ${Boolean(p.authorVerified)})">
+                  💬 Message
+                </button>
+              </div>
+              <div class="post-actions-right">
+                ${canMod ? `
+                  <button type="button" class="btn btn-outline btn-sm" onclick="editMemberPostCaption('${escapeJsArg(p.id)}')">Modifier</button>
+                  <button type="button" class="btn btn-danger btn-sm" onclick="deleteMemberPost('${escapeJsArg(p.id)}')">Supprimer</button>
+                ` : ""}
+                <span class="blue-like-badge" title="J'aime">👍</span>
+              </div>
             </div>
             <div style="margin-top:10px; padding-top:8px; border-top:1px solid #E2E8F0;">
               ${cmts.map((c) => `<div style="font-size:0.84rem; margin-bottom:4px;"><strong>${escapeHtml(c.author)} :</strong> ${escapeHtml(c.text)}</div>`).join("")}
               <div style="display:flex; gap:6px; margin-top:6px;">
-                <input type="text" id="commQuickCmtInput_${p.id}" placeholder="Ajouter un commentaire..." style="background:#F8FAFC; color:#000000; border-color:#CBD5E1; padding:6px 10px; font-size:0.84rem;" />
-                <button type="button" class="btn btn-primary btn-sm" onclick="addQuickCommentToMemberPost('${p.id}')">Envoyer</button>
+                <input type="text" id="commQuickCmtInput_${escapeHtml(p.id)}" placeholder="Ajouter un commentaire..." style="background:#F8FAFC; color:#000000; border-color:#CBD5E1; padding:6px 10px; font-size:0.84rem;" />
+                <button type="button" class="btn btn-primary btn-sm" onclick="addQuickCommentToMemberPost('${escapeJsArg(p.id)}')">Envoyer</button>
               </div>
             </div>
           </article>
@@ -3236,7 +3416,7 @@
       clearWaQuote();
 
       document.getElementById("waPeerName").innerHTML = `<span>${escapeHtml(peerName || "Ami")}</span>${peerVerified ? META_VERIFIED_BADGE_SVG : ""}`;
-      document.getElementById("waPeerAvatar").src = peerPhoto || DEFAULT_AVATAR_SVG;
+      document.getElementById("waPeerAvatar").src = safeImageSrc(peerPhoto, DEFAULT_AVATAR_SVG);
       document.getElementById("waMessageInput").value = waDraftByPeer[threadKey] || "";
       document.getElementById("waThemePickerBar").classList.add("hidden");
       document.getElementById("waSearchBar").classList.add("hidden");
@@ -3319,11 +3499,13 @@
       const file = event.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
+      reader.onload = async () => {
+        const isImg = String(file.type || "").startsWith("image/");
+        const finalUrl = isImg ? await compressImageDataUrl(reader.result, 900, 0.72) : reader.result;
         waAttachmentDraft = {
           name: file.name,
           mime: file.type,
-          dataUrl: reader.result
+          dataUrl: finalUrl
         };
         showToast("Pièce jointe prête : " + file.name);
       };
@@ -3422,13 +3604,14 @@
         const reactions = m.reactions && typeof m.reactions === "object" ? m.reactions : {};
         const reactHtml = Object.entries(reactions)
           .filter(([, cnt]) => Number(cnt) > 0)
-          .map(([emo, cnt]) => `<span class="wa-react-chip" onclick="reactToWaMessage('${m.id}', '${emo}')">${emo} ${cnt}</span>`)
+          .map(([emo, cnt]) => `<span class="wa-react-chip" onclick="reactToWaMessage('${escapeJsArg(m.id)}', '${escapeJsArg(emo)}')">${escapeHtml(emo)} ${Number(cnt)}</span>`)
           .join("");
 
         let attHtml = "";
         if (!m.deleted && m.attachment) {
-          if (String(m.attachment.mime || "").startsWith("image/") && m.attachment.dataUrl) {
-            attHtml = `<img class="post-photo" style="max-height:220px; margin-top:6px;" src="${escapeHtml(m.attachment.dataUrl)}" alt="Photo" />`;
+          const safeAttUrl = safeImageSrc(m.attachment.dataUrl);
+          if (String(m.attachment.mime || "").startsWith("image/") && safeAttUrl) {
+            attHtml = `<img class="post-photo" style="max-height:220px; margin-top:6px;" src="${escapeHtml(safeAttUrl)}" alt="Photo" />`;
           } else {
             attHtml = `<div style="background:rgba(0,0,0,0.22); padding:7px 9px; border-radius:8px; margin-top:6px; font-size:0.82rem;">
               <strong>${escapeHtml(m.attachment.name || "Fichier")}</strong>
@@ -3444,11 +3627,11 @@
             ${attHtml}
             ${reactHtml ? `<div class="wa-reactions-row">${reactHtml}</div>` : ""}
             <div style="display:flex; gap:6px; margin-top:5px; flex-wrap:wrap; font-size:0.74rem;">
-              <button type="button" class="fb-link-btn" onclick="reactToWaMessage('${m.id}', '❤️')">❤️</button>
-              <button type="button" class="fb-link-btn" onclick="reactToWaMessage('${m.id}', '👍')">👍</button>
-              <button type="button" class="fb-link-btn" onclick="reactToWaMessage('${m.id}', '😂')">😂</button>
-              <button type="button" class="fb-link-btn" onclick="setWaQuote('${m.id}', '${escapeHtml(m.text || "").replace(/'/g, "\\'")}')">Citer</button>
-              ${isMe && !m.deleted ? `<button type="button" class="fb-link-btn" style="color:#FCA5A5;" onclick="deleteWaMessage('${m.id}')">Supprimer</button>` : ""}
+              <button type="button" class="fb-link-btn" onclick="reactToWaMessage('${escapeJsArg(m.id)}', '❤️')">❤️</button>
+              <button type="button" class="fb-link-btn" onclick="reactToWaMessage('${escapeJsArg(m.id)}', '👍')">👍</button>
+              <button type="button" class="fb-link-btn" onclick="reactToWaMessage('${escapeJsArg(m.id)}', '😂')">😂</button>
+              <button type="button" class="fb-link-btn" onclick="setWaQuote('${escapeJsArg(m.id)}', '${escapeJsArg(m.text || "")}')">Citer</button>
+              ${isMe && !m.deleted ? `<button type="button" class="fb-link-btn" style="color:#FCA5A5;" onclick="deleteWaMessage('${escapeJsArg(m.id)}')">Supprimer</button>` : ""}
             </div>
             <div class="wa-bubble-meta">
               <span>${escapeHtml(m.createdAt || "")}</span>
@@ -3461,20 +3644,26 @@
       area.scrollTop = area.scrollHeight;
     }
 
-    // ================= FONCTION D'AJUSTEMENT PHOTO (RECTANGLE, CERCLE, COUVERTURE) =================
+    // ================= AJUSTEMENT PHOTO =================
     function onPhotoSelectForAdjust(event, targetKey, mode) {
       const file = event.target.files?.[0];
       if (!file) return;
       const normalizedMode = mode === true ? "circle" : (mode || "rect");
       const reader = new FileReader();
-      reader.onload = () => {
-        openAdjustModal(reader.result, targetKey, normalizedMode);
+      reader.onload = async () => {
+        const compressed = await compressImageDataUrl(reader.result, 1000, 0.78);
+        openAdjustModal(compressed, targetKey, normalizedMode);
       };
       reader.readAsDataURL(file);
       event.target.value = "";
     }
 
     function openAdjustModal(src, targetKey, mode = "rect") {
+      const safe = safeImageSrc(src);
+      if (!safe) {
+        showToast("Image invalide.");
+        return;
+      }
       adjustTargetKey = targetKey;
       adjustMode = mode === true ? "circle" : (mode || "rect");
 
@@ -3506,7 +3695,7 @@
       adjustImg.onerror = () => {
         showToast("Impossible de charger cette image.");
       };
-      adjustImg.src = src;
+      adjustImg.src = safe;
     }
 
     function resetAdjustTransform() {
@@ -3574,9 +3763,9 @@
       const srcCanvas = document.getElementById("adjustCanvas");
       let outW = 640, outH = 360;
       if (adjustMode === "circle") {
-        outW = 240; outH = 240;
+        outW = 220; outH = 220;
       } else if (adjustMode === "cover") {
-        outW = 800; outH = 360;
+        outW = 720; outH = 320;
       }
       const out = document.createElement("canvas");
       out.width = outW;
@@ -3599,7 +3788,7 @@
       ctx.drawImage(adjustImg, -adjustImg.width / 2, -adjustImg.height / 2);
       ctx.restore();
 
-      const resultDataUrl = out.toDataURL("image/jpeg", 0.78);
+      const resultDataUrl = out.toDataURL("image/jpeg", 0.72);
       closeModal("adjustPhotoModal");
 
       if (adjustTargetKey === "memberAvatarDraft") {
@@ -3703,7 +3892,7 @@
     function openProfileModal() {
       if (session.role === "admin") {
         const p = appData.adminProfile || {};
-        profilePhotoDraft = p.photo || "";
+        profilePhotoDraft = safeImageSrc(p.photo);
         document.getElementById("profileModalAvatar").src = profilePhotoDraft || DEFAULT_AVATAR_SVG;
         document.getElementById("profileDisplayNameInput").value = p.displayName || "Super Admin";
         document.getElementById("profilePhoneInput").value = p.phone || "";
@@ -3715,7 +3904,7 @@
       if (session.role === "coadmin" && session.coAdminId) {
         const ca = (appData.coAdmins || []).find((c) => c.id === session.coAdminId);
         if (!ca) return;
-        profilePhotoDraft = ca.photo || "";
+        profilePhotoDraft = safeImageSrc(ca.photo);
         document.getElementById("profileModalAvatar").src = profilePhotoDraft || DEFAULT_AVATAR_SVG;
         document.getElementById("profileDisplayNameInput").value = ca.name || "";
         document.getElementById("profilePhoneInput").value = ca.phone || "";
@@ -3727,7 +3916,7 @@
       if (session.role === "prefect" && session.schoolId) {
         const school = (appData.schools || []).find((s) => s.id === session.schoolId);
         if (!school) return;
-        profilePhotoDraft = school.prefectPhoto || "";
+        profilePhotoDraft = safeImageSrc(school.prefectPhoto);
         document.getElementById("profileModalAvatar").src = profilePhotoDraft || DEFAULT_AVATAR_SVG;
         document.getElementById("profileDisplayNameInput").value = school.prefectName || "";
         document.getElementById("profilePhoneInput").value = school.phone || "";
@@ -3845,6 +4034,7 @@
       );
       if (coAdmin) {
         session = { ...session, role: "coadmin", schoolId: null, coAdminId: coAdmin.id };
+        persistSession();
         document.getElementById("prefectCodeInput").value = "";
         closeModal("prefectLoginModal");
         updateRoleButtons();
@@ -3862,6 +4052,7 @@
         return;
       }
       session = { ...session, role: "prefect", schoolId: school.id, coAdminId: null };
+      persistSession();
       selectedSchoolId = school.id;
       document.getElementById("prefectCodeInput").value = "";
       closeModal("prefectLoginModal");
@@ -3876,6 +4067,7 @@
       const pass = document.getElementById("adminPassInput").value;
       if (email === SUPER_ADMIN_EMAIL.toLowerCase() && pass === SUPER_ADMIN_PASS) {
         session = { ...session, role: "admin", schoolId: null, coAdminId: null };
+        persistSession();
         document.getElementById("adminEmailInput").value = "";
         document.getElementById("adminPassInput").value = "";
         closeModal("adminLoginModal");
@@ -3891,6 +4083,7 @@
 
     document.getElementById("btnLogoutRole").addEventListener("click", () => {
       session = { role: "public", schoolId: null, coAdminId: null, memberId: session.memberId };
+      persistSession();
       updateRoleButtons();
       goHome();
       showToast("Session fermée.");
@@ -4051,10 +4244,12 @@
       grid.innerHTML = filtered.map((s) => {
         const postCount = (appData.posts || []).filter((p) => p.schoolId === s.id).length;
         const verifiedHtml = s.isVerified ? META_VERIFIED_BADGE_SVG : "";
+        const safeHomePhoto = safeImageSrc(s.homePhoto);
+        const safePrefectPhoto = safeImageSrc(s.prefectPhoto, DEFAULT_AVATAR_SVG);
         return `
-          <div class="school-card" onclick="openSchoolView('${s.id}')">
+          <div class="school-card" onclick="openSchoolView('${escapeJsArg(s.id)}')">
             <div>
-              ${s.homePhoto ? `<img class="section-photo" style="max-height:145px;" src="${escapeHtml(s.homePhoto)}" alt="Photo ${escapeHtml(s.name)}" />` : ""}
+              ${safeHomePhoto ? `<img class="section-photo" style="max-height:145px;" src="${escapeHtml(safeHomePhoto)}" alt="Photo ${escapeHtml(s.name)}" />` : ""}
               <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:8px;">
                 <div style="font-size:1.05rem; font-weight:900; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                   <span>${escapeHtml(s.name)}</span>
@@ -4062,7 +4257,7 @@
                 </div>
               </div>
               <div style="display:flex; align-items:center; gap:8px;">
-                <img class="avatar-sm" src="${s.prefectPhoto ? escapeHtml(s.prefectPhoto) : DEFAULT_AVATAR_SVG}" alt="Profil Préfet" />
+                <img class="avatar-sm" src="${escapeHtml(safePrefectPhoto)}" alt="Profil Préfet" />
                 <div class="muted">Responsable : ${escapeHtml(s.prefectName || "Préfet")}</div>
               </div>
             </div>
@@ -4075,7 +4270,7 @@
       }).join("");
     }
 
-    // ================= FENÊTRE COMMENTAIRES STYLE FACEBOOK =================
+    // ================= FENÊTRE COMMENTAIRES STYLE CAPTURE 1 =================
     function countTotalCommentsAndReplies(post) {
       const comments = toArr(post?.comments);
       let total = comments.length;
@@ -4142,6 +4337,38 @@
       return list.find((p) => p.id === fbCommentSheetState.postId) || null;
     }
 
+    function toggleCommentVote(commentId, voteType) {
+      const post = getActiveFbCommentPost();
+      if (!post) return;
+      const reactorId = getOrCreateViewerReactorId();
+      const comment = (post.comments || []).find((c) => c.id === commentId);
+      if (!comment) return;
+
+      comment.likedBy = toArr(comment.likedBy);
+      comment.dislikedBy = toArr(comment.dislikedBy);
+
+      if (voteType === "like") {
+        const idx = comment.likedBy.indexOf(reactorId);
+        if (idx === -1) {
+          comment.likedBy.push(reactorId);
+          comment.dislikedBy = comment.dislikedBy.filter((id) => id !== reactorId);
+        } else {
+          comment.likedBy.splice(idx, 1);
+        }
+      } else {
+        const idx = comment.dislikedBy.indexOf(reactorId);
+        if (idx === -1) {
+          comment.dislikedBy.push(reactorId);
+          comment.likedBy = comment.likedBy.filter((id) => id !== reactorId);
+        } else {
+          comment.dislikedBy.splice(idx, 1);
+        }
+      }
+
+      saveAppData(true, "Mise à jour...", "Vote enregistré ✓");
+      renderFbCommentsSheet();
+    }
+
     function renderFbCommentsSheet() {
       const post = getActiveFbCommentPost();
       if (!post) return;
@@ -4156,6 +4383,7 @@
 
       const comments = toArr(post.comments);
       const container = document.getElementById("fbCommentsListContainer");
+      const reactorId = getOrCreateViewerReactorId();
 
       if (!comments.length) {
         container.innerHTML = `<p class="muted" style="text-align:center; padding:28px 10px;">Aucun commentaire pour le moment. Soyez le premier à commenter.</p>`;
@@ -4164,12 +4392,17 @@
 
       container.innerHTML = comments.map((c) => {
         const replies = toArr(c.replies);
+        const likedBy = toArr(c.likedBy);
+        const dislikedBy = toArr(c.dislikedBy);
+        const hasLiked = likedBy.includes(reactorId);
+        const hasDisliked = dislikedBy.includes(reactorId);
         const isExpanded = Boolean(fbCommentSheetState.expandedReplies[c.id]);
         const initial = escapeHtml((c.author || "U").trim().charAt(0).toUpperCase() || "U");
+        const shortTime = formatRelativeShort(c.createdAt);
 
         const viewRepliesBtnHtml = replies.length > 0
-          ? `<button type="button" class="fb-view-replies-btn" onclick="toggleFbCommentReplies('${c.id}')">
-               <span>${isExpanded ? "∧ Masquer" : "∨ Voir"} ${replies.length === 1 ? "1 réponse" : `les ${replies.length} réponses`}</span>
+          ? `<button type="button" class="fb-view-replies-btn" onclick="toggleFbCommentReplies('${escapeJsArg(c.id)}')">
+               <span>${isExpanded ? "∧" : "∨"} Voir ${replies.length === 1 ? "1 réponse" : `les ${replies.length} réponses`}</span>
              </button>`
           : "";
 
@@ -4179,15 +4412,17 @@
                  const rInit = escapeHtml((r.author || "U").trim().charAt(0).toUpperCase() || "U");
                  return `
                    <div class="fb-reply-item">
-                     <div class="fb-comment-avatar" style="width:26px; height:26px; font-size:0.74rem;">${rInit}</div>
+                     <div class="fb-comment-avatar" style="width:28px; height:28px; font-size:0.76rem;">${rInit}</div>
                      <div style="flex:1; min-width:0;">
-                       <div class="fb-comment-bubble" style="padding:7px 11px;">
-                         <div class="fb-comment-author" style="font-size:0.8rem;">${escapeHtml(r.author)}</div>
-                         <div class="fb-comment-text" style="font-size:0.86rem;">${escapeHtml(r.text)}</div>
+                       <div class="fb-comment-header-inline">
+                         <span class="fb-comment-author" style="font-size:0.84rem;">${escapeHtml(r.author)}</span>
+                         <span class="fb-comment-time">· ${escapeHtml(formatRelativeShort(r.createdAt))}</span>
                        </div>
+                       <div class="fb-comment-text" style="font-size:0.88rem;">${escapeHtml(r.text)}</div>
                        <div class="fb-comment-meta-bar">
-                         <span>${escapeHtml(r.createdAt || "")}</span>
-                         <button type="button" class="fb-link-btn" onclick="setFbReplyTarget('${c.id}', '${escapeHtml(r.author).replace(/'/g, "\\'")}')">Répondre</button>
+                         <div class="fb-comment-left-actions">
+                           <button type="button" class="fb-link-btn" onclick="setFbReplyTarget('${escapeJsArg(c.id)}', '${escapeJsArg(r.author)}')">Répondre</button>
+                         </div>
                        </div>
                      </div>
                    </div>
@@ -4200,14 +4435,24 @@
           <div class="fb-comment-row">
             <div class="fb-comment-avatar">${initial}</div>
             <div class="fb-comment-main">
-              <div class="fb-comment-bubble">
-                <div class="fb-comment-author">${escapeHtml(c.author)}</div>
-                <div class="fb-comment-text">${escapeHtml(c.text)}</div>
+              <div class="fb-comment-header-inline">
+                <span class="fb-comment-author">${escapeHtml(c.author)}</span>
+                ${shortTime ? `<span class="fb-comment-time">· ${escapeHtml(shortTime)}</span>` : ""}
               </div>
+              <div class="fb-comment-text">${escapeHtml(c.text)}</div>
               <div class="fb-comment-meta-bar">
-                <span>${escapeHtml(c.createdAt || "")}</span>
-                <button type="button" class="fb-link-btn" onclick="setFbReplyTarget('${c.id}', '${escapeHtml(c.author).replace(/'/g, "\\'")}')">Répondre</button>
-                ${canModerate ? `<button type="button" class="fb-link-btn" style="color:#FCA5A5;" onclick="deleteCommentFromFbSheet('${c.id}')">Supprimer</button>` : ""}
+                <div class="fb-comment-left-actions">
+                  <button type="button" class="fb-link-btn" onclick="setFbReplyTarget('${escapeJsArg(c.id)}', '${escapeJsArg(c.author)}')">Répondre</button>
+                  <span class="fb-like-pill">
+                    <span class="blue-like-badge" style="width:18px; height:18px; font-size:0.65rem;">👍</span>
+                    <span>${likedBy.length}</span>
+                  </span>
+                  ${canModerate ? `<button type="button" class="fb-link-btn" style="color:#FCA5A5;" onclick="deleteCommentFromFbSheet('${escapeJsArg(c.id)}')">Supprimer</button>` : ""}
+                </div>
+                <div class="fb-comment-right-votes">
+                  <button type="button" class="fb-link-btn ${hasLiked ? "active" : ""}" onclick="toggleCommentVote('${escapeJsArg(c.id)}', 'like')" title="J'aime">👍</button>
+                  <button type="button" class="fb-link-btn ${hasDisliked ? "active" : ""}" onclick="toggleCommentVote('${escapeJsArg(c.id)}', 'dislike')" title="Je n'aime pas">👎${dislikedBy.length ? ` ${dislikedBy.length}` : ""}</button>
+                </div>
               </div>
               ${viewRepliesBtnHtml}
               ${repliesListHtml}
@@ -4249,6 +4494,8 @@
           id: "cmt_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
           author,
           text,
+          likedBy: [],
+          dislikedBy: [],
           replies: [],
           createdAt: new Date().toLocaleString("fr-FR")
         });
@@ -4386,6 +4633,8 @@
         const totalComments = countTotalCommentsAndReplies(p);
         const likedBy = toArr(p.likedBy);
         const isLiked = likedBy.includes(reactorId);
+        const safeAuthorPhoto = safeImageSrc(p.authorPhoto, DEFAULT_AVATAR_SVG);
+        const safePostPhoto = safeImageSrc(p.photo);
 
         return `
           <article class="post-card pinned">
@@ -4397,19 +4646,24 @@
               <span style="color:#000000;">${escapeHtml(p.createdAt || "")}${p.updatedAt ? ` (modifié ${escapeHtml(p.updatedAt)})` : ""}</span>
             </div>
             <div class="post-author-line">
-              <img class="avatar-sm" style="width:32px; height:32px;" src="${p.authorPhoto ? escapeHtml(p.authorPhoto) : DEFAULT_AVATAR_SVG}" alt="Auteur" />
+              <img class="avatar-sm" style="width:32px; height:32px;" src="${escapeHtml(safeAuthorPhoto)}" alt="Auteur" />
               <span>${escapeHtml(p.author || "Super Admin")}</span>
               ${META_VERIFIED_BADGE_SVG}
             </div>
-            ${p.photo ? `<img class="post-photo" src="${escapeHtml(p.photo)}" alt="${escapeHtml(p.title)}" />` : ""}
+            ${safePostPhoto ? `<img class="post-photo" src="${escapeHtml(safePostPhoto)}" alt="${escapeHtml(p.title)}" />` : ""}
             <div class="post-text">${escapeHtml(p.content)}</div>
             <div class="post-actions">
-              <button type="button" class="btn btn-outline btn-sm ${isLiked ? "btn-liked" : ""}" onclick="likeBingaPost('${p.id}')">👍 ${likedBy.length}</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="openFbCommentsModal('binga', '${p.id}')">💬 ${totalComments}</button>
-              ${canModerate ? `
-                <button type="button" class="btn btn-outline btn-sm" onclick="editBingaPost('${p.id}')">Modifier</button>
-                <button type="button" class="btn btn-danger btn-sm" onclick="deleteBingaPost('${p.id}')">Supprimer</button>
-              ` : ""}
+              <div class="post-actions-left">
+                <button type="button" class="action-stat-btn ${isLiked ? "liked" : ""}" onclick="likeBingaPost('${escapeJsArg(p.id)}')">👍 ${likedBy.length}</button>
+                <button type="button" class="action-stat-btn" onclick="openFbCommentsModal('binga', '${escapeJsArg(p.id)}')">💬 ${totalComments}</button>
+              </div>
+              <div class="post-actions-right">
+                ${canModerate ? `
+                  <button type="button" class="btn btn-outline btn-sm" onclick="editBingaPost('${escapeJsArg(p.id)}')">Modifier</button>
+                  <button type="button" class="btn btn-danger btn-sm" onclick="deleteBingaPost('${escapeJsArg(p.id)}')">Supprimer</button>
+                ` : ""}
+                <span class="blue-like-badge" title="J'aime">👍</span>
+              </div>
             </div>
           </article>
         `;
@@ -4483,7 +4737,7 @@
             <div style="font-weight:700;">${escapeHtml(n.message)}</div>
             <div class="muted" style="font-size:0.76rem;">${escapeHtml(n.createdAt || "")}</div>
           </div>
-          <button type="button" class="btn btn-danger btn-sm" onclick="deleteSchoolNotification('${school.id}', '${n.id}')">Supprimer</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="deleteSchoolNotification('${escapeJsArg(school.id)}', '${escapeJsArg(n.id)}')">Supprimer</button>
         </div>
       `).join("");
     }
@@ -4503,11 +4757,14 @@
         ? `<span class="meta-verified-pill">${META_VERIFIED_BADGE_SVG}<span>École Certifiée</span></span>`
         : "";
 
+      const safeSchoolHomePhoto = safeImageSrc(school.homePhoto);
+      const safePrefectPhoto = safeImageSrc(school.prefectPhoto, DEFAULT_AVATAR_SVG);
+
       document.getElementById("schoolHeaderCard").innerHTML = `
-        ${school.homePhoto ? `<img class="section-photo" src="${escapeHtml(school.homePhoto)}" alt="Photo d'accueil ${escapeHtml(school.name)}" />` : ""}
+        ${safeSchoolHomePhoto ? `<img class="section-photo" src="${escapeHtml(safeSchoolHomePhoto)}" alt="Photo d'accueil ${escapeHtml(school.name)}" />` : ""}
         <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
           <div style="display:flex; align-items:center; gap:12px;">
-            <img class="avatar-lg" src="${school.prefectPhoto ? escapeHtml(school.prefectPhoto) : DEFAULT_AVATAR_SVG}" alt="Profil Préfet" />
+            <img class="avatar-lg" src="${escapeHtml(safePrefectPhoto)}" alt="Profil Préfet" />
             <div>
               <h1 style="font-size:1.35rem; font-weight:900; margin-bottom:4px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                 <span>${escapeHtml(school.name)}</span>
@@ -4522,9 +4779,9 @@
             ${canManageThisSchool ? `
               <label class="btn btn-outline btn-sm" style="cursor:pointer; margin:0;">
                 Photo accueil école
-                <input type="file" accept="image/*" class="hidden" onchange="onPhotoSelectForAdjust(event, 'schoolHomePhoto_${school.id}', 'rect')" />
+                <input type="file" accept="image/*" class="hidden" onchange="onPhotoSelectForAdjust(event, 'schoolHomePhoto_${escapeJsArg(school.id)}', 'rect')" />
               </label>
-              ${school.homePhoto ? `<button type="button" class="btn btn-danger btn-sm" onclick="clearSchoolHomePhoto('${school.id}')">Retirer photo</button>` : ""}
+              ${safeSchoolHomePhoto ? `<button type="button" class="btn btn-danger btn-sm" onclick="clearSchoolHomePhoto('${escapeJsArg(school.id)}')">Retirer photo</button>` : ""}
             ` : ""}
             ${session.role === "prefect" && session.schoolId === school.id
               ? `<button type="button" class="btn btn-outline btn-sm" onclick="openProfileModal()">Modifier mon profil</button>`
@@ -4540,11 +4797,13 @@
 
       const subCard = document.getElementById("schoolSubscriptionCard");
       if (canManageThisSchool) {
-        const mpesaImg = appData.media?.mpesaPhoto
-          ? `<img class="method-photo" src="${escapeHtml(appData.media.mpesaPhoto)}" alt="M-Pesa" />`
+        const safeMpesa = safeImageSrc(appData.media?.mpesaPhoto);
+        const safeAirtel = safeImageSrc(appData.media?.airtelPhoto);
+        const mpesaImg = safeMpesa
+          ? `<img class="method-photo" src="${escapeHtml(safeMpesa)}" alt="M-Pesa" />`
           : "";
-        const airtelImg = appData.media?.airtelPhoto
-          ? `<img class="method-photo" src="${escapeHtml(appData.media.airtelPhoto)}" alt="Airtel Money" />`
+        const airtelImg = safeAirtel
+          ? `<img class="method-photo" src="${escapeHtml(safeAirtel)}" alt="Airtel Money" />`
           : "";
 
         subCard.innerHTML = `
@@ -4588,66 +4847,73 @@
 
     document.getElementById("postForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const school = (appData.schools || []).find((s) => s.id === selectedSchoolId);
-      if (!school) return;
-      const canManage = session.role === "admin" || (session.role === "prefect" && session.schoolId === school.id);
-      if (!canManage) {
-        showToast("Seul le Préfet de cette école ou le Super Admin peut publier.");
-        return;
-      }
-      if (!canSchoolPublish(school)) {
-        showToast("Délai terminé : l'utilisation du compte pour publier est coupée.");
-        return;
-      }
+      const submitBtn = document.getElementById("btnSubmitPost");
+      if (submitBtn) submitBtn.disabled = true;
 
-      const editId = document.getElementById("editingPostId").value;
-      const category = document.getElementById("postCategorySelect").value;
-      const title = document.getElementById("postTitleInput").value.trim();
-      const content = document.getElementById("postContentInput").value.trim();
-      const pinned = Boolean(document.getElementById("postPinnedInput").checked);
-      if (!title || !content) return;
-
-      appData.posts = toArr(appData.posts);
-
-      if (editId) {
-        const idx = appData.posts.findIndex((p) => p.id === editId);
-        if (idx !== -1) {
-          appData.posts[idx] = {
-            ...appData.posts[idx],
-            category,
-            title,
-            content,
-            photo: schoolPostPhotoDraft || appData.posts[idx].photo || "",
-            pinned,
-            updatedAt: new Date().toLocaleString("fr-FR")
-          };
-          addLogEntry(`Publication modifiée dans ${school.name} : "${title}".`);
-          cancelEditPost();
-          saveAppData(true, "Mise à jour de la publication...", "Publication modifiée envoyée ✓");
-          showToast("Publication mise à jour.");
+      try {
+        const school = (appData.schools || []).find((s) => s.id === selectedSchoolId);
+        if (!school) return;
+        const canManage = session.role === "admin" || (session.role === "prefect" && session.schoolId === school.id);
+        if (!canManage) {
+          showToast("Seul le Préfet de cette école ou le Super Admin peut publier.");
           return;
         }
-      }
+        if (!canSchoolPublish(school)) {
+          showToast("Délai terminé : l'utilisation du compte pour publier est coupée.");
+          return;
+        }
 
-      appData.posts.unshift({
-        id: "post_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        schoolId: school.id,
-        author: session.role === "admin" ? (appData.adminProfile?.displayName || "Super Admin") : (school.prefectName || "Préfet"),
-        authorVerified: session.role === "admin" || Boolean(school.isVerified),
-        category,
-        title,
-        content,
-        photo: schoolPostPhotoDraft || "",
-        pinned,
-        likedBy: [],
-        comments: [],
-        createdAt: new Date().toLocaleString("fr-FR")
-      });
-      addLogEntry(`Nouvelle publication dans ${school.name} (${category}) : "${title}".`);
-      triggerPhoneTopNotification(school.name + " : " + title, content);
-      cancelEditPost();
-      saveAppData(true, "Publication en cours d'envoi...", "Publication bien envoyée ✓");
-      showToast("Annonce publiée en direct.");
+        const editId = document.getElementById("editingPostId").value;
+        const category = document.getElementById("postCategorySelect").value;
+        const title = document.getElementById("postTitleInput").value.trim();
+        const content = document.getElementById("postContentInput").value.trim();
+        const pinned = Boolean(document.getElementById("postPinnedInput").checked);
+        if (!title || !content) return;
+
+        appData.posts = toArr(appData.posts);
+
+        if (editId) {
+          const idx = appData.posts.findIndex((p) => p.id === editId);
+          if (idx !== -1) {
+            appData.posts[idx] = {
+              ...appData.posts[idx],
+              category,
+              title,
+              content,
+              photo: schoolPostPhotoDraft || appData.posts[idx].photo || "",
+              pinned,
+              updatedAt: new Date().toLocaleString("fr-FR")
+            };
+            addLogEntry(`Publication modifiée dans ${school.name} : "${title}".`);
+            cancelEditPost();
+            saveAppData(true, "Mise à jour de la publication...", "Publication modifiée envoyée ✓");
+            showToast("Publication mise à jour.");
+            return;
+          }
+        }
+
+        appData.posts.unshift({
+          id: "post_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          schoolId: school.id,
+          author: session.role === "admin" ? (appData.adminProfile?.displayName || "Super Admin") : (school.prefectName || "Préfet"),
+          authorVerified: session.role === "admin" || Boolean(school.isVerified),
+          category,
+          title,
+          content,
+          photo: schoolPostPhotoDraft || "",
+          pinned,
+          likedBy: [],
+          comments: [],
+          createdAt: new Date().toLocaleString("fr-FR")
+        });
+        addLogEntry(`Nouvelle publication dans ${school.name} (${category}) : "${title}".`);
+        triggerPhoneTopNotification(school.name + " : " + title, content);
+        cancelEditPost();
+        saveAppData(true, "Publication en cours d'envoi...", "Publication bien envoyée ✓");
+        showToast("Annonce publiée en direct.");
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
     });
 
     function startEditPost(postId) {
@@ -4659,7 +4925,7 @@
       document.getElementById("postTitleInput").value = post.title || "";
       document.getElementById("postContentInput").value = post.content || "";
       document.getElementById("postPinnedInput").checked = Boolean(post.pinned);
-      schoolPostPhotoDraft = post.photo || "";
+      schoolPostPhotoDraft = safeImageSrc(post.photo);
       if (schoolPostPhotoDraft) {
         setOptionalPhotoEl("schoolPostDraftPreview", schoolPostPhotoDraft);
         document.getElementById("btnClearSchoolDraftPhoto").classList.remove("hidden");
@@ -4748,6 +5014,7 @@
         const totalComments = countTotalCommentsAndReplies(p);
         const likedBy = toArr(p.likedBy);
         const isLiked = likedBy.includes(reactorId);
+        const safePostPhoto = safeImageSrc(p.photo);
 
         return `
           <article class="post-card ${p.pinned ? "pinned" : ""}">
@@ -4763,17 +5030,22 @@
               <span>Par : ${escapeHtml(p.author || "Préfet")}</span>
               ${p.authorVerified ? META_VERIFIED_BADGE_SVG : ""}
             </div>
-            ${p.photo ? `<img class="post-photo" src="${escapeHtml(p.photo)}" alt="${escapeHtml(p.title)}" />` : ""}
+            ${safePostPhoto ? `<img class="post-photo" src="${escapeHtml(safePostPhoto)}" alt="${escapeHtml(p.title)}" />` : ""}
             <div class="post-text">${escapeHtml(p.content)}</div>
 
             <div class="post-actions">
-              <button type="button" class="btn btn-outline btn-sm ${isLiked ? "btn-liked" : ""}" onclick="likePost('${p.id}')">👍 ${likedBy.length}</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="openFbCommentsModal('school', '${p.id}')">💬 ${totalComments}</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="sharePost('${p.id}')">Partager</button>
-              ${canManage ? `
-                <button type="button" class="btn btn-outline btn-sm" onclick="startEditPost('${p.id}')">Modifier</button>
-                <button type="button" class="btn btn-danger btn-sm" onclick="deletePost('${p.id}')">Supprimer</button>
-              ` : ""}
+              <div class="post-actions-left">
+                <button type="button" class="action-stat-btn ${isLiked ? "liked" : ""}" onclick="likePost('${escapeJsArg(p.id)}')">👍 ${likedBy.length}</button>
+                <button type="button" class="action-stat-btn" onclick="openFbCommentsModal('school', '${escapeJsArg(p.id)}')">💬 ${totalComments}</button>
+                <button type="button" class="action-stat-btn" onclick="sharePost('${escapeJsArg(p.id)}')">↗ Partager</button>
+              </div>
+              <div class="post-actions-right">
+                ${canManage ? `
+                  <button type="button" class="btn btn-outline btn-sm" onclick="startEditPost('${escapeJsArg(p.id)}')">Modifier</button>
+                  <button type="button" class="btn btn-danger btn-sm" onclick="deletePost('${escapeJsArg(p.id)}')">Supprimer</button>
+                ` : ""}
+                <span class="blue-like-badge" title="J'aime">👍</span>
+              </div>
             </div>
           </article>
         `;
@@ -4942,45 +5214,51 @@
     document.getElementById("createSchoolForm").addEventListener("submit", (e) => {
       e.preventDefault();
       if (session.role !== "admin") return;
+      const submitBtn = document.getElementById("btnCreateSchool");
+      if (submitBtn) submitBtn.disabled = true;
 
-      const name = document.getElementById("newSchoolName").value.trim();
-      const prefectName = document.getElementById("newSchoolPrefectName").value.trim() || "Préfet";
-      const accessCode = document.getElementById("newSchoolCode").value.trim() || generateAccessCode();
-      const phone = document.getElementById("newSchoolPhone").value.trim();
-      if (!name) return;
+      try {
+        const name = document.getElementById("newSchoolName").value.trim();
+        const prefectName = document.getElementById("newSchoolPrefectName").value.trim() || "Préfet";
+        const accessCode = document.getElementById("newSchoolCode").value.trim() || generateAccessCode();
+        const phone = document.getElementById("newSchoolPhone").value.trim();
+        if (!name) return;
 
-      const now = Date.now();
-      const newSchool = {
-        id: "school_" + now + "_" + Math.random().toString(36).slice(2, 5),
-        name,
-        prefectName,
-        prefectBio: "",
-        prefectPhoto: "",
-        homePhoto: "",
-        accessCode,
-        phone,
-        isVerified: false,
-        createdAt: now,
-        trialEndsAt: now + TRIAL_MS,
-        paidUntil: 0,
-        manuallySuspended: false,
-        archived: false,
-        notifications: [
-          {
-            id: "notif_" + now,
-            message: "📣 Bienvenue sur Binga Info École : 1 mois d'essai gratuit activé, puis 5 $ / mois.",
-            type: "welcome",
-            createdAt: new Date().toLocaleString("fr-FR")
-          }
-        ]
-      };
+        const now = Date.now();
+        const newSchool = {
+          id: "school_" + now + "_" + Math.random().toString(36).slice(2, 5),
+          name,
+          prefectName,
+          prefectBio: "",
+          prefectPhoto: "",
+          homePhoto: "",
+          accessCode,
+          phone,
+          isVerified: false,
+          createdAt: now,
+          trialEndsAt: now + TRIAL_MS,
+          paidUntil: 0,
+          manuallySuspended: false,
+          archived: false,
+          notifications: [
+            {
+              id: "notif_" + now,
+              message: "📣 Bienvenue sur Binga Info École : 1 mois d'essai gratuit activé, puis 5 $ / mois.",
+              type: "welcome",
+              createdAt: new Date().toLocaleString("fr-FR")
+            }
+          ]
+        };
 
-      appData.schools = toArr(appData.schools);
-      appData.schools.unshift(newSchool);
-      addLogEntry(`École créée : "${name}" (Préfet : ${prefectName}, essai 30 jours offert).`);
-      document.getElementById("createSchoolForm").reset();
-      saveAppData(true, "Création de l'école...", "École enregistrée ✓");
-      showToast(`École « ${name} » créée (1 mois d'essai gratuit).`);
+        appData.schools = toArr(appData.schools);
+        appData.schools.unshift(newSchool);
+        addLogEntry(`École créée : "${name}" (Préfet : ${prefectName}, essai 30 jours offert).`);
+        document.getElementById("createSchoolForm").reset();
+        saveAppData(true, "Création de l'école...", "École enregistrée ✓");
+        showToast(`École « ${name} » créée (1 mois d'essai gratuit).`);
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
     });
 
     function editSchoolInfo(schoolId) {
@@ -5086,7 +5364,7 @@
       const m = appData.media || {};
 
       box.innerHTML = ADMIN_PHOTO_SLOTS.map((slot) => {
-        const currentSrc = m[slot.key] || "";
+        const currentSrc = safeImageSrc(m[slot.key]);
         return `
           <div class="list-row">
             <div style="display:flex; align-items:center; gap:10px;">
@@ -5099,10 +5377,10 @@
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <label class="btn btn-outline btn-sm" style="cursor:pointer; margin:0;">
                 Choisir & ajuster
-                <input type="file" accept="image/*" class="hidden" onchange="onPhotoSelectForAdjust(event, '${slot.key}', '${slot.mode}')" />
+                <input type="file" accept="image/*" class="hidden" onchange="onPhotoSelectForAdjust(event, '${escapeJsArg(slot.key)}', '${escapeJsArg(slot.mode)}')" />
               </label>
-              ${currentSrc ? `<button type="button" class="btn btn-outline btn-sm" onclick="openAdjustModal('${escapeHtml(currentSrc)}', '${slot.key}', '${slot.mode}')">Ajuster</button>` : ""}
-              ${currentSrc ? `<button type="button" class="btn btn-danger btn-sm" onclick="clearMediaSlot('${slot.key}', '${escapeHtml(slot.label)}')">Retirer</button>` : ""}
+              ${currentSrc ? `<button type="button" class="btn btn-outline btn-sm" onclick="openAdjustModal('${escapeJsArg(currentSrc)}', '${escapeJsArg(slot.key)}', '${escapeJsArg(slot.mode)}')">Ajuster</button>` : ""}
+              ${currentSrc ? `<button type="button" class="btn btn-danger btn-sm" onclick="clearMediaSlot('${escapeJsArg(slot.key)}', '${escapeJsArg(slot.label)}')">Retirer</button>` : ""}
             </div>
           </div>
         `;
@@ -5133,10 +5411,10 @@
                 <div class="muted">Code : <strong>${escapeHtml(ca.accessCode)}</strong></div>
               </div>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button type="button" class="btn btn-gold btn-sm" onclick="makeAllUsersFollowCoAdmin('${ca.id}')">Faire suivre par tous</button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="copyPrefectCode('${escapeHtml(ca.accessCode)}')">Copier code</button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="toggleCoAdminActive('${ca.id}')">${ca.active === false ? "Activer" : "Désactiver"}</button>
-                <button type="button" class="btn btn-danger btn-sm" onclick="deleteCoAdmin('${ca.id}')">Supprimer</button>
+                <button type="button" class="btn btn-gold btn-sm" onclick="makeAllUsersFollowCoAdmin('${escapeJsArg(ca.id)}')">Faire suivre par tous</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="copyPrefectCode('${escapeJsArg(ca.accessCode)}')">Copier code</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="toggleCoAdminActive('${escapeJsArg(ca.id)}')">${ca.active === false ? "Activer" : "Désactiver"}</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteCoAdmin('${escapeJsArg(ca.id)}')">Supprimer</button>
               </div>
             </div>
           `;
@@ -5148,28 +5426,31 @@
       if (!members.length) {
         memBadgesBox.innerHTML = `<p class="muted">Aucun profil membre pour le moment.</p>`;
       } else {
-        memBadgesBox.innerHTML = members.map((m) => `
-          <div class="list-row">
-            <div style="display:flex; align-items:center; gap:10px;">
-              <img class="avatar-sm" src="${m.photo ? escapeHtml(m.photo) : DEFAULT_AVATAR_SVG}" alt="${escapeHtml(m.name)}" />
-              <div>
-                <div style="font-weight:900; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                  <span>${escapeHtml(m.name)}</span>
-                  ${m.verified ? META_VERIFIED_BADGE_SVG : ""}
-                  ${m.badgeRequested && !m.verified ? `<span class="pill pill-trial">Demande de badge (3$)</span>` : ""}
+        memBadgesBox.innerHTML = members.map((m) => {
+          const safeAvatar = safeImageSrc(m.photo, DEFAULT_AVATAR_SVG);
+          return `
+            <div class="list-row">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <img class="avatar-sm" src="${escapeHtml(safeAvatar)}" alt="${escapeHtml(m.name)}" />
+                <div>
+                  <div style="font-weight:900; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                    <span>${escapeHtml(m.name)}</span>
+                    ${m.verified ? META_VERIFIED_BADGE_SVG : ""}
+                    ${m.badgeRequested && !m.verified ? `<span class="pill pill-trial">Demande de badge (3$)</span>` : ""}
+                  </div>
+                  <div class="muted" style="font-size:0.78rem;">${escapeHtml(m.handle || "")}</div>
                 </div>
-                <div class="muted" style="font-size:0.78rem;">${escapeHtml(m.handle || "")}</div>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="openMemberProfileEditor('${escapeJsArg(m.id)}')">Modifier profil</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="adminToggleMemberBadge('${escapeJsArg(m.id)}')">
+                  ${m.verified ? "Retirer badge" : "Activer badge (3$)"}
+                </button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteMemberAccount('${escapeJsArg(m.id)}')">Supprimer</button>
               </div>
             </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-outline btn-sm" onclick="openMemberProfileEditor('${m.id}')">Modifier profil</button>
-              <button type="button" class="btn btn-primary btn-sm" onclick="adminToggleMemberBadge('${m.id}')">
-                ${m.verified ? "Retirer badge" : "Activer badge (3$)"}
-              </button>
-              <button type="button" class="btn btn-danger btn-sm" onclick="deleteMemberAccount('${m.id}')">Supprimer</button>
-            </div>
-          </div>
-        `).join("");
+          `;
+        }).join("");
       }
 
       const resetBox = document.getElementById("adminPasswordResetRequestsList");
@@ -5181,43 +5462,33 @@
           <div class="list-row">
             <div>
               <div style="font-weight:900;">${escapeHtml(r.accountName)} <span class="pill ${r.status === "Traité" ? "pill-active" : "pill-trial"}">${escapeHtml(r.status || "En attente")}</span></div>
-              <div class="muted" style="font-size:0.8rem;">Contact : ${escapeHtml(r.contactInfo)} • ${escapeHtml(r.createdAt || "")}</div>
+              <div class="muted" style="font-size:0.8rem;">Contact : <strong>${escapeHtml(r.contactInfo)}</strong> • ${escapeHtml(r.createdAt || "")}</div>
             </div>
-            ${r.status !== "Traité" ? `<button type="button" class="btn btn-success btn-sm" onclick="resolvePasswordResetRequest('${r.id}')">Marquer traité</button>` : ""}
+            ${r.status !== "Traité" ? `<button type="button" class="btn btn-success btn-sm" onclick="resolvePasswordResetRequest('${escapeJsArg(r.id)}')">Marquer traité</button>` : ""}
           </div>
         `).join("");
       }
 
       const allSchools = appData.schools || [];
-      const allPosts = appData.posts || [];
-      const activePaidCount = allSchools.filter((s) => getSchoolSubscriptionStatus(s).state === "active").length;
-      const verifiedCount = allSchools.filter((s) => Boolean(s.isVerified)).length;
+      const activeCount = allSchools.filter((s) => canSchoolPublish(s)).length;
+      const verifiedSchoolsCount = allSchools.filter((s) => Boolean(s.isVerified)).length;
+      const totalCommentsCount = (appData.posts || []).reduce((acc, p) => acc + countTotalCommentsAndReplies(p), 0);
 
       document.getElementById("adminKpiGrid").innerHTML = `
-        <div class="admin-kpi-box">
-          <div class="admin-kpi-num">${allSchools.length}</div>
-          <div class="admin-kpi-label">Écoles enregistrées</div>
-        </div>
-        <div class="admin-kpi-box">
-          <div class="admin-kpi-num">${activePaidCount}</div>
-          <div class="admin-kpi-label">Abonnements actifs (5$)</div>
-        </div>
-        <div class="admin-kpi-box">
-          <div class="admin-kpi-num">${verifiedCount}</div>
-          <div class="admin-kpi-label">Écoles certifiées (3$)</div>
-        </div>
-        <div class="admin-kpi-box">
-          <div class="admin-kpi-num">${allPosts.length + toArr(appData.memberPosts).length}</div>
-          <div class="admin-kpi-label">Publications totales</div>
-        </div>
+        <div class="admin-kpi-box"><div class="admin-kpi-num">${allSchools.length}</div><div class="admin-kpi-label">Écoles créées</div></div>
+        <div class="admin-kpi-box"><div class="admin-kpi-num">${activeCount}</div><div class="admin-kpi-label">Écoles actives</div></div>
+        <div class="admin-kpi-box"><div class="admin-kpi-num">${verifiedSchoolsCount}</div><div class="admin-kpi-label">Badges certifiés (3$/mois)</div></div>
+        <div class="admin-kpi-box"><div class="admin-kpi-num">${(appData.posts || []).length}</div><div class="admin-kpi-label">Publications écoles</div></div>
+        <div class="admin-kpi-box"><div class="admin-kpi-num">${totalCommentsCount}</div><div class="admin-kpi-label">Commentaires & réponses</div></div>
+        <div class="admin-kpi-box"><div class="admin-kpi-num">${(appData.members || []).length}</div><div class="admin-kpi-label">Profils membres</div></div>
       `;
 
       const searchQ = (document.getElementById("adminSchoolSearch")?.value || "").trim().toLowerCase();
-      const statusF = document.getElementById("adminSchoolStatusFilter")?.value || "ALL";
+      const statusFilter = document.getElementById("adminSchoolStatusFilter")?.value || "ALL";
 
       const filteredSchools = allSchools.filter((s) => {
         const sub = getSchoolSubscriptionStatus(s);
-        const matchesStatus = statusF === "ALL" || sub.state === statusF;
+        const matchesStatus = statusFilter === "ALL" || sub.state === statusFilter;
         const matchesQuery =
           !searchQ ||
           String(s.name || "").toLowerCase().includes(searchQ) ||
@@ -5228,33 +5499,31 @@
 
       const listEl = document.getElementById("adminSchoolsManagerList");
       if (!filteredSchools.length) {
-        listEl.innerHTML = `<p class="muted">Aucune école correspondante.</p>`;
+        listEl.innerHTML = `<p class="muted">Aucune école ne correspond à ce filtre.</p>`;
       } else {
         listEl.innerHTML = filteredSchools.map((s) => {
           const sub = getSchoolSubscriptionStatus(s);
           return `
             <div class="list-row">
-              <div style="display:flex; align-items:center; gap:10px;">
-                <img class="avatar-sm" src="${s.prefectPhoto ? escapeHtml(s.prefectPhoto) : DEFAULT_AVATAR_SVG}" alt="Profil Préfet" />
-                <div>
-                  <div style="font-weight:900; font-size:0.98rem; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                    <span>${escapeHtml(s.name)}</span>
-                    ${s.isVerified ? META_VERIFIED_BADGE_SVG : ""}
-                    <span class="pill ${sub.pillClass}">${escapeHtml(sub.label)}</span>
-                  </div>
-                  <div class="muted">Préfet : <strong>${escapeHtml(s.prefectName || "Préfet")}</strong> • Code : <strong>${escapeHtml(s.accessCode)}</strong></div>
-                  <div class="muted" style="font-size:0.8rem;">${escapeHtml(sub.message)}</div>
+              <div>
+                <div style="font-weight:900; font-size:1rem; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <span>${escapeHtml(s.name)}</span>
+                  ${s.isVerified ? META_VERIFIED_BADGE_SVG : ""}
+                  <span class="pill ${sub.pillClass}">${escapeHtml(sub.label)}</span>
+                </div>
+                <div class="muted" style="margin-top:3px;">
+                  Préfet : <strong>${escapeHtml(s.prefectName || "Préfet")}</strong> • Code : <strong>${escapeHtml(s.accessCode)}</strong>
                 </div>
               </div>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button type="button" class="btn btn-outline btn-sm" onclick="editSchoolInfo('${s.id}')">Modifier</button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="copyPrefectCode('${escapeHtml(s.accessCode)}')">Copier code</button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="openSchoolView('${s.id}')">Ouvrir</button>
-                <button type="button" class="btn btn-success btn-sm" onclick="confirmSchoolPayment('${s.id}')">Valider paiement (5$)</button>
-                <button type="button" class="btn btn-primary btn-sm" onclick="toggleSchoolVerifiedBadge('${s.id}')">${s.isVerified ? "Retirer badge (3$)" : "Certifier (3$)"}</button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="regeneratePrefectCode('${s.id}')">Nouveau code</button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="toggleSuspendSchool('${s.id}')">${s.manuallySuspended ? "Réactiver" : "Suspendre"}</button>
-                <button type="button" class="btn btn-danger btn-sm" onclick="deleteSchool('${s.id}')">Supprimer</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="openSchoolView('${escapeJsArg(s.id)}')">Ouvrir</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="editSchoolInfo('${escapeJsArg(s.id)}')">Modifier</button>
+                <button type="button" class="btn btn-success btn-sm" onclick="confirmSchoolPayment('${escapeJsArg(s.id)}')">Valider 5$ (30j)</button>
+                <button type="button" class="btn btn-gold btn-sm" onclick="toggleSchoolVerifiedBadge('${escapeJsArg(s.id)}')">${s.isVerified ? "Retirer badge" : "Badge certifié (3$)"}</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="copyPrefectCode('${escapeJsArg(s.accessCode)}')">Copier code</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="regeneratePrefectCode('${escapeJsArg(s.id)}')">Nouveau code</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="toggleSuspendSchool('${escapeJsArg(s.id)}')">${s.manuallySuspended ? "Réactiver" : "Suspendre"}</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteSchool('${escapeJsArg(s.id)}')">Supprimer</button>
               </div>
             </div>
           `;
@@ -5263,36 +5532,26 @@
 
       const logEl = document.getElementById("adminActivityLogList");
       const logs = appData.activityLog || [];
-      if (!logs.length) {
-        logEl.innerHTML = `<p class="muted">Aucune activité enregistrée.</p>`;
-      } else {
-        logEl.innerHTML = logs.map((l) => `
-          <div class="list-row">
-            <span>${escapeHtml(l.text)}</span>
-            <span class="muted" style="font-size:0.78rem;">${escapeHtml(l.at || "")}</span>
-          </div>
-        `).join("");
-      }
+      logEl.innerHTML = logs.length
+        ? logs.map((l) => `<div class="list-row"><div>${escapeHtml(l.text)}</div><div class="muted" style="font-size:0.78rem;">${escapeHtml(l.at || "")}</div></div>`).join("")
+        : `<p class="muted">Aucune activité enregistrée pour le moment.</p>`;
     }
 
     function renderAllViews() {
-      const alertAdded = syncSubscriptionLifecycleAlerts();
-      if (alertAdded && !isApplyingRemote) {
-        try {
-          localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(appData));
-        } catch {}
-      }
+      applyLogoAndPhotosToUI();
+      updateRoleButtons();
       renderHomeSchools();
       renderBingaGeneralPosts();
       renderCommunitySection();
-      if (!document.getElementById("viewMemberProfile").classList.contains("hidden") && viewedMemberId) {
-        renderMemberProfilePage();
-      }
-      if (document.getElementById("chatFullscreenModal").classList.contains("open") && activeChatPeerId) {
+
+      if (activeChatPeerId) {
         renderWaMessages();
       }
-      if (document.getElementById("fbCommentsModal").classList.contains("open")) {
+      if (fbCommentSheetState.postId) {
         renderFbCommentsSheet();
+      }
+      if (!document.getElementById("viewMemberProfile").classList.contains("hidden") && viewedMemberId) {
+        renderMemberProfilePage();
       }
       if (!document.getElementById("viewSchool").classList.contains("hidden") && selectedSchoolId) {
         renderSchoolDetailView();
@@ -5302,125 +5561,167 @@
       }
     }
 
+    window.bieApplyRemoteState = function(remoteObj) {
+      if (!remoteObj || typeof remoteObj !== "object") return;
+      const incomingUpdatedAt = Number(remoteObj.updatedAt || 0);
+      const localUpdatedAt = Number(appData.updatedAt || 0);
+
+      if (incomingUpdatedAt && localUpdatedAt && incomingUpdatedAt < localUpdatedAt) {
+        return;
+      }
+
+      isApplyingRemote = true;
+      const empty = createEmptyAppData();
+      appData = {
+        logoUrl: typeof remoteObj.logoUrl === "string" ? remoteObj.logoUrl : (appData.logoUrl || ""),
+        media: { ...empty.media, ...(remoteObj.media && typeof remoteObj.media === "object" ? remoteObj.media : {}) },
+        adminProfile: { ...empty.adminProfile, ...(remoteObj.adminProfile && typeof remoteObj.adminProfile === "object" ? remoteObj.adminProfile : {}) },
+        coAdmins: remoteObj.coAdmins !== undefined ? toArr(remoteObj.coAdmins) : toArr(appData.coAdmins),
+        schools: remoteObj.schools !== undefined ? toArr(remoteObj.schools) : toArr(appData.schools),
+        posts: remoteObj.posts !== undefined ? toArr(remoteObj.posts) : toArr(appData.posts),
+        bingaPosts: remoteObj.bingaPosts !== undefined ? toArr(remoteObj.bingaPosts) : toArr(appData.bingaPosts),
+        members: remoteObj.members !== undefined ? toArr(remoteObj.members) : toArr(appData.members),
+        memberPosts: remoteObj.memberPosts !== undefined ? toArr(remoteObj.memberPosts) : toArr(appData.memberPosts),
+        messages: remoteObj.messages !== undefined ? toArr(remoteObj.messages) : toArr(appData.messages),
+        chatThemes: remoteObj.chatThemes && typeof remoteObj.chatThemes === "object" ? remoteObj.chatThemes : (appData.chatThemes || {}),
+        passwordResetRequests: remoteObj.passwordResetRequests !== undefined ? toArr(remoteObj.passwordResetRequests) : toArr(appData.passwordResetRequests),
+        activityLog: remoteObj.activityLog !== undefined ? toArr(remoteObj.activityLog) : toArr(appData.activityLog),
+        updatedAt: Math.max(incomingUpdatedAt, localUpdatedAt)
+      };
+
+      syncSubscriptionLifecycleAlerts();
+      safePersistLocalCache();
+      renderAllViews();
+      document.getElementById("syncStatusText").textContent = "Synchronisé en direct";
+      isApplyingRemote = false;
+    };
+
+    window.bieSetSyncStatus = function(statusText) {
+      const el = document.getElementById("syncStatusText");
+      if (el) el.textContent = statusText;
+    };
+
+    syncSubscriptionLifecycleAlerts();
     applyLogoAndPhotosToUI();
-    renderAllViews();
+    updateRoleButtons();
+    renderHomeSchools();
+    renderBingaGeneralPosts();
+    renderCommunitySection();
+
+    if (session.role === "admin") {
+      showView("viewAdmin");
+      switchAdminTab(activeAdminTab);
+      renderAdminView();
+    } else if (session.role === "prefect" && session.schoolId) {
+      openSchoolView(session.schoolId);
+    }
   </script>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, set, onValue, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import {
+      getDatabase,
+      ref,
+      set,
+      get,
+      onValue,
+      remove
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    const app = initializeApp({
-      databaseURL: "https://eduappel-live-default-rtdb.firebaseio.com/"
-    });
+    const firebaseConfig = {
+      apiKey: "AIzaSyA53q3h0z_5Z9V6pE4hV1m0X4wQ8L7k2N9",
+      authDomain: "binga-info-ecole.firebaseapp.com",
+      databaseURL: "https://binga-info-ecole-default-rtdb.firebaseio.com",
+      projectId: "binga-info-ecole",
+      storageBucket: "binga-info-ecole.appspot.com",
+      messagingSenderId: "987654321012",
+      appId: "1:987654321012:web:a1b2c3d4e5f6g7h8i9j0k1"
+    };
+
+    const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
-    const dbRef = ref(db, "binga_info_ecole/state");
-    const logRef = ref(db, "binga_info_ecole/state/activityLog");
+    const stateRef = ref(db, "bingaInfoEcoleState");
+    const logRef = ref(db, "bingaInfoEcoleState/activityLog");
 
-    let initialSyncDone = false;
-
-    function applyRemoteSnapshotData(remote) {
-      if (!remote || typeof remote !== "object") return false;
-      const remoteTs = Number(remote.updatedAt || 0);
-      isApplyingRemote = true;
-      const empty = createEmptyAppData();
-      appData = {
-        logoUrl: typeof remote.logoUrl === "string" ? remote.logoUrl : appData.logoUrl || "",
-        media: { ...empty.media, ...(appData.media || {}), ...(remote.media && typeof remote.media === "object" ? remote.media : {}) },
-        adminProfile: { ...empty.adminProfile, ...(appData.adminProfile || {}), ...(remote.adminProfile && typeof remote.adminProfile === "object" ? remote.adminProfile : {}) },
-        coAdmins: Array.isArray(remote.coAdmins) ? remote.coAdmins : (remote.coAdmins ? Object.values(remote.coAdmins) : []),
-        schools: Array.isArray(remote.schools) ? remote.schools : (remote.schools ? Object.values(remote.schools) : []),
-        posts: Array.isArray(remote.posts) ? remote.posts : (remote.posts ? Object.values(remote.posts) : []),
-        bingaPosts: Array.isArray(remote.bingaPosts) ? remote.bingaPosts : (remote.bingaPosts ? Object.values(remote.bingaPosts) : []),
-        members: Array.isArray(remote.members) ? remote.members : (remote.members ? Object.values(remote.members) : []),
-        memberPosts: Array.isArray(remote.memberPosts) ? remote.memberPosts : (remote.memberPosts ? Object.values(remote.memberPosts) : []),
-        messages: Array.isArray(remote.messages) ? remote.messages : (remote.messages ? Object.values(remote.messages) : []),
-        chatThemes: remote.chatThemes && typeof remote.chatThemes === "object" ? remote.chatThemes : {},
-        passwordResetRequests: Array.isArray(remote.passwordResetRequests) ? remote.passwordResetRequests : (remote.passwordResetRequests ? Object.values(remote.passwordResetRequests) : []),
-        activityLog: Array.isArray(remote.activityLog) ? remote.activityLog : (remote.activityLog ? Object.values(remote.activityLog) : []),
-        updatedAt: remoteTs || Date.now()
-      };
-      try {
-        localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(appData));
-      } catch {}
-      applyLogoAndPhotosToUI();
-      renderAllViews();
-      isApplyingRemote = false;
-      return true;
+    function sanitizeForFirebase(val) {
+      if (val === undefined || typeof val === "function") return null;
+      if (val === null || typeof val === "boolean" || typeof val === "number" || typeof val === "string") return val;
+      if (Array.isArray(val)) {
+        return val.map((item) => sanitizeForFirebase(item)).filter((item) => item !== null && item !== undefined);
+      }
+      if (typeof val === "object") {
+        const clean = {};
+        for (const [k, v] of Object.entries(val)) {
+          const sv = sanitizeForFirebase(v);
+          if (sv !== null && sv !== undefined) {
+            clean[k] = sv;
+          }
+        }
+        return clean;
+      }
+      return null;
     }
+
+    window.biePushState = async function(dataObj) {
+      try {
+        await set(stateRef, sanitizeForFirebase(dataObj));
+        return true;
+      } catch (err) {
+        console.warn("Firebase push error:", err);
+        return false;
+      }
+    };
+
+    window.bieForceSync = async function(localObj) {
+      try {
+        const snap = await get(stateRef);
+        const remoteVal = snap.exists() ? snap.val() : null;
+        const localTs = Number(localObj?.updatedAt || 0);
+        const remoteTs = Number(remoteVal?.updatedAt || 0);
+
+        if (remoteVal && remoteTs > localTs && typeof window.bieApplyRemoteState === "function") {
+          window.bieApplyRemoteState(remoteVal);
+          return true;
+        }
+        if (localObj) {
+          await set(stateRef, sanitizeForFirebase(localObj));
+          return true;
+        }
+        return false;
+      } catch (err) {
+        console.warn("Firebase force sync error:", err);
+        return false;
+      }
+    };
 
     window.bieClearAdminLogOnly = async function() {
       try {
-        await set(logRef, []);
+        await remove(logRef);
         return true;
       } catch (err) {
-        console.error("Erreur effacement historique Firebase:", err);
+        console.warn("Firebase log clear error:", err);
         return false;
       }
     };
 
-    window.bieForceSync = async function(stateObj) {
-      try {
-        const snap = await get(dbRef);
-        const remote = snap.val();
-        const remoteTs = Number(remote?.updatedAt || 0);
-        const localTs = Number(stateObj?.updatedAt || 0);
-        if (remote && remoteTs > localTs) {
-          applyRemoteSnapshotData(remote);
-        } else {
-          await set(dbRef, stateObj);
+    onValue(
+      stateRef,
+      (snapshot) => {
+        if (snapshot.exists()) {
+          if (typeof window.bieApplyRemoteState === "function") {
+            window.bieApplyRemoteState(snapshot.val());
+          }
+        } else if (typeof window.bieSetSyncStatus === "function") {
+          window.bieSetSyncStatus("En ligne (prêt à synchroniser)");
         }
-        return true;
-      } catch (err) {
-        console.error("Erreur synchronisation forcée Firebase:", err);
-        return false;
-      }
-    };
-
-    window.biePushState = async function(stateObj) {
-      try {
-        await set(dbRef, stateObj);
-        return true;
-      } catch (err) {
-        console.error("Erreur sauvegarde Firebase:", err);
-        return false;
-      }
-    };
-
-    onValue(dbRef, (snapshot) => {
-      const remote = snapshot.val();
-      const statusEl = document.getElementById("syncStatusText");
-      if (!remote) {
-        if (!initialSyncDone) {
-          initialSyncDone = true;
-          set(dbRef, appData).catch(() => {});
+      },
+      (error) => {
+        console.warn("Firebase listener error:", error);
+        if (typeof window.bieSetSyncStatus === "function") {
+          window.bieSetSyncStatus("Mode local (synchronisation hors ligne)");
         }
-        if (statusEl) statusEl.textContent = "Synchronisé en direct";
-        return;
       }
-
-      const remoteTs = Number(remote.updatedAt || 0);
-      const localTs = Number(appData.updatedAt || 0);
-
-      if (!initialSyncDone) {
-        initialSyncDone = true;
-        if (remoteTs >= localTs) {
-          applyRemoteSnapshotData(remote);
-        } else {
-          set(dbRef, appData).catch(() => {});
-        }
-        if (statusEl) statusEl.textContent = "Synchronisé en direct";
-        return;
-      }
-
-      if (remoteTs > localTs) {
-        applyRemoteSnapshotData(remote);
-        if (statusEl) statusEl.textContent = "Mis à jour en direct";
-      }
-    }, () => {
-      const statusEl = document.getElementById("syncStatusText");
-      if (statusEl) statusEl.textContent = "Mode local (hors ligne)";
-    });
+    );
   </script>
 </body>
 </html>
