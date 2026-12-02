@@ -398,14 +398,40 @@
     }
 
     .avatar-lg {
-      width: 84px;
-      height: 84px;
+      width: 88px;
+      height: 88px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid var(--gold);
+      border: 3px solid var(--gold);
       background: var(--bg-soft);
       flex-shrink: 0;
       cursor: pointer;
+    }
+
+    .cover-photo-banner {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid #3A5D94;
+      background: #0B1629;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .cover-photo-placeholder {
+      width: 100%;
+      height: 130px;
+      border-radius: 12px;
+      border: 1px dashed #3A5D94;
+      background: rgba(15, 30, 54, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 14px;
     }
 
     .section-photo {
@@ -685,7 +711,6 @@
       position: relative;
     }
 
-    /* Thèmes de discussion */
     .wa-chat-shell.theme-default {
       background: radial-gradient(circle at top, #13222C 0%, #0B141A 100%);
     }
@@ -1125,6 +1150,12 @@
       touch-action: none;
     }
 
+    .adjust-stage.cover {
+      width: 280px;
+      height: 158px;
+      border-radius: 12px;
+    }
+
     .adjust-stage.circle {
       width: 210px;
       height: 210px;
@@ -1273,6 +1304,7 @@
         <button type="button" class="btn btn-outline btn-sm" onclick="goBackApp()">← Retour</button>
         <button type="button" class="btn btn-outline btn-sm" onclick="reloadAppNow()" title="Recharger l'application">↻ Actualiser</button>
         <button type="button" class="btn btn-primary btn-sm" onclick="forceSyncNow()">Synchroniser</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="goHome(); switchHomeTab('community');">👥 Amis & Profils</button>
       </div>
       <div class="quick-nav-group">
         <button type="button" class="btn btn-outline btn-sm" onclick="openModal('prefectLoginModal')">Menu Code (Préfet / Co-Admin)</button>
@@ -1320,6 +1352,7 @@
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="button" class="btn btn-gold btn-sm" onclick="openMemberAuthOrProfile()">Créer un compte / Connexion</button>
               <button type="button" class="btn btn-outline btn-sm" id="btnOpenMyMemberPage" onclick="openMemberProfilePage(currentMemberId())">Voir ma page profil</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btnEditMyMemberProfile" onclick="openMemberProfileEditor(currentMemberId())">Modifier mon profil & photos</button>
             </div>
           </div>
           <div id="currentMemberSummaryBar" class="muted" style="margin-bottom:12px;"></div>
@@ -1346,12 +1379,15 @@
 
         <div class="card">
           <div class="section-title">
-            <span>Membres de la communauté</span>
+            <span>Rechercher un ami & Membres de la communauté</span>
             <span class="pill pill-cat" id="membersCountBadge">0 membre</span>
           </div>
           <p class="muted" style="margin-bottom:10px;">
-            Cliquez sur la photo ou le nom d'une personne pour voir ses informations défiler, ses publications, suivre son compte ou lui envoyer un message.
+            Recherchez un ami par son nom ou son @pseudo pour lui suivre, consulter son profil complet ou lui envoyer un message.
           </p>
+          <div class="form-group">
+            <input type="text" id="memberSearchInput" placeholder="Rechercher un ami par nom ou @pseudo..." oninput="renderCommunitySection()" />
+          </div>
           <div id="communityMembersList"></div>
         </div>
 
@@ -1557,7 +1593,7 @@
       <div class="section-menu-tabs" id="adminMenuTabs">
         <button type="button" class="menu-tab-btn active" data-tab="schools" onclick="switchAdminTab('schools')">Écoles & Codes</button>
         <button type="button" class="menu-tab-btn" data-tab="coadmins" onclick="switchAdminTab('coadmins')">Co-Admins Binga</button>
-        <button type="button" class="menu-tab-btn" data-tab="membersBadges" onclick="switchAdminTab('membersBadges')">Badges & Réinitialisations</button>
+        <button type="button" class="menu-tab-btn" data-tab="membersBadges" onclick="switchAdminTab('membersBadges')">Membres, Badges & Réinit.</button>
         <button type="button" class="menu-tab-btn" data-tab="media" onclick="switchAdminTab('media')">Logo & Photos</button>
         <button type="button" class="menu-tab-btn" data-tab="history" onclick="switchAdminTab('history')">Historique</button>
       </div>
@@ -1639,10 +1675,10 @@
         </div>
       </div>
 
-      <!-- ONGLET ADMIN 3 : BADGES MEMBRES & DEMANDES DE RÉINITIALISATION MOT DE PASSE -->
+      <!-- ONGLET ADMIN 3 : MEMBRES, BADGES & DEMANDES DE RÉINITIALISATION MOT DE PASSE -->
       <div id="adminTabMembersBadges" class="hidden">
         <div class="card">
-          <div class="section-title"><span>Badges Certifiés des Profils Membres (3$ / mois)</span></div>
+          <div class="section-title"><span>Gestion des Profils Membres & Badges Certifiés (3$ / mois)</span></div>
           <div id="adminMemberBadgesList"></div>
         </div>
 
@@ -1719,7 +1755,7 @@
           <div class="footer-title">Aide</div>
           <img id="helpSectionPhoto" class="section-photo hidden" alt="Photo Aide" />
           <p class="muted">
-            Les parents, élèves et membres consultent librement les annonces, créent leur profil public, réagissent et discutent en messagerie.
+            Les parents, élèves et membres consultent librement les annonces, créent leur profil public, ajoutent leur photo de profil et de couverture, réagissent et discutent en messagerie.
           </p>
         </div>
 
@@ -1767,7 +1803,6 @@
         </div>
       </div>
 
-      <!-- SÉLECTEUR DE THÈMES DE DISCUSSION (FLEURS, SUPER-HÉROS, STYLE HOMME) -->
       <div class="wa-theme-bar hidden" id="waThemePickerBar">
         <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
           <span style="font-size:0.78rem; font-weight:800;">Thèmes :</span>
@@ -1782,16 +1817,13 @@
         </div>
       </div>
 
-      <!-- RECHERCHE DANS LA CONVERSATION -->
       <div class="wa-theme-bar hidden" id="waSearchBar">
         <input type="text" id="waSearchInput" placeholder="Rechercher dans cette conversation..." oninput="renderWaMessages()" style="padding:6px 10px; font-size:0.84rem;" />
         <button type="button" class="btn btn-outline btn-sm" onclick="toggleWaSearchBar()">Fermer</button>
       </div>
 
-      <!-- ZONE DES MESSAGES -->
       <div class="wa-messages-area" id="waMessagesArea"></div>
 
-      <!-- PIED DE MESSAGERIE (CITATION, ÉMOJIS, AUDIO/FICHIER, ENVOI) -->
       <div class="wa-chat-footer">
         <div id="waQuoteBanner" class="fb-reply-indicator hidden">
           <span id="waQuoteLabel">Citation...</span>
@@ -1899,6 +1931,64 @@
           <input type="password" id="memberRegPassword" placeholder="Mot de passe" required />
         </div>
         <button type="submit" class="btn btn-gold" style="width:100%;">Créer mon compte public</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL ÉDITION COMPLÈTE PROFIL MEMBRE (PHOTO PROFIL + COUVERTURE + INFOS) ================= -->
+  <div class="modal-bg" id="memberProfileEditModal">
+    <div class="modal-box">
+      <div class="section-title">
+        <span>Modifier le profil & les photos</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('memberProfileEditModal')">Fermer</button>
+      </div>
+      <form id="memberProfileEditForm">
+        <input type="hidden" id="editMemberTargetId" />
+
+        <div class="form-group">
+          <label>Photo de couverture</label>
+          <img id="editMemberCoverPreview" class="cover-photo-banner hidden" alt="Aperçu couverture" />
+          <div id="editMemberCoverPlaceholder" class="cover-photo-placeholder">Aucune photo de couverture</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+            <label class="btn btn-outline btn-sm" style="cursor:pointer; margin:0;">
+              Changer couverture & ajuster
+              <input type="file" accept="image/*" class="hidden" onchange="onPhotoSelectForAdjust(event, 'memberCoverDraft', 'cover')" />
+            </label>
+            <button type="button" class="btn btn-danger btn-sm" onclick="clearMemberEditCover()">Retirer couverture</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Photo de profil</label>
+          <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+            <img id="editMemberAvatarPreview" class="avatar-lg" src="" alt="Aperçu photo profil" />
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <label class="btn btn-outline btn-sm" style="cursor:pointer; margin:0;">
+                Changer photo de profil & ajuster
+                <input type="file" accept="image/*" class="hidden" onchange="onPhotoSelectForAdjust(event, 'memberAvatarDraft', true)" />
+              </label>
+              <button type="button" class="btn btn-danger btn-sm" onclick="clearMemberEditAvatar()">Retirer photo</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="form-group">
+            <label for="editMemberNameInput">Nom complet</label>
+            <input type="text" id="editMemberNameInput" required />
+          </div>
+          <div class="form-group">
+            <label for="editMemberHandleInput">@Pseudo</label>
+            <input type="text" id="editMemberHandleInput" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="editMemberBioInput">Bio / Présentation</label>
+          <textarea id="editMemberBioInput" placeholder="Votre présentation, rôle ou activité..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;">Enregistrer le profil</button>
       </form>
     </div>
   </div>
@@ -2079,7 +2169,7 @@
     const MONTHLY_PRICE_USD = 5;
     const VERIFIED_BADGE_PRICE_USD = 3;
     const WHATSAPP_LINK = "https://wa.me/message/2DFDG7JRKVQQL1";
-    const LOCAL_CACHE_KEY = "binga_info_ecole_cache_v6";
+    const LOCAL_CACHE_KEY = "binga_info_ecole_cache_v7";
     const DEFAULT_AVATAR_SVG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect width='80' height='80' rx='40' fill='%23132542'/><circle cx='40' cy='31' r='14' fill='%23FFFFFF'/><ellipse cx='40' cy='64' rx='24' ry='14' fill='%23FFFFFF'/></svg>";
 
     const META_VERIFIED_BADGE_SVG = `<span class="meta-verified-badge" title="Vérifié (style Meta)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 1.8L14.6 3.7L17.8 3.3L19.1 6.3L21.8 8.1L21 11.3L22.2 14.3L19.9 16.6L19.3 19.8L16.1 20.5L13.8 22.8L11 21.6L7.9 22.4L6.1 19.7L2.9 19.1L2.5 15.9L0.8 13.3L2.5 10.6L2.4 7.4L5.3 6L6.8 3.2L10 3.6L12 1.8Z" fill="#1D9BF0"/><path d="M7.6 12.2L10.5 15.1L16.5 9.1" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
@@ -2089,13 +2179,13 @@
     const SUB_MS = 30 * DAY_MS;
 
     const ADMIN_PHOTO_SLOTS = [
-      { key: "homePhoto", label: "Photo d'accueil", circle: false },
-      { key: "faqPhoto", label: "Photo FAQ", circle: false },
-      { key: "helpPhoto", label: "Photo Aide", circle: false },
-      { key: "supportPhoto", label: "Photo Support", circle: false },
-      { key: "aboutPhoto", label: "Photo À propos", circle: false },
-      { key: "mpesaPhoto", label: "Photo méthode paiement M-Pesa", circle: false },
-      { key: "airtelPhoto", label: "Photo méthode paiement Airtel Money", circle: false }
+      { key: "homePhoto", label: "Photo d'accueil", mode: "rect" },
+      { key: "faqPhoto", label: "Photo FAQ", mode: "rect" },
+      { key: "helpPhoto", label: "Photo Aide", mode: "rect" },
+      { key: "supportPhoto", label: "Photo Support", mode: "rect" },
+      { key: "aboutPhoto", label: "Photo À propos", mode: "rect" },
+      { key: "mpesaPhoto", label: "Photo méthode paiement M-Pesa", mode: "rect" },
+      { key: "airtelPhoto", label: "Photo méthode paiement Airtel Money", mode: "rect" }
     ];
 
     function createEmptyAppData() {
@@ -2137,6 +2227,8 @@
     let viewedMemberId = null;
     let selectedCategoryFilter = "ALL";
     let profilePhotoDraft = "";
+    let memberEditAvatarDraft = "";
+    let memberEditCoverDraft = "";
     let schoolPostPhotoDraft = "";
     let bingaPostPhotoDraft = "";
     let communityPhotoDraft = "";
@@ -2158,7 +2250,7 @@
 
     // État fenêtre commentaires style Facebook
     let fbCommentSheetState = {
-      scope: null, // 'school' | 'binga' | 'member'
+      scope: null,
       postId: null,
       replyToCommentId: null,
       replyToAuthor: "",
@@ -2167,7 +2259,7 @@
 
     // Ajustement photo
     let adjustTargetKey = "";
-    let adjustIsCircle = false;
+    let adjustMode = "rect"; // 'rect' | 'circle' | 'cover'
     let adjustImg = new Image();
     let adjScale = 1, adjOffsetX = 0, adjOffsetY = 0, adjRot = 0;
     let adjDragging = false, adjDragStartX = 0, adjDragStartY = 0;
@@ -2211,7 +2303,6 @@
       }
     });
 
-    // ================= NOTIFICATIONS HORS APPLICATION (BARRE DU TÉLÉPHONE) =================
     async function enableSystemNotifications() {
       if (!("Notification" in window)) {
         showToast("Notifications système non supportées sur ce navigateur.");
@@ -2560,7 +2651,7 @@
       setOptionalPhotoEl("aboutSectionPhoto", m.aboutPhoto);
     }
 
-    // ================= COMPTES MEMBRES, PROFIL PUBLIC, ABONNÉS/SUIVIS & BADGES =================
+    // ================= COMPTES MEMBRES, PROFIL PUBLIC, COUVERTURE, RECHERCHE & MODIFICATION =================
     function openMemberAuthOrProfile() {
       if (session.memberId) {
         openMemberProfilePage(session.memberId);
@@ -2595,6 +2686,7 @@
         handle,
         bio: bio || "Membre de la communauté",
         photo: "",
+        coverPhoto: "",
         password,
         followers: [],
         following: [],
@@ -2630,6 +2722,88 @@
       closeModal("memberAuthModal");
       saveAppData(false);
       showToast(`Connecté en tant que ${found.name}`);
+    });
+
+    function openMemberProfileEditor(memberId) {
+      let target = (appData.members || []).find((m) => m.id === memberId);
+      if (!target && session.memberId) {
+        target = (appData.members || []).find((m) => m.id === session.memberId);
+      }
+      if (!target && session.role === "admin") {
+        target = (appData.members || [])[0];
+      }
+      if (!target) {
+        openModal("memberAuthModal");
+        return;
+      }
+
+      document.getElementById("editMemberTargetId").value = target.id;
+      memberEditAvatarDraft = target.photo || "";
+      memberEditCoverDraft = target.coverPhoto || "";
+
+      document.getElementById("editMemberAvatarPreview").src = memberEditAvatarDraft || DEFAULT_AVATAR_SVG;
+      syncMemberEditCoverPreview();
+
+      document.getElementById("editMemberNameInput").value = target.name || "";
+      document.getElementById("editMemberHandleInput").value = target.handle || "";
+      document.getElementById("editMemberBioInput").value = target.bio || "";
+      openModal("memberProfileEditModal");
+    }
+
+    function syncMemberEditCoverPreview() {
+      const img = document.getElementById("editMemberCoverPreview");
+      const ph = document.getElementById("editMemberCoverPlaceholder");
+      if (memberEditCoverDraft) {
+        img.src = memberEditCoverDraft;
+        img.classList.remove("hidden");
+        ph.classList.add("hidden");
+      } else {
+        img.removeAttribute("src");
+        img.classList.add("hidden");
+        ph.classList.remove("hidden");
+      }
+    }
+
+    function clearMemberEditAvatar() {
+      memberEditAvatarDraft = "";
+      document.getElementById("editMemberAvatarPreview").src = DEFAULT_AVATAR_SVG;
+    }
+
+    function clearMemberEditCover() {
+      memberEditCoverDraft = "";
+      syncMemberEditCoverPreview();
+    }
+
+    document.getElementById("memberProfileEditForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const targetId = document.getElementById("editMemberTargetId").value;
+      const member = (appData.members || []).find((m) => m.id === targetId);
+      if (!member) return;
+
+      const name = document.getElementById("editMemberNameInput").value.trim();
+      let handle = document.getElementById("editMemberHandleInput").value.trim();
+      if (handle && !handle.startsWith("@")) handle = "@" + handle;
+      const bio = document.getElementById("editMemberBioInput").value.trim();
+
+      member.name = name || member.name;
+      member.handle = handle || member.handle;
+      member.bio = bio;
+      member.photo = memberEditAvatarDraft;
+      member.coverPhoto = memberEditCoverDraft;
+
+      // Mettre à jour l'auteur sur ses publications publiques
+      (appData.memberPosts || []).forEach((p) => {
+        if (p.authorId === member.id) {
+          p.authorName = member.name;
+          p.authorPhoto = member.photo || "";
+          p.authorVerified = Boolean(member.verified);
+        }
+      });
+
+      closeModal("memberProfileEditModal");
+      addLogEntry(`Profil membre mis à jour : ${member.name} (photo / couverture).`);
+      saveAppData(true, "Enregistrement du profil...", "Profil et photos enregistrés ✓");
+      showToast("Profil et photos mis à jour.");
     });
 
     function openPasswordResetModal() {
@@ -2695,6 +2869,7 @@
           handle: "@membre" + (appData.members.length + 1),
           bio: "Membre public",
           photo: "",
+          coverPhoto: "",
           followers: [],
           following: [],
           verified: false,
@@ -2726,7 +2901,41 @@
       showToast("Publication publiée publiquement.");
     });
 
-    // Like unique méthode Facebook (toggle +1 / -1)
+    function editMemberPostCaption(postId) {
+      const post = (appData.memberPosts || []).find((p) => p.id === postId);
+      if (!post) return;
+      const canEdit = session.role === "admin" || session.memberId === post.authorId || getOrCreateViewerReactorId() === post.authorId;
+      if (!canEdit) {
+        showToast("Vous ne pouvez modifier que vos propres publications.");
+        return;
+      }
+      const nextText = prompt("Modifier la légende de cette publication :", post.caption || "");
+      if (nextText === null) return;
+      post.caption = nextText.trim();
+      post.updatedAt = new Date().toLocaleString("fr-FR");
+      saveAppData(true, "Mise à jour...", "Publication modifiée ✓");
+      showToast("Publication modifiée.");
+    }
+
+    function deleteMemberPost(postId) {
+      const post = (appData.memberPosts || []).find((p) => p.id === postId);
+      if (!post) return;
+      const canDelete = session.role === "admin" || session.memberId === post.authorId || getOrCreateViewerReactorId() === post.authorId;
+      if (!canDelete) {
+        showToast("Action non autorisée.");
+        return;
+      }
+      openDeleteConfirm(
+        "Supprimer cette publication publique ?",
+        "Cette publication sera retirée du fil de la communauté.",
+        () => {
+          appData.memberPosts = (appData.memberPosts || []).filter((p) => p.id !== postId);
+          saveAppData(true, "Suppression...", "Publication supprimée ✓");
+          showToast("Publication supprimée.");
+        }
+      );
+    }
+
     function toggleFbLikeMemberPost(postId) {
       const post = (appData.memberPosts || []).find((p) => p.id === postId);
       if (!post) return;
@@ -2760,7 +2969,6 @@
       saveAppData(true, "Envoi du commentaire...", "Commentaire publié ✓");
     }
 
-    // Suivre / Se désabonner d'un profil
     function toggleFollowMember(targetId) {
       const followerId = getOrCreateViewerReactorId();
       if (followerId === targetId) {
@@ -2792,7 +3000,6 @@
       saveAppData(true, "Mise à jour du suivi...", "Abonnement mis à jour ✓");
     }
 
-    // Demande de badge certifié par un profil membre
     function requestMemberVerifiedBadge(memberId) {
       const member = (appData.members || []).find((m) => m.id === memberId);
       if (!member) return;
@@ -2802,7 +3009,6 @@
       showToast(`Demande envoyée. Paiement : M-Pesa ${PAYMENT_MPESA} ou Airtel ${PAYMENT_AIRTEL}.`);
     }
 
-    // Clic sur la photo d'une personne -> Page profil défilante + publications + bouton message
     function openMemberProfilePage(memberId) {
       if (!memberId) {
         openModal("memberAuthModal");
@@ -2828,10 +3034,16 @@
       const followingCount = toArr(member.following).length;
       const isFollowing = toArr(member.followers).includes(getOrCreateViewerReactorId());
       const memberPosts = (appData.memberPosts || []).filter((p) => p.authorId === member.id);
-      const isOwnProfile = session.memberId === member.id;
+      const isOwnProfile = session.memberId === member.id || getOrCreateViewerReactorId() === member.id;
+      const canEditProfile = isOwnProfile || session.role === "admin";
 
       box.innerHTML = `
         <div class="member-profile-banner">
+          ${member.coverPhoto
+            ? `<img class="cover-photo-banner" src="${escapeHtml(member.coverPhoto)}" alt="Couverture de ${escapeHtml(member.name)}" />`
+            : `<div class="cover-photo-placeholder">Aucune photo de couverture</div>`
+          }
+
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap;">
             <div style="display:flex; align-items:center; gap:14px;">
               <img class="avatar-lg" src="${member.photo ? escapeHtml(member.photo) : DEFAULT_AVATAR_SVG}" alt="${escapeHtml(member.name)}" />
@@ -2846,6 +3058,11 @@
             </div>
 
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              ${canEditProfile ? `
+                <button type="button" class="btn btn-primary btn-sm" onclick="openMemberProfileEditor('${member.id}')">
+                  ✏️ Modifier profil, photo & couverture
+                </button>
+              ` : ""}
               <button type="button" class="btn btn-wa btn-sm" onclick="openChatWithPeer('${member.id}', '${escapeHtml(member.name).replace(/'/g, "\\'")}', '${escapeHtml(member.photo || "").replace(/'/g, "\\'")}', ${Boolean(member.verified)})">
                 💬 Envoyer un message
               </button>
@@ -2876,11 +3093,12 @@
             const likedBy = toArr(p.likedBy);
             const isLiked = likedBy.includes(reactorId);
             const cmts = toArr(p.comments);
+            const canMod = session.role === "admin" || session.memberId === p.authorId || reactorId === p.authorId;
             return `
               <article class="post-card">
                 <div class="post-meta">
                   <strong>${escapeHtml(p.authorName)}</strong>
-                  <span>${escapeHtml(p.createdAt || "")}</span>
+                  <span>${escapeHtml(p.createdAt || "")}${p.updatedAt ? ` (modifié ${escapeHtml(p.updatedAt)})` : ""}</span>
                 </div>
                 ${p.photo ? `<img class="post-photo" src="${escapeHtml(p.photo)}" alt="Photo publication" />` : ""}
                 <div class="post-text">${escapeHtml(p.caption || "")}</div>
@@ -2889,6 +3107,10 @@
                     👍 ${isLiked ? "Aimé" : "J'aime"} (${likedBy.length})
                   </button>
                   <span class="btn btn-outline btn-sm">💬 ${cmts.length}</span>
+                  ${canMod ? `
+                    <button type="button" class="btn btn-outline btn-sm" onclick="editMemberPostCaption('${p.id}')">Modifier</button>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="deleteMemberPost('${p.id}')">Supprimer</button>
+                  ` : ""}
                 </div>
               </article>
             `;
@@ -2898,16 +3120,24 @@
     }
 
     function renderCommunitySection() {
-      const members = toArr(appData.members);
-      const activeMember = members.find((m) => m.id === session.memberId);
-      document.getElementById("membersCountBadge").textContent = `${members.length} membre(s)`;
+      const allMembers = toArr(appData.members);
+      const searchQ = (document.getElementById("memberSearchInput")?.value || "").trim().toLowerCase();
+      const members = searchQ
+        ? allMembers.filter((m) =>
+            String(m.name || "").toLowerCase().includes(searchQ) ||
+            String(m.handle || "").toLowerCase().includes(searchQ)
+          )
+        : allMembers;
+
+      const activeMember = allMembers.find((m) => m.id === session.memberId);
+      document.getElementById("membersCountBadge").textContent = `${members.length} / ${allMembers.length} membre(s)`;
       document.getElementById("currentMemberSummaryBar").innerHTML = activeMember
         ? `Connecté : <strong>${escapeHtml(activeMember.name)}</strong> (${escapeHtml(activeMember.handle || "")}) ${activeMember.verified ? META_VERIFIED_BADGE_SVG : ""}`
-        : `Vous pouvez publier directement ou créer un compte membre pour gérer votre profil et vos abonnés.`;
+        : `Vous pouvez publier directement, modifier votre profil/couverture ou créer un compte membre.`;
 
       const memListEl = document.getElementById("communityMembersList");
       if (!members.length) {
-        memListEl.innerHTML = `<p class="muted">Aucun membre enregistré pour l'instant.</p>`;
+        memListEl.innerHTML = `<p class="muted">Aucun membre trouvé${searchQ ? ` pour « ${escapeHtml(searchQ)} »` : ""}.</p>`;
       } else {
         memListEl.innerHTML = members.map((m) => {
           const fCount = toArr(m.followers).length;
@@ -2921,15 +3151,18 @@
                     <span>${escapeHtml(m.name)}</span>
                     ${m.verified ? META_VERIFIED_BADGE_SVG : ""}
                   </div>
-                  <div class="muted" style="font-size:0.78rem;">${escapeHtml(m.handle || "")} • ${fCount} abonné(s)</div>
+                  <div class="muted" style="font-size:0.78rem;">${escapeHtml(m.handle || "")} • ${fCount} abonné(s)${m.coverPhoto ? " • Couverture active" : ""}</div>
                 </div>
               </div>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
                 <button type="button" class="btn btn-wa btn-sm" onclick="openChatWithPeer('${m.id}', '${escapeHtml(m.name).replace(/'/g, "\\'")}', '${escapeHtml(m.photo || "").replace(/'/g, "\\'")}', ${Boolean(m.verified)})">
-                  Envoyer un message
+                  Message
                 </button>
                 <button type="button" class="btn ${isFol ? "btn-outline" : "btn-primary"} btn-sm" onclick="toggleFollowMember('${m.id}')">
                   ${isFol ? "Abonné" : "Suivre"}
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="openMemberProfileEditor('${m.id}')">
+                  Modifier
                 </button>
               </div>
             </div>
@@ -2950,6 +3183,7 @@
         const likedBy = toArr(p.likedBy);
         const isLiked = likedBy.includes(reactorId);
         const cmts = toArr(p.comments);
+        const canMod = session.role === "admin" || session.memberId === p.authorId || reactorId === p.authorId;
         return `
           <article class="post-card">
             <div class="post-meta">
@@ -2958,7 +3192,7 @@
                 <span>${escapeHtml(p.authorName)}</span>
                 ${p.authorVerified ? META_VERIFIED_BADGE_SVG : ""}
               </div>
-              <span>${escapeHtml(p.createdAt || "")}</span>
+              <span>${escapeHtml(p.createdAt || "")}${p.updatedAt ? ` (modifié ${escapeHtml(p.updatedAt)})` : ""}</span>
             </div>
             ${p.photo ? `<img class="post-photo" src="${escapeHtml(p.photo)}" alt="Photo membre" />` : ""}
             <div class="post-text">${escapeHtml(p.caption || "")}</div>
@@ -2969,6 +3203,10 @@
               <button type="button" class="btn btn-wa btn-sm" onclick="openChatWithPeer('${p.authorId}', '${escapeHtml(p.authorName).replace(/'/g, "\\'")}', '${escapeHtml(p.authorPhoto || "").replace(/'/g, "\\'")}', ${Boolean(p.authorVerified)})">
                 💬 Message
               </button>
+              ${canMod ? `
+                <button type="button" class="btn btn-outline btn-sm" onclick="editMemberPostCaption('${p.id}')">Modifier</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteMemberPost('${p.id}')">Supprimer</button>
+              ` : ""}
             </div>
             <div style="margin-top:10px; padding-top:8px; border-top:1px solid #E2E8F0;">
               ${cmts.map((c) => `<div style="font-size:0.84rem; margin-bottom:4px;"><strong>${escapeHtml(c.author)} :</strong> ${escapeHtml(c.text)}</div>`).join("")}
@@ -3223,35 +3461,42 @@
       area.scrollTop = area.scrollHeight;
     }
 
-    // ================= FONCTION D'AJUSTEMENT PHOTO =================
-    function onPhotoSelectForAdjust(event, targetKey, isCircle) {
+    // ================= FONCTION D'AJUSTEMENT PHOTO (RECTANGLE, CERCLE, COUVERTURE) =================
+    function onPhotoSelectForAdjust(event, targetKey, mode) {
       const file = event.target.files?.[0];
       if (!file) return;
+      const normalizedMode = mode === true ? "circle" : (mode || "rect");
       const reader = new FileReader();
       reader.onload = () => {
-        openAdjustModal(reader.result, targetKey, Boolean(isCircle));
+        openAdjustModal(reader.result, targetKey, normalizedMode);
       };
       reader.readAsDataURL(file);
       event.target.value = "";
     }
 
-    function openAdjustModal(src, targetKey, isCircle) {
+    function openAdjustModal(src, targetKey, mode = "rect") {
       adjustTargetKey = targetKey;
-      adjustIsCircle = isCircle;
+      adjustMode = mode === true ? "circle" : (mode || "rect");
 
       const stage = document.getElementById("adjustStageBox");
       const canvas = document.getElementById("adjustCanvas");
-      stage.classList.toggle("circle", isCircle);
+      stage.classList.remove("circle", "cover");
 
-      if (isCircle) {
+      if (adjustMode === "circle") {
+        stage.classList.add("circle");
         canvas.width = 210;
         canvas.height = 210;
+      } else if (adjustMode === "cover") {
+        stage.classList.add("cover");
+        canvas.width = 280;
+        canvas.height = 158;
       } else {
         canvas.width = 260;
         canvas.height = 195;
       }
 
-      document.getElementById("adjustModalTitle").textContent = "Ajuster l'image";
+      document.getElementById("adjustModalTitle").textContent =
+        adjustMode === "cover" ? "Ajuster la photo de couverture" : "Ajuster l'image";
 
       adjustImg = new Image();
       adjustImg.onload = () => {
@@ -3327,8 +3572,12 @@
 
     document.getElementById("btnApplyAdjustedPhoto").addEventListener("click", () => {
       const srcCanvas = document.getElementById("adjustCanvas");
-      const outW = adjustIsCircle ? 240 : 640;
-      const outH = adjustIsCircle ? 240 : 360;
+      let outW = 640, outH = 360;
+      if (adjustMode === "circle") {
+        outW = 240; outH = 240;
+      } else if (adjustMode === "cover") {
+        outW = 800; outH = 360;
+      }
       const out = document.createElement("canvas");
       out.width = outW;
       out.height = outH;
@@ -3353,7 +3602,15 @@
       const resultDataUrl = out.toDataURL("image/jpeg", 0.78);
       closeModal("adjustPhotoModal");
 
-      if (adjustTargetKey === "profileDraft") {
+      if (adjustTargetKey === "memberAvatarDraft") {
+        memberEditAvatarDraft = resultDataUrl;
+        document.getElementById("editMemberAvatarPreview").src = memberEditAvatarDraft || DEFAULT_AVATAR_SVG;
+        showToast("Photo de profil ajustée.");
+      } else if (adjustTargetKey === "memberCoverDraft") {
+        memberEditCoverDraft = resultDataUrl;
+        syncMemberEditCoverPreview();
+        showToast("Photo de couverture ajustée.");
+      } else if (adjustTargetKey === "profileDraft") {
         profilePhotoDraft = resultDataUrl;
         document.getElementById("profileModalAvatar").src = profilePhotoDraft || DEFAULT_AVATAR_SVG;
         showToast("Photo de profil ajustée.");
@@ -4018,7 +4275,7 @@
       );
     }
 
-    // ================= ACTUALITÉS BINGA (LIKE UNIQUE MÉTHODE FACEBOOK) =================
+    // ================= ACTUALITÉS BINGA =================
     document.getElementById("bingaNewsForm").addEventListener("submit", (e) => {
       e.preventDefault();
       if (session.role !== "admin" && session.role !== "coadmin") {
@@ -4061,6 +4318,21 @@
       saveAppData(true, "Publication sur Binga en cours...", "Publication Binga envoyée ✓");
       showToast("Information de Binga publiée.");
     });
+
+    function editBingaPost(postId) {
+      if (session.role !== "admin" && session.role !== "coadmin") return;
+      const post = (appData.bingaPosts || []).find((p) => p.id === postId);
+      if (!post) return;
+      const nextTitle = prompt("Modifier le titre :", post.title || "");
+      if (nextTitle === null) return;
+      const nextContent = prompt("Modifier le message :", post.content || "");
+      if (nextContent === null) return;
+      post.title = nextTitle.trim() || post.title;
+      post.content = nextContent.trim() || post.content;
+      post.updatedAt = new Date().toLocaleString("fr-FR");
+      saveAppData(true, "Mise à jour...", "Info Binga modifiée ✓");
+      showToast("Information de Binga mise à jour.");
+    }
 
     function likeBingaPost(postId) {
       const post = (appData.bingaPosts || []).find((p) => p.id === postId);
@@ -4122,7 +4394,7 @@
                 <span class="pill pill-cat">${escapeHtml(p.category || "Info Binga")}</span>
                 <strong style="color:#000000; margin-left:6px;">${escapeHtml(p.title)}</strong>
               </div>
-              <span style="color:#000000;">${escapeHtml(p.createdAt || "")}</span>
+              <span style="color:#000000;">${escapeHtml(p.createdAt || "")}${p.updatedAt ? ` (modifié ${escapeHtml(p.updatedAt)})` : ""}</span>
             </div>
             <div class="post-author-line">
               <img class="avatar-sm" style="width:32px; height:32px;" src="${p.authorPhoto ? escapeHtml(p.authorPhoto) : DEFAULT_AVATAR_SVG}" alt="Auteur" />
@@ -4134,7 +4406,10 @@
             <div class="post-actions">
               <button type="button" class="btn btn-outline btn-sm ${isLiked ? "btn-liked" : ""}" onclick="likeBingaPost('${p.id}')">👍 ${likedBy.length}</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="openFbCommentsModal('binga', '${p.id}')">💬 ${totalComments}</button>
-              ${canModerate ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteBingaPost('${p.id}')">Supprimer</button>` : ""}
+              ${canModerate ? `
+                <button type="button" class="btn btn-outline btn-sm" onclick="editBingaPost('${p.id}')">Modifier</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteBingaPost('${p.id}')">Supprimer</button>
+              ` : ""}
             </div>
           </article>
         `;
@@ -4247,7 +4522,7 @@
             ${canManageThisSchool ? `
               <label class="btn btn-outline btn-sm" style="cursor:pointer; margin:0;">
                 Photo accueil école
-                <input type="file" accept="image/*" class="hidden" onchange="onPhotoSelectForAdjust(event, 'schoolHomePhoto_${school.id}', false)" />
+                <input type="file" accept="image/*" class="hidden" onchange="onPhotoSelectForAdjust(event, 'schoolHomePhoto_${school.id}', 'rect')" />
               </label>
               ${school.homePhoto ? `<button type="button" class="btn btn-danger btn-sm" onclick="clearSchoolHomePhoto('${school.id}')">Retirer photo</button>` : ""}
             ` : ""}
@@ -4426,7 +4701,6 @@
       );
     }
 
-    // Like unique méthode Facebook sur publication d'école
     function likePost(postId) {
       const post = (appData.posts || []).find((p) => p.id === postId);
       if (!post) return;
@@ -4548,7 +4822,6 @@
       showToast(`Co-Admin « ${name} » créé avec badge vérifié.`);
     });
 
-    // Bouton Super Admin : faire suivre tous les utilisateurs par un Co-Admin
     function makeAllUsersFollowCoAdmin(coAdminId) {
       if (session.role !== "admin") return;
       const ca = (appData.coAdmins || []).find((c) => c.id === coAdminId);
@@ -4606,6 +4879,22 @@
       addLogEntry(`${mem.verified ? "Badge certifié activé" : "Badge certifié retiré"} pour le profil membre "${mem.name}".`);
       saveAppData(true);
       showToast(mem.verified ? "Badge membre activé." : "Badge membre retiré.");
+    }
+
+    function deleteMemberAccount(memberId) {
+      if (session.role !== "admin") return;
+      const mem = (appData.members || []).find((m) => m.id === memberId);
+      if (!mem) return;
+      openDeleteConfirm(
+        "Supprimer ce profil membre ?",
+        `Membre : ${mem.name} (${mem.handle || ""})`,
+        () => {
+          appData.members = (appData.members || []).filter((m) => m.id !== memberId);
+          addLogEntry(`Profil membre supprimé : "${mem.name}".`);
+          saveAppData(true);
+          showToast("Profil membre supprimé.");
+        }
+      );
     }
 
     function resolvePasswordResetRequest(reqId) {
@@ -4693,6 +4982,25 @@
       saveAppData(true, "Création de l'école...", "École enregistrée ✓");
       showToast(`École « ${name} » créée (1 mois d'essai gratuit).`);
     });
+
+    function editSchoolInfo(schoolId) {
+      if (session.role !== "admin") return;
+      const school = (appData.schools || []).find((s) => s.id === schoolId);
+      if (!school) return;
+      const nextName = prompt("Nom de l'école :", school.name || "");
+      if (nextName === null) return;
+      const nextPrefect = prompt("Nom du Préfet / Responsable :", school.prefectName || "");
+      if (nextPrefect === null) return;
+      const nextCode = prompt("Code d'accès Préfet :", school.accessCode || "");
+      if (nextCode === null) return;
+
+      school.name = nextName.trim() || school.name;
+      school.prefectName = nextPrefect.trim() || school.prefectName;
+      school.accessCode = nextCode.trim() || school.accessCode;
+      addLogEntry(`Informations de l'école "${school.name}" modifiées par le Super Admin.`);
+      saveAppData(true, "Mise à jour...", "École modifiée ✓");
+      showToast("Informations de l'école modifiées.");
+    }
 
     function confirmSchoolPayment(schoolId) {
       if (session.role !== "admin") return;
@@ -4791,9 +5099,9 @@
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <label class="btn btn-outline btn-sm" style="cursor:pointer; margin:0;">
                 Choisir & ajuster
-                <input type="file" accept="image/*" class="hidden" onchange="onPhotoSelectForAdjust(event, '${slot.key}', ${slot.circle})" />
+                <input type="file" accept="image/*" class="hidden" onchange="onPhotoSelectForAdjust(event, '${slot.key}', '${slot.mode}')" />
               </label>
-              ${currentSrc ? `<button type="button" class="btn btn-outline btn-sm" onclick="openAdjustModal('${escapeHtml(currentSrc)}', '${slot.key}', ${slot.circle})">Ajuster</button>` : ""}
+              ${currentSrc ? `<button type="button" class="btn btn-outline btn-sm" onclick="openAdjustModal('${escapeHtml(currentSrc)}', '${slot.key}', '${slot.mode}')">Ajuster</button>` : ""}
               ${currentSrc ? `<button type="button" class="btn btn-danger btn-sm" onclick="clearMediaSlot('${slot.key}', '${escapeHtml(slot.label)}')">Retirer</button>` : ""}
             </div>
           </div>
@@ -4806,7 +5114,6 @@
 
       renderAdminMediaSlots();
 
-      // Liste des Demi-piliers / Co-Admins + bouton "Faire suivre par tous"
       const coAdminBox = document.getElementById("adminCoAdminsList");
       const coAdmins = toArr(appData.coAdmins);
       if (!coAdmins.length) {
@@ -4836,7 +5143,6 @@
         }).join("");
       }
 
-      // Badges membres
       const memBadgesBox = document.getElementById("adminMemberBadgesList");
       const members = toArr(appData.members);
       if (!members.length) {
@@ -4844,22 +5150,28 @@
       } else {
         memBadgesBox.innerHTML = members.map((m) => `
           <div class="list-row">
-            <div>
-              <div style="font-weight:900; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                <span>${escapeHtml(m.name)}</span>
-                ${m.verified ? META_VERIFIED_BADGE_SVG : ""}
-                ${m.badgeRequested && !m.verified ? `<span class="pill pill-trial">Demande de badge (3$)</span>` : ""}
+            <div style="display:flex; align-items:center; gap:10px;">
+              <img class="avatar-sm" src="${m.photo ? escapeHtml(m.photo) : DEFAULT_AVATAR_SVG}" alt="${escapeHtml(m.name)}" />
+              <div>
+                <div style="font-weight:900; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <span>${escapeHtml(m.name)}</span>
+                  ${m.verified ? META_VERIFIED_BADGE_SVG : ""}
+                  ${m.badgeRequested && !m.verified ? `<span class="pill pill-trial">Demande de badge (3$)</span>` : ""}
+                </div>
+                <div class="muted" style="font-size:0.78rem;">${escapeHtml(m.handle || "")}</div>
               </div>
-              <div class="muted" style="font-size:0.78rem;">${escapeHtml(m.handle || "")}</div>
             </div>
-            <button type="button" class="btn btn-primary btn-sm" onclick="adminToggleMemberBadge('${m.id}')">
-              ${m.verified ? "Retirer badge" : "Activer badge (3$)"}
-            </button>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="openMemberProfileEditor('${m.id}')">Modifier profil</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="adminToggleMemberBadge('${m.id}')">
+                ${m.verified ? "Retirer badge" : "Activer badge (3$)"}
+              </button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteMemberAccount('${m.id}')">Supprimer</button>
+            </div>
           </div>
         `).join("");
       }
 
-      // Demandes de réinitialisation de mot de passe
       const resetBox = document.getElementById("adminPasswordResetRequestsList");
       const resetReqs = toArr(appData.passwordResetRequests);
       if (!resetReqs.length) {
@@ -4935,6 +5247,7 @@
                 </div>
               </div>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="editSchoolInfo('${s.id}')">Modifier</button>
                 <button type="button" class="btn btn-outline btn-sm" onclick="copyPrefectCode('${escapeHtml(s.accessCode)}')">Copier code</button>
                 <button type="button" class="btn btn-outline btn-sm" onclick="openSchoolView('${s.id}')">Ouvrir</button>
                 <button type="button" class="btn btn-success btn-sm" onclick="confirmSchoolPayment('${s.id}')">Valider paiement (5$)</button>
@@ -5046,61 +5359,67 @@
       }
     };
 
-    window.biePushState = async function(payload) {
+    window.bieForceSync = async function(stateObj) {
       try {
-        await set(dbRef, {
-          logoUrl: typeof payload.logoUrl === "string" ? payload.logoUrl : "",
-          media: payload.media && typeof payload.media === "object" ? payload.media : {},
-          adminProfile: payload.adminProfile && typeof payload.adminProfile === "object" ? payload.adminProfile : {},
-          coAdmins: Array.isArray(payload.coAdmins) ? payload.coAdmins : [],
-          schools: Array.isArray(payload.schools) ? payload.schools : [],
-          posts: Array.isArray(payload.posts) ? payload.posts : [],
-          bingaPosts: Array.isArray(payload.bingaPosts) ? payload.bingaPosts : [],
-          members: Array.isArray(payload.members) ? payload.members : [],
-          memberPosts: Array.isArray(payload.memberPosts) ? payload.memberPosts : [],
-          messages: Array.isArray(payload.messages) ? payload.messages : [],
-          chatThemes: payload.chatThemes && typeof payload.chatThemes === "object" ? payload.chatThemes : {},
-          passwordResetRequests: Array.isArray(payload.passwordResetRequests) ? payload.passwordResetRequests : [],
-          activityLog: Array.isArray(payload.activityLog) ? payload.activityLog : [],
-          updatedAt: Number(payload.updatedAt || Date.now())
-        });
+        const snap = await get(dbRef);
+        const remote = snap.val();
+        const remoteTs = Number(remote?.updatedAt || 0);
+        const localTs = Number(stateObj?.updatedAt || 0);
+        if (remote && remoteTs > localTs) {
+          applyRemoteSnapshotData(remote);
+        } else {
+          await set(dbRef, stateObj);
+        }
         return true;
       } catch (err) {
-        console.error("Erreur Firebase:", err);
+        console.error("Erreur synchronisation forcée Firebase:", err);
         return false;
       }
     };
 
-    window.bieForceSync = async function(payload) {
+    window.biePushState = async function(stateObj) {
       try {
-        const snap = await get(dbRef);
-        const remote = snap.val();
-        if (remote && Number(remote.updatedAt || 0) > Number(payload.updatedAt || 0)) {
-          applyRemoteSnapshotData(remote);
-          return true;
-        }
-        return await window.biePushState(payload);
+        await set(dbRef, stateObj);
+        return true;
       } catch (err) {
-        console.error("Erreur synchro forcée:", err);
+        console.error("Erreur sauvegarde Firebase:", err);
         return false;
       }
     };
 
     onValue(dbRef, (snapshot) => {
       const remote = snapshot.val();
-      if (!remote || typeof remote !== "object") {
-        document.getElementById("syncStatusText").textContent = "Connecté en direct";
+      const statusEl = document.getElementById("syncStatusText");
+      if (!remote) {
+        if (!initialSyncDone) {
+          initialSyncDone = true;
+          set(dbRef, appData).catch(() => {});
+        }
+        if (statusEl) statusEl.textContent = "Synchronisé en direct";
         return;
       }
 
       const remoteTs = Number(remote.updatedAt || 0);
       const localTs = Number(appData.updatedAt || 0);
 
-      if (!initialSyncDone || remoteTs > localTs) {
+      if (!initialSyncDone) {
         initialSyncDone = true;
-        applyRemoteSnapshotData(remote);
-        document.getElementById("syncStatusText").textContent = "Synchronisé en direct";
+        if (remoteTs >= localTs) {
+          applyRemoteSnapshotData(remote);
+        } else {
+          set(dbRef, appData).catch(() => {});
+        }
+        if (statusEl) statusEl.textContent = "Synchronisé en direct";
+        return;
       }
+
+      if (remoteTs > localTs) {
+        applyRemoteSnapshotData(remote);
+        if (statusEl) statusEl.textContent = "Mis à jour en direct";
+      }
+    }, () => {
+      const statusEl = document.getElementById("syncStatusText");
+      if (statusEl) statusEl.textContent = "Mode local (hors ligne)";
     });
   </script>
 </body>
